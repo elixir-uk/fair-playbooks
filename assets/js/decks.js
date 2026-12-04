@@ -421,14 +421,11 @@
 
       if (session.length) {
         if (!slot) children.push(heading('The session plan', D.HeadingLevel.HEADING_1));
-        var hasShort = session.some(function (st) { return st.short !== undefined && st.short !== null; });
         var span = function (t) { var e = document.createElement('span'); e.textContent = t; return e; };
-        var rows = [{ header: true, cells: (hasShort ? ['Step', 'Full', 'Short', 'If you need to cut'] : ['Step', 'Time', 'If you need to cut']).map(span) }];
+        var rows = [{ header: true, cells: ['Step', 'Time', 'If you need to cut'].map(span) }];
         session.forEach(function (st, i) {
           var full = minutesOf(st.minutes);
-          var short = st.short === undefined || st.short === null ? '' : (+st.short === 0 ? 'take-home' : st.short + ' min');
           var cells = [(i + 1) + '. ' + asText(st.title) + (st.optional ? ' (optional)' : ''), full ? full + ' min' : ''];
-          if (hasShort) cells.push(short);
           cells.push((st.checkpoint ? 'Never cut. ' : '') + (st.cut ? asText(st.cut, p) : ''));
           rows.push({ header: false, cells: cells.map(span) });
         });

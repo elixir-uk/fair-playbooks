@@ -55,7 +55,6 @@ Edit the `session:` once and they all update. A module without a `session:` has 
 session:
   - title: "Triage: quick wins vs deeper retrofit"
     minutes: "23–28"          # cumulative range; the page shows the duration (5 min)
-    short: 5                  # minutes in the short version (0 = take-home)
     cut: "Never cut."         # "Never cut." marks a checkpoint
     principles: ["F1", "R1.1"] # facilitator reference only, never on slides
     script: "..."             # what the facilitator says (slide notes + guide)

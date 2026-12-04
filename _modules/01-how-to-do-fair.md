@@ -3,8 +3,7 @@ title: "Tools and resources to create and support FAIR data"
 number: 1
 summary: "A hands-on tour of three resources every RDM professional should know: RDMkit for orientation, the FAIR Cookbook for a specific task and FAIRsharing for standards and repositories. Participants try each one on their own discipline, then get a quick map of more specific tools for each letter of FAIR."
 certificate: "Using tools and resources for FAIR data: RDMkit, the FAIR Cookbook and FAIRsharing"   # what the certificate of attendance says was covered
-estimatedMinutes:
-  long: 40  # provisional – see the timing note
+duration: 40  # provisional – see the timing note
 prerequisites: ["00-what-is-fair"]
 timing_note: "Timings are provisional while the module lead confirms them. The steps follow the slide timings in the source manual. There is no short version yet; if you're short of time, shorten each exercise to two minutes and read through the tools by FAIR letter without discussion."
 leadContributors: ["Munazah Andrabi"]

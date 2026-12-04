@@ -14,7 +14,7 @@ permalink: /journeys/
   {%- assign total = 0 -%}
   {%- for step in journey.journey_path -%}
     {%- for m in site.modules -%}{%- if m.slug == step.module -%}
-      {%- if step.version == 'short' -%}{%- assign total = total | plus: m.estimatedMinutes.short -%}{%- else -%}{%- assign total = total | plus: m.estimatedMinutes.long -%}{%- endif -%}
+      {%- assign total = total | plus: m.duration -%}
     {%- endif -%}{%- endfor -%}
   {%- endfor -%}
   <a href="{{ journey.url | relative_url }}" class="card world-card">

@@ -58,7 +58,7 @@ description: A facilitator's kit for RDM professionals running FAIR sessions –
 <!-- MODULES -->
 <section>
   <h2 class="section-head"><span class="section-num">02</span> The activities</h2>
-  <p class="muted">Facilitator-ready building blocks, built on established FAIR resources. Each has a quick recap (≤10 min) and a full version. Working with people who don't care about FAIR yet? Set up a drop-in stand in your faculty foyer with one of the <a href="{{ '/activities/' | relative_url }}">games</a>.</p>
+  <p class="muted">Facilitator-ready building blocks, built on established FAIR resources. Working with people who don't care about FAIR yet? Set up a drop-in stand in your faculty foyer with one of the <a href="{{ '/activities/' | relative_url }}">games</a>.</p>
   <div class="module-grid">
     {% for mod in modules %}
       <a href="{{ mod.url | relative_url }}" class="card module-card">
@@ -73,8 +73,7 @@ description: A facilitator's kit for RDM professionals running FAIR sessions –
           {%- if site.data.statuses[mod.status] %}
           <span>{{ site.data.statuses[mod.status].label | downcase }}</span>
           {%- else %}
-          {% if mod.estimatedMinutes.short %}<span>recap {{ mod.estimatedMinutes.short }}m</span><span>·</span>{% endif %}
-          <span>full {{ mod.estimatedMinutes.long }}m</span>
+          <span>{{ mod.duration }} min</span>
           {%- endif %}
         </div>
       </a>

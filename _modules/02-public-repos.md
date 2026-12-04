@@ -7,7 +7,7 @@ certificate: "Making research data FAIR through a public repository"   # what th
 estimatedMinutes:
   long: 45  # provisional – see "Timings to confirm" below
 prerequisites: ["00-what-is-fair"]
-timing_note: "Timings are provisional while the module lead confirms them. The steps follow the section times in the source guide. There is no short version yet."
+timing_note: "Timings are provisional while the module lead confirms them. The steps follow the section times in the source guide."
 sources:
   - name: "Galaxy Training Network – FAIRification of an RNAseq dataset"
     url: "https://training.galaxyproject.org/training-material/topics/fair/tutorials/fair-rna/tutorial.html"

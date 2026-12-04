@@ -4,9 +4,9 @@ scenario: "A researcher has a bespoke dataset, such as custom assay outputs in a
 audience: "Mid-project researchers with non-standard data types"
 journey_path:
   - module: 00-what-is-fair
-    version: short
+    version: long
   - module: 01-how-to-do-fair
-    version: short
+    version: long
   - module: 03-no-standards
     version: long
 ---

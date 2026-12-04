@@ -4,7 +4,7 @@ scenario: "A PhD is wrapping up, a grant is closing, or a researcher is leaving.
 audience: "Late-stage projects and retiring researchers"
 journey_path:
   - module: 00-what-is-fair
-    version: short
+    version: long
   - module: 04-late-to-the-party
     version: long
 ---

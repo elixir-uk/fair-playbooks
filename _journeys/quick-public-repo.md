@@ -4,7 +4,7 @@ scenario: "A researcher has a recognised data type (e.g. RNA-seq, proteomics) an
 audience: "Researchers preparing data for paper submission"
 journey_path:
   - module: 00-what-is-fair
-    version: short
+    version: long
   - module: 02-public-repos
     version: long
 ---

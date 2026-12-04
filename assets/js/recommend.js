@@ -15,9 +15,9 @@
   // Scenario weighted highest because it's the strongest signal of relevance.
   const AXIS_WEIGHTS = { audience: 2, scenario: 3, dataType: 1, intent: 2 };
 
-  const answers = { audience: [], scenario: [], dataType: [], intent: [], time: [] };
+  const answers = { audience: [], scenario: [], dataType: [], intent: [] };
   let currentStep = 1;
-  const totalSteps = 5;
+  const totalSteps = 4;
 
   function show(step) {
     document.querySelectorAll('.step').forEach((s) => { s.hidden = parseInt(s.dataset.step) !== step; });
@@ -122,13 +122,10 @@
       mod.sources.map((n) => '<li><span class="pixel-icon" data-pixel-icon="floppy"></span>' + esc(n) + '</li>').join('') + '</ul>';
   }
 
-  function renderPrimary(item, preferShort) {
+  function renderPrimary(item) {
     const mod = item.mod, score = item.score, matched = item.matched;
     const band = matchBand(score);
-    const hasShort = mod.short !== undefined && mod.short !== null;
-    const useShort = preferShort && hasShort;
-    const minutes = useShort ? mod.short : mod.long;
-    const versionLabel = useShort ? 'Quick recap' : (preferShort && !hasShort ? 'Full module only, no shorter version' : 'Full module');
+    const minutes = mod.long;
     return '' +
       '<div class="primary-card">' +
       '<div class="primary-tag"><span class="pixel-icon" data-pixel-icon="star"></span>Main quest · ' + band.label + '</div>' +
@@ -137,23 +134,20 @@
       '<div class="primary-reason">' + reasoningSentence(matched) + '</div>' +
       questHud(mod, minutes) + loot(mod) +
       '<div class="primary-foot">' +
-      '<span class="primary-time">' + versionLabel + ' · ' + minutes + ' min</span>' +
-      '<a href="' + mod.url + '#' + (useShort ? 'short' : 'long') + '" class="btn btn-primary">Start this quest →</a>' +
+      '<span class="primary-time">' + minutes + ' min</span>' +
+      '<a href="' + mod.url + '" class="btn btn-primary">Start this quest →</a>' +
       '</div></div>';
   }
 
-  function renderSecondary(item, preferShort) {
+  function renderSecondary(item) {
     const mod = item.mod, score = item.score, matched = item.matched;
     const band = matchBand(score);
-    const hasShort = mod.short !== undefined && mod.short !== null;
-    const useShort = preferShort && hasShort;
-    const minutes = useShort ? mod.short : mod.long;
-    const versionLabel = useShort ? 'recap' : 'full';
+    const minutes = mod.long;
     return '' +
-      '<a class="secondary-card" href="' + mod.url + '#' + (useShort ? 'short' : 'long') + '">' +
+      '<a class="secondary-card" href="' + mod.url + '">' +
       '<div class="secondary-band" data-tone="' + band.tone + '">' + band.label + '</div>' +
       '<div class="secondary-body">' +
-      '<div class="secondary-meta"><span class="secondary-time">' + versionLabel + ' ' + minutes + 'm</span></div>' +
+      '<div class="secondary-meta"><span class="secondary-time">' + minutes + ' min</span></div>' +
       '<strong class="secondary-title">' + mod.title + '</strong>' +
       '<div class="secondary-reason">' + reasoningSentence(matched) + '</div>' +
       '</div>' +
@@ -214,7 +208,6 @@
       if (gamesFirst) { res.insertBefore(gh, anchor); res.insertBefore(gl, anchor); }
       else { const sh = document.getElementById('secondary-results'); sh.after(gh); gh.after(gl); }
     })();
-    const preferShort = answers.time[0] === 'quick';
 
     const primary = document.getElementById('primary-result');
     const secondary = document.getElementById('secondary-results');
@@ -233,12 +226,12 @@
     }
 
     document.querySelector('.results-title').textContent = 'Your quest';
-    primary.innerHTML = renderPrimary(matched[0], preferShort);
+    primary.innerHTML = renderPrimary(matched[0]);
 
     const supporting = matched.slice(1, 5);
     if (supporting.length > 0) {
       secondaryHeader.hidden = false;
-      secondary.innerHTML = supporting.map((s) => renderSecondary(s, preferShort)).join('');
+      secondary.innerHTML = supporting.map((s) => renderSecondary(s)).join('');
     } else {
       secondaryHeader.hidden = true;
     }

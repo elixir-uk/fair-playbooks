@@ -73,8 +73,7 @@ description: A facilitator's kit for RDM professionals running FAIR sessions –
           {%- if site.data.statuses[mod.status] %}
           <span>{{ site.data.statuses[mod.status].label | downcase }}</span>
           {%- else %}
-          {% if mod.estimatedMinutes.short %}<span>recap {{ mod.estimatedMinutes.short }}m</span><span>·</span>{% endif %}
-          <span>full {{ mod.estimatedMinutes.long }}m</span>
+          <span>{{ mod.duration }} min</span>
           {%- endif %}
         </div>
       </a>

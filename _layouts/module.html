@@ -96,69 +96,33 @@ layout: default
 
   {%- comment -%} The session as a game level: one block per step, width by
     minutes. Flags mark checkpoints (never cut); dashed blocks are optional. {%- endcomment -%}
-  {%- assign full_total = 0 -%}{%- assign short_total = 0 -%}
-  {%- for step in page.session -%}
-    {%- assign parts = step.minutes | split: '–' -%}
-    {%- assign mins = 5 -%}{%- if parts.size >= 2 -%}{%- assign mins = parts[1] | plus: 0 | minus: parts[0] -%}{%- endif -%}
-    {%- assign full_total = full_total | plus: mins -%}
-    {%- if step.short == nil -%}{%- assign short_total = short_total | plus: mins -%}{%- else -%}{%- assign short_total = short_total | plus: step.short -%}{%- endif -%}
-  {%- endfor -%}
-  {%- if short_total < full_total %}
-  <div class="level-switch" role="group" aria-label="Session length">
-    <button type="button" data-length="full" aria-pressed="true">Full · {{ full_total }} min</button>
-    <button type="button" data-length="short" aria-pressed="false">Short · {{ short_total }} min</button>
-  </div>
-  {%- endif %}
   <ol class="level" aria-label="The session as a level">
     <li class="level-start" aria-hidden="true">Start</li>
     {%- for step in page.session %}
       {%- assign parts = step.minutes | split: '–' -%}
       {%- assign mins = 5 -%}{%- if parts.size >= 2 -%}{%- assign mins = parts[1] | plus: 0 | minus: parts[0] -%}{%- endif -%}
       {%- assign cp = false -%}{%- if step.checkpoint or step.cut contains 'Never cut' -%}{%- assign cp = true -%}{%- endif -%}
-      {%- assign smins = mins -%}{%- if step.short != nil -%}{%- assign smins = step.short -%}{%- endif -%}
-      <li class="level-step{% if cp %} is-checkpoint{% endif %}{% if step.short == 0 or step.optional %} is-optional{% endif %}" style="--min: {{ mins }}" data-full="{{ mins }}" data-short="{{ smins }}">
+      <li class="level-step{% if cp %} is-checkpoint{% endif %}{% if step.optional %} is-optional{% endif %}" style="--min: {{ mins }}">
         <a href="#step-{{ forloop.index }}" title="{{ step.title }}">
           {%- if cp %}<span class="pixel-icon level-flag" data-pixel-icon="flag"></span>{% endif -%}
           <span class="level-block"><span class="level-num">{{ forloop.index }}</span></span>
           <span class="level-time">{{ mins }}'</span>
-          <span class="sr-only">Step {{ forloop.index }}: {{ step.title }}, {{ mins }} minutes{% if cp %}, checkpoint: never cut{% endif %}{% if step.short == 0 or step.optional %}, optional{% endif %}</span>
+          <span class="sr-only">Step {{ forloop.index }}: {{ step.title }}, {{ mins }} minutes{% if cp %}, checkpoint: never cut{% endif %}{% if step.optional %}, optional{% endif %}</span>
         </a>
       </li>
     {%- endfor %}
     <li class="level-goal" aria-hidden="true"><span class="pixel-icon" data-pixel-icon="star"></span></li>
   </ol>
-  <p class="level-legend"><span class="pixel-icon" data-pixel-icon="flag"></span> checkpoint: never cut <span class="level-legend-opt"></span> optional or take-home</p>
-  <script>
-    // Full / Short: resize the level to the short timings (take-home = 0 min).
-    // Links ending in #short (e.g. from "Under 15 minutes" in the recommender) open short.
-    (function () {
-      var sw = document.querySelector('.level-switch'); if (!sw) return;
-      function set(len) {
-        sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-length') === len)); });
-        document.querySelectorAll('.level-step').forEach(function (li) {
-          var m = +li.getAttribute(len === 'short' ? 'data-short' : 'data-full');
-          li.style.setProperty('--min', Math.max(m, 1));
-          li.classList.toggle('is-skipped', len === 'short' && m === 0);
-          var t = li.querySelector('.level-time'); if (t) t.textContent = m === 0 ? 'home' : m + "'";
-        });
-        var plan = document.querySelector('.fac-plan'); if (plan) plan.setAttribute('data-length', len);
-      }
-      sw.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.getAttribute('data-length')); });
-      if (location.hash === '#short' && sw.querySelector('[data-length="short"]')) set('short');
-    })();
-  </script>
+  <p class="level-legend"><span class="pixel-icon" data-pixel-icon="flag"></span> checkpoint: never cut <span class="level-legend-opt"></span> optional</p>
 
-  {%- assign has_short = false -%}
-  {%- for step in page.session -%}{%- if step.short != nil -%}{%- assign has_short = true -%}{%- endif -%}{%- endfor -%}
   <table class="fac-plan">
-    <thead><tr><th>Step</th><th>{% if has_short %}Full{% else %}Time{% endif %}</th>{% if has_short %}<th>Short</th>{% endif %}<th>If you need to cut</th></tr></thead>
+    <thead><tr><th>Step</th><th>Time</th><th>If you need to cut</th></tr></thead>
     <tbody>
     {% for step in page.session %}
       {%- assign parts = step.minutes | split: '–' -%}
       <tr>
         <td>{{ forloop.index }}. {{ step.title }}{% if step.optional %} <span class="fac-optional">optional</span>{% endif %}</td>
         <td>{% if parts.size >= 2 %}{{ parts[1] | plus: 0 | minus: parts[0] }} min{% endif %}</td>
-        {% if has_short %}<td>{% if step.short == 0 %}take-home{% elsif step.short %}{{ step.short }} min{% endif %}</td>{% endif %}
         {%- assign cp = false -%}{%- if step.checkpoint or step.cut contains 'Never cut' -%}{%- assign cp = true -%}{%- endif %}
         <td{% if cp %} class="never"{% endif %}>{% if cp and step.cut == nil %}Never cut.{% else %}{{ step.cut }}{% endif %}</td>
       </tr>

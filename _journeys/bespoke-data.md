@@ -4,11 +4,8 @@ scenario: "A researcher has a bespoke dataset, such as custom assay outputs in a
 audience: "Mid-project researchers with non-standard data types"
 journey_path:
   - module: 00-what-is-fair
-    version: long
   - module: 01-how-to-do-fair
-    version: long
   - module: 03-no-standards
-    version: long
 ---
 
 This journey skips the long FAIR primer, because the researcher is already engaged enough to ask. It spends its time on the hard part, which is making bespoke data FAIR when no community standard applies.

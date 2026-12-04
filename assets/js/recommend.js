@@ -125,7 +125,7 @@
   function renderPrimary(item) {
     const mod = item.mod, score = item.score, matched = item.matched;
     const band = matchBand(score);
-    const minutes = mod.long;
+    const minutes = mod.minutes;
     return '' +
       '<div class="primary-card">' +
       '<div class="primary-tag"><span class="pixel-icon" data-pixel-icon="star"></span>Main quest · ' + band.label + '</div>' +
@@ -142,7 +142,7 @@
   function renderSecondary(item) {
     const mod = item.mod, score = item.score, matched = item.matched;
     const band = matchBand(score);
-    const minutes = mod.long;
+    const minutes = mod.minutes;
     return '' +
       '<a class="secondary-card" href="' + mod.url + '">' +
       '<div class="secondary-band" data-tone="' + band.tone + '">' + band.label + '</div>' +

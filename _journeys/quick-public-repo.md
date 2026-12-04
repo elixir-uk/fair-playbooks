@@ -4,9 +4,7 @@ scenario: "A researcher has a recognised data type (e.g. RNA-seq, proteomics) an
 audience: "Researchers preparing data for paper submission"
 journey_path:
   - module: 00-what-is-fair
-    version: long
   - module: 02-public-repos
-    version: long
 ---
 
 Use this when the researcher is already motivated and only needs a practical answer to "where do I deposit this?". Give them the short FAIR primer, then move on.

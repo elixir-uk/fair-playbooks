@@ -3,8 +3,7 @@ title: "When there is no community standard or repository"
 number: 3
 summary: "A lot of research data has no dedicated repository and lives in a spreadsheet. Participants find the problems in a messy table, learn Tidy Data and the three kinds of metadata every spreadsheet needs, and work out what to consider when sharing data without a discipline repository."
 certificate: "Building FAIR spreadsheets for data with no dedicated repository"   # what the certificate of attendance says was covered
-estimatedMinutes:
-  long: 60
+duration: 60
 prerequisites: ["00-what-is-fair"]
 timing_note: "The session runs an hour. Steps 3, 5 and 6 are where people practise (finding the problems, fixing the table, writing the data dictionary), so don't cut them. Step 5 and the data dictionary exercise in step 6 were added to the source manual's plan to give more hands-on time; its going-public and wrap-up segments are shorter to make room."
 leadContributors: ["Richard Ostler"]

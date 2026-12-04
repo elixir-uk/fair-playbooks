@@ -8,8 +8,7 @@ summary: "The RNA-seq module exactly as its lead submitted it: the FAIR principl
 certificate: "Making research data FAIR through a public repository"   # what the certificate of attendance says was covered
 slide_title: "When submitting data to a public repository solves most of the problem"
 slide_subtitle: "A Dataset FAIRification Example explained by checking off the FAIR principles"
-estimatedMinutes:
-  long: 60  # from the agenda slide; the guide's cover says 30 and its timing table 45
+duration: 60  # from the agenda slide; the guide's cover says 30 and its timing table 45
 timing_note: "Timings follow the agenda slide in the submitted deck (60 minutes). The facilitator guide's cover says 30 minutes and its timing table 45. Step 7 is the add-on the guide describes."
 sources:
   - name: "FAIRification of an RNAseq dataset (Galaxy Training Network)"

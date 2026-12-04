@@ -3,8 +3,7 @@ title: "Making the case for FAIR to leadership"
 number: 11
 status: outline   # see _data/statuses.yml
 summary: "How to talk about FAIR with deans, directors and PIs who control budgets and incentives. Covers the language that works (citation, reproducibility, funder requirements, risk reduction) and the framings that backfire (compliance, virtue, technical detail)."
-estimatedMinutes:
-  long: 45
+duration: 45
 prerequisites: []
 tags: [advocacy, leadership, communication]
 playbook: [communicate-advocate]

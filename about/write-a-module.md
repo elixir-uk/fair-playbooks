@@ -37,10 +37,8 @@ summary: "Two or three sentences on what the module does, for the module list an
 slide_title: "Build a FAIR spreadsheet"
 slide_subtitle: "For data with no dedicated repository"
 benefit: "One sentence on what participants get out of it."
-estimatedMinutes:
-  long: 60
-  short: 44
-timing_note: "Shown under the session plan, e.g. what to keep if short of time."
+duration: 60
+timing_note: "Shown under the session plan, e.g. what to keep if pressed for time."
 sources:
   - name: "Data Carpentry – Spreadsheets for ecologists"
     url: "https://datacarpentry.github.io/spreadsheet-ecology-lesson/"
@@ -60,7 +58,7 @@ playbook: [fairification]
 | `slide_title`, `slide_subtitle` | The title slide. If you leave them out, the title slide uses `title`. |
 | `benefit` | "What's in it for you" on the title slide, the module page and the downloads. Write it for participants. |
 | `hook` | Optional. "Why they'll care" on the module page. |
-| `estimatedMinutes` | `long` is the full session. Add `short` only if there is a shorter version; the page then offers a Full and Short switch. |
+| `duration` | Length of the session in minutes. |
 | `timing_note` | Text you can place under the session plan with `{% raw %}{{ page.timing_note }}{% endraw %}`. |
 | `sources` | Everything the module is built from. Shown as "Built from" on the page and on the closing "Credits and licence" slide. |
 | `audience`, `scenario`, `dataType`, `intent` | How the session builder matches the module to someone's answers. Use only the values below. |
@@ -130,7 +128,6 @@ session:
 |---|---|
 | `title` | The step's name on the module page and in the plan. |
 | `minutes` | Where the step sits in the session, as a range with an en dash: `"25–35"`. The page works out the length (10 min). Steps should follow on from each other. |
-| `short` | Minutes in the short version. Leave it out if the step stays the same length. `0` means it becomes take-home. |
 | `checkpoint` | `true` means never drop this step: it's where the session's main point happens. It gets a flag on the level map and "Never cut." in the plan. |
 | `optional` | `true` means the whole step can be skipped or set as take-home. It's a dashed block on the level map. |
 | `cut` | A note on how to shorten this step if you're short of time, shown in the plan's "If you need to cut" column. The step still runs. |

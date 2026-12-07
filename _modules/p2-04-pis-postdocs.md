@@ -51,4 +51,4 @@ Recognition-led framings work best as one strong slide plus a story, such as a d
 
 ## Where this came from
 
-Contentathon #3 · PIs and postdocs room · to be tested at the October rollouts → refined into Playbook v2.
+Contentathon #3 – PIs and postdocs room – to be tested at the October rollouts → refined into Playbook v2.

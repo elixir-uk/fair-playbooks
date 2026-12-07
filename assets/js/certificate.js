@@ -15,7 +15,7 @@
 
   sessions.forEach(function (s) {
     var o = document.createElement('option');
-    o.value = s.id; o.textContent = s.kind + ' · ' + s.title; select.appendChild(o);
+    o.value = s.id; o.textContent = s.kind + ' – ' + s.title; select.appendChild(o);
   });
   var want = new URLSearchParams(location.search).get('module');
   if (want && sessions.some(function (s) { return s.id === want; })) select.value = want;
@@ -55,14 +55,14 @@
               '<p class="cert-name">' + (name ? esc(name) : '<span class="cert-blank"></span>') + '</p>' +
               '<p class="cert-line">took part in</p>' +
               '<p class="cert-module">' + esc(form.covered.value.trim() || s.cert || s.title) + '</p>' +
-              '<p class="cert-source">FAIR-in-action Playbook · ' + esc(s.kind) + '</p>' +
+              '<p class="cert-source">FAIR-in-action Playbook – ' + esc(s.kind) + '</p>' +
               '<p class="cert-line">' + [place ? 'at ' + esc(place) : '', when ? 'on ' + esc(when) : ''].filter(Boolean).join(' ') + '</p>' +
             '</div>' +
           '</div>' +
           '<div class="cert-foot">' +
             '<span class="cert-sign">' + (fac ? esc(fac) : '<span class="cert-blank short"></span>') + '<small>Facilitator</small></span>' +
             '<span class="cert-partners">' +
-              '<span class="cert-credit">FAIR-in-action Playbook<br />ELIXIR-UK RDM Club · commissioned by BioFAIR</span>' +
+              '<span class="cert-credit">FAIR-in-action Playbook<br />ELIXIR-UK RDM Club – commissioned by BioFAIR</span>' +
               '<img src="' + BASE + 'assets/branding/elixir-uk-logo.svg" alt="ELIXIR-UK" class="cert-logo" />' +
               '<img src="' + BASE + 'assets/branding/BioFAIR-logo.png" alt="BioFAIR" class="cert-logo" />' +
             '</span>' +

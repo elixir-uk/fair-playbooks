@@ -40,7 +40,7 @@ layout: default
   <div class="workshop-pack-header">
     <span class="pixel-icon workshop-pack-chest" data-pixel-icon="chest"></span>
     <div>
-      <div class="workshop-pack-eyebrow">Loot · workshop pack</div>
+      <div class="workshop-pack-eyebrow">Loot – workshop pack</div>
       <h2 class="workshop-pack-title">Get the materials</h2>
       <p class="workshop-pack-note muted">
         Every format is built from the session below, with your institution's branding and contacts at the moment you download.
@@ -50,12 +50,12 @@ layout: default
   </div>
   <div class="pack-downloads">
     {% if present_page %}
-      <a class="pack-dl pack-dl-primary" href="{{ present_page.url | relative_url }}">Present live<span class="pack-dl-ext">in the browser · press S for the script</span></a>
+      <a class="pack-dl pack-dl-primary" href="{{ present_page.url | relative_url }}">Present live<span class="pack-dl-ext">in the browser – press S for the script</span></a>
     {% endif %}
-    <button type="button" class="pack-dl" data-download="pptx"><span class="pack-dl-label">Download PowerPoint</span><span class="pack-dl-ext">.pptx · edit or save as PDF in PowerPoint, Keynote or Google Slides</span></button>
-    <button type="button" class="pack-dl" data-download="docx"><span class="pack-dl-label">Download facilitator guide</span><span class="pack-dl-ext">.docx · Word / Google Docs</span></button>
+    <button type="button" class="pack-dl" data-download="pptx"><span class="pack-dl-label">Download PowerPoint</span><span class="pack-dl-ext">.pptx – edit or save as PDF in PowerPoint, Keynote or Google Slides</span></button>
+    <button type="button" class="pack-dl" data-download="docx"><span class="pack-dl-label">Download facilitator guide</span><span class="pack-dl-ext">.docx – Word / Google Docs</span></button>
     <button type="button" class="pack-dl" data-download="handout"><span class="pack-dl-label">Download participant handout</span><span class="pack-dl-ext">Word file to send as the session starts</span></button>
-    <a class="pack-dl" href="{{ '/promo/' | relative_url }}?module={{ id }}">Promo poster<span class="pack-dl-ext">slide · square · A4 flyer</span></a>
+    <a class="pack-dl" href="{{ '/promo/' | relative_url }}?module={{ id }}">Promo poster<span class="pack-dl-ext">slide – square – A4 flyer</span></a>
     <a class="pack-dl" href="{{ '/certificate/' | relative_url }}?module={{ id }}">Certificates<span class="pack-dl-ext">print one per participant</span></a>
   </div>
 </section>

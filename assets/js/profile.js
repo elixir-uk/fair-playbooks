@@ -97,7 +97,7 @@
       else s.textContent = "[ your institution's preferred repository ]";
     });
     root.querySelectorAll('[data-profile-team]').forEach(function (s) {
-      if (p && p.name) s.textContent = (p.contactTeam || p.name) + (p.contactEmail ? ' · ' + p.contactEmail : '');
+      if (p && p.name) s.textContent = (p.contactTeam || p.name) + (p.contactEmail ? ' – ' + p.contactEmail : '');
       else s.textContent = '[ set up your institution profile ]';
     });
     // <span data-profile-help="dmp">[ placeholder ]</span> – categories as on /branding/

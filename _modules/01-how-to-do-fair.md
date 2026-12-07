@@ -34,7 +34,7 @@ session:
     slide:
       headline: "Three tools, one map"
       lines:
-        - "[RDMkit](https://rdmkit.elixir-europe.org) · [FAIR Cookbook](https://faircookbook.elixir-europe.org) · [FAIRsharing](https://fairsharing.org)"
+        - "[RDMkit](https://rdmkit.elixir-europe.org) – [FAIR Cookbook](https://faircookbook.elixir-europe.org) – [FAIRsharing](https://fairsharing.org)"
         - "Then a quick tour of tools for each letter of FAIR"
   - title: "RDMkit"
     minutes: "6–13"

@@ -35,7 +35,7 @@ layout: default
 {%- for j in site.journeys -%}{%- if j.url == page.url -%}{%- assign world = forloop.index -%}{%- endif -%}{%- endfor -%}
 
 <section class="world" aria-labelledby="world-title">
-  <p class="world-hud">World <b>{{ world }}</b> · <b>{{ page.journey_path.size }}</b> levels · <b>{{ total }}</b> min</p>
+  <p class="world-hud">World <b>{{ world }}</b> – <b>{{ page.journey_path.size }}</b> levels – <b>{{ total }}</b> min</p>
   <h2 id="world-title" class="world-title">The path</h2>
   <ol class="world-map">
     {%- for step in page.journey_path %}

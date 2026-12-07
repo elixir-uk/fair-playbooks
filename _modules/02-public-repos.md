@@ -1,7 +1,7 @@
 ---
 title: "When a public repository solves most of the problem"
 number: 2
-variant: "B · playbook"   # version A (as submitted) is 02-public-repos-original
+variant: "B – playbook"   # version A (as submitted) is 02-public-repos-original
 summary: "For many life-science data types (sequencing, proteomics, structures), depositing in a community repository takes care of much of FAIR. Using a real RNA-seq dataset in ArrayExpress, participants see what the repository does for them and what they still have to provide themselves: rich metadata, shared vocabulary, a licence and provenance."
 certificate: "Making research data FAIR through a public repository"   # what the certificate of attendance says was covered
 duration: 45  # provisional – see "Timings to confirm" below
@@ -70,7 +70,7 @@ session:
           - title: "What is RNA-seq?"
             items: ["Profiles gene expression across the whole genome", "Produces raw FASTQ files, processed into a count matrix", "Used to see which genes are on or off, e.g. in a disease"]
           - title: "Our dataset"
-            items: ["Alivernini et al. (2020), Nature Medicine", "Macrophages in the joints of people with rheumatoid arthritis", "[ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) · [E-MTAB-8316](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8316)"]
+            items: ["Alivernini et al. (2020), Nature Medicine", "Macrophages in the joints of people with rheumatoid arthritis", "[ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) – [E-MTAB-8316](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8316)"]
       - headline: "Three parts of a submission"
         lines:
           - "Metadata: which samples, conditions and reagents"

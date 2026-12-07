@@ -37,7 +37,7 @@ layout: default
 {% if page.source %}
 <section class="sources-strip">
   <span class="sources-eyebrow">Adapted from</span>
-  <p>{{ page.source | slide_links }}{% if page.source_url %} – <a href="{{ page.source_url }}">{{ page.source_url }}</a>{% endif %} · <strong>{{ page.licence | default: "CC-BY 4.0" | slide_links }}</strong></p>
+  <p>{{ page.source | slide_links }}{% if page.source_url %} – <a href="{{ page.source_url }}">{{ page.source_url }}</a>{% endif %} – <strong>{{ page.licence | default: "CC-BY 4.0" | slide_links }}</strong></p>
 </section>
 {% endif %}
 

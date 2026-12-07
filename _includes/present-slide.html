@@ -20,7 +20,7 @@
 {%- assign s_poll = sl.poll -%}
       <section data-background-color="#ffffff">
         <div class="dots"></div>
-        <div class="s-hud">Level <b>{{ include.num }}</b> · Step <b>{{ include.n }}/{{ include.total }}</b></div>
+        <div class="s-hud">Module <b>{{ include.num }}</b> – Step <b>{{ include.n }}/{{ include.total }}</b></div>
         <div class="s-wrap{% if sl.table or sl.cards %} has-table{% endif %}">
           <div class="s-grid{% if s_img %} two{% endif %}">
             <div>
@@ -67,7 +67,7 @@
               <div class="task">
                 <div class="task-top">
                   <span class="task-label">Your turn</span>
-                  {%- if sl.task.who %}<span class="task-who">· {{ sl.task.who }}</span>{% endif %}
+                  {%- if sl.task.who %}<span class="task-who">– {{ sl.task.who }}</span>{% endif %}
                   {%- if sl.task.minutes %}<button type="button" class="timer" data-sec="{{ sl.task.minutes | times: 60 }}" title="Start or pause the timer (T)"><span class="timer-act">&#9654; Start</span> <span class="timer-time">{{ sl.task.minutes }}:00</span></button><span class="timer-hint">or press T</span>{% endif %}
                 </div>
                 <ol class="task-steps">{% for t in sl.task.steps %}<li>{{ t | slide_links }}</li>{% endfor %}</ol>
@@ -92,7 +92,7 @@
       {%- if sl.answers %}
       <section data-background-color="#ffffff">
         <div class="dots"></div>
-        <div class="s-hud">Level <b>{{ include.num }}</b> · Step <b>{{ include.n }}/{{ include.total }}</b></div>
+        <div class="s-hud">Module <b>{{ include.num }}</b> – Step <b>{{ include.n }}/{{ include.total }}</b></div>
         <div class="s-wrap">
           <h2 class="s-head">{{ sl.answers.headline | default: 'Answers' }}</h2>
           <ul class="s-lines answers">{% for a in sl.answers.lines %}<li>{{ a | slide_links }}</li>{% endfor %}</ul>

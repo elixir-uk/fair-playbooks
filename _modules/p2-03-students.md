@@ -37,7 +37,10 @@ The framings the room judged strongest:
 - **Piggyback on what they already do.** Most students already back up their work religiously. Frame FAIR as "the backup you already do, plus a little cataloguing and metadata." They don't need a new habit, only a better version of one they have.
 - **"FAIR enough for your thesis."** Push back on the idea that "proper FAIR" is scary and complicated. Give them a short checklist of what their uni or community needs, and stop there.
 - **Make it about them.** "Helps future reusers" doesn't motivate a student. "Helps you, now" does.
-- The reframes that opened up the discussion: "How might we make a time-poor student see FAIR as saving them stress?" · "Give them something practical without having to understand all of FAIR" · "Make FAIR a normal part of research, not a bolt-on."
+- The reframes that opened up the discussion:
+  - "How might we make a time-poor student see FAIR as saving them stress?"
+  - "Give them something practical without having to understand all of FAIR"
+  - "Make FAIR a normal part of research, not a bolt-on."
 
 ## How to deliver it
 
@@ -53,4 +56,4 @@ Use these quotes word for word. They show that your pitch should lead with ease 
 
 ## Where this came from
 
-Contentathon #3 · Students and PhDs room · to be tested with real students at the October rollouts (Cluster A first) → refined into Playbook v2.
+Contentathon #3 – Students and PhDs room – to be tested with real students at the October rollouts (Cluster A first) → refined into Playbook v2.

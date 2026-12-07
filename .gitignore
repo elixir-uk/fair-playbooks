@@ -8,3 +8,5 @@ _site/
 .claude/worktrees/
 scripts/.venv/
 node_modules/
+
+.vscode/

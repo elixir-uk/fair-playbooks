@@ -4,7 +4,7 @@ Illustrations by Henning Falk for the NFDI4BIOIMAGE Consortium (2024), reused
 unchanged under the CC-BY 4.0 licence. Extracted at original resolution from the
 NFDI4BIOIMAGE postcards. Always show the citation below with the image.
 
-Source: https://doi.org/10.5281/zenodo.14186100 · https://nfdi4bioimage.de
+Source: https://doi.org/10.5281/zenodo.14186100 – https://nfdi4bioimage.de
 
 | File | Cite as |
 |---|---|

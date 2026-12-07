@@ -1,7 +1,7 @@
 ---
 title: "Advocating FAIR to decision-makers"
 number: 15
-status: outline   # see _data/statuses.yml
+status: talking-points   # see _data/statuses.yml
 summary: "How to win over people who hold budget, policy and staff time, such as RDM leads, librarians with clout and associate deans. Built from real objections at Contentathon #3. Covers the barriers, the framings that work (ROI, risk, prioritisation, FAIR as a journey), and the activities to deliver them."
 duration: 45
 prerequisites: []
@@ -26,14 +26,16 @@ The barriers they voted most important:
 - "Researchers say they've no time – do I push or not?"
 - "We'd need 100% FAIR compliance", when FAIR is better understood as a journey.
 - "What are the hidden costs – supporting secondary users, lost commercial opportunity?"
-- "No consequence to non-compliance." · "I need evidence / ROI before committing staff or money."
+- "No consequence to non-compliance."
+- "I need evidence / ROI before committing staff or money."
 
 ## What works (the hooks that answer them)
 
 **On prioritisation (how do we value data?):**
 
 - "FAIR data raises others' confidence in the research → more citation and reach."
-- "Metadata is a love note to the future." · "Making data FAIR is like giving archaeologists a map – spend less time digging, more time discovering."
+- "Metadata is a love note to the future."
+- "Making data FAIR is like giving archaeologists a map – spend less time digging, more time discovering."
 - Turn the barrier into the session. Run an activity that defines all the ways a research object can have value.
 
 **On "researchers have no time":**
@@ -41,7 +43,14 @@ The barriers they voted most important:
 - "There's no future value in data that isn't understandable – even to the team who made it." Present FAIR as credibility insurance in the age of AI slop.
 - Bring in expert support early, at the grant-writing stage. Train PIs on data-management software that links the plan to the data across the whole grant.
 
-**For the one exec slide:** the cost of not making data FAIR · FOMO ("competitor institute X is already doing A, B, C") · funder and compliance risk · responsible-AI readiness · data as an exploitable asset · getting "data risk" onto the institutional risk register so that someone senior is responsible for it.
+**For the one exec slide:**
+
+- the cost of not making data FAIR
+- FOMO ("competitor institute X is already doing A, B, C")
+- funder and compliance risk
+- responsible-AI readiness
+- data as an exploitable asset
+- getting "data risk" onto the institutional risk register so that someone senior is responsible for it.
 
 ## How to deliver it
 
@@ -58,4 +67,4 @@ The room rated these two demos highest:
 
 ## Where this came from
 
-Contentathon #3 · Decision-makers room · to be tested at the October rollouts → refined into Playbook v2.
+Contentathon #3 – Decision-makers room – to be tested at the October rollouts → refined into Playbook v2.

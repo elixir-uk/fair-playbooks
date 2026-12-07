@@ -43,7 +43,7 @@ session:
       image:
         src: "/assets/images/nfdi4bioimage/imaging-data-lifecycle.jpg"
         alt: "Cartoon of the imaging data lifecycle, with a researcher's excuse at each stage, captioned Been there, done that"
-        credit: "“Imaging Data Lifecycle”, NFDI4BIOIMAGE Consortium (2024): NFDI4BIOIMAGE data management illustrations by Henning Falk, Zenodo, https://doi.org/10.5281/zenodo.14186100, CC-BY 4.0"
+        credit: "“Imaging Data Lifecycle”, NFDI4BIOIMAGE Consortium (2024): NFDI4BIOIMAGE data management illustrations by Henning Falk, Zenodo, [https://doi.org/10.5281/zenodo.14186100](https://doi.org/10.5281/zenodo.14186100), CC-BY 4.0"
   - title: "Where are you on the lifecycle?"
     minutes: "8–18"
     cut: "Cover only the stages people in the room are at."
@@ -62,7 +62,7 @@ session:
     optional: true
     cut: "Set as take-home."
     script: "A few questions before deciding what to do. Work on your own dataset, or a realistic one if you don't have it to hand. Metadata only, or the data too? Could you describe it to someone else? What metadata already exists? Sequencing providers and core facilities often supply some. Who owns it, and who can you still contact? Are there any legal or ethical limits? And where will it go?"
-    tip: "This works as individual work, in pairs or as a take-home. Make sure people understand that FAIR is not the same as open. Before the session, check whether the project already has a data management plan (ask your research office or look in DMPonline). It often answers half of these questions. Point people to <a href='https://rdmkit.elixir-europe.org/data_management_plan'>RDMkit on data management plans</a> and the <a href='https://ds-wizard.org'>Data Stewardship Wizard</a>."
+    tip: "This works as individual work, in pairs or as a take-home. Make sure people understand that FAIR is not the same as open. Before the session, check whether the project already has a data management plan (ask your research office or look in [DMPonline](https://dmponline.dcc.ac.uk)). It often answers half of these questions. Point people to <a href='https://rdmkit.elixir-europe.org/data_management_plan'>RDMkit on data management plans</a> and the <a href='https://ds-wizard.org'>Data Stewardship Wizard</a>."
     slide:
       headline: "Know what you've got"
       lines:
@@ -73,7 +73,7 @@ session:
       image:
         src: "/assets/images/nfdi4bioimage/datasets-anonymous.jpg"
         alt: "Cartoon of three datasets in a support group called Datasets Anonymous, unsure of their own acquisition date, channels and cell line"
-        credit: "“Datasets Anonymous”, NFDI4BIOIMAGE Consortium (2024): NFDI4BIOIMAGE data management illustrations by Henning Falk, Zenodo, https://doi.org/10.5281/zenodo.14186100, CC-BY 4.0"
+        credit: "“Datasets Anonymous”, NFDI4BIOIMAGE Consortium (2024): NFDI4BIOIMAGE data management illustrations by Henning Falk, Zenodo, [https://doi.org/10.5281/zenodo.14186100](https://doi.org/10.5281/zenodo.14186100), CC-BY 4.0"
   - title: "Triage: quick wins vs deeper retrofit"
     minutes: "23–28"
     checkpoint: true
@@ -199,7 +199,7 @@ Fill these in before you run the session. If you have set up your [institution p
 - **Licences**: <span class="repo-slot" data-profile-help="licensing">[ library scholarly communications ]</span>
 - **Research data support**: <span class="repo-slot" data-profile-team>[ set up your institution profile ]</span>
 - **Retention policy for legacy data**: [ link to your records-retention policy ]
-- **Where project DMPs are kept** (for example DMPonline or the research office), so you can find a project's plan before the session: [ link ]
+- **Where project DMPs are kept** (for example [DMPonline](https://dmponline.dcc.ac.uk) or the research office), so you can find a project's plan before the session: [ link ]
 - **How your institution mints identifiers for legacy data**, if it does: [ process or contact ]
 - **Optional:** swap the imaging cartoons for ones closer to your audience's discipline, keeping a full attribution line.
 
@@ -224,7 +224,7 @@ Fill these in before you run the session. If you have set up your [institution p
 
 | Principle | In plain language | Minimum when you can't do it fully | Who can help |
 |---|---|---|---|
-| **F1** persistent identifier | Make your data permanently findable, in case you or someone else needs it again. | Required. Deposit in a generalist or institutional repository for a DOI. If the institutional repository can't mint one, also deposit somewhere that can (e.g. Zenodo). | <span class="repo-slot" data-profile-repo>[ your repository team ]</span> |
+| **F1** persistent identifier | Make your data permanently findable, in case you or someone else needs it again. | Required. Deposit in a generalist or institutional repository for a DOI. If the institutional repository can't mint one, also deposit somewhere that can (e.g. [Zenodo](https://zenodo.org)). | <span class="repo-slot" data-profile-repo>[ your repository team ]</span> |
 | **F2** rich metadata | Describe your data so people looking for datasets like it can find it. | Keywords in the title and record; choose the topic or data type in the repository. | <span class="repo-slot" data-profile-repo>[ your repository team ]</span> |
 | **F3** metadata names the data | Connect your metadata to your data so people can find both. | Required. Link metadata and data to each other. | <span class="repo-slot" data-profile-repo>[ your repository team ]</span> |
 | **F4** searchable | Let people search for your data. | Required. If the data must sit somewhere unsearchable, add a metadata-only record in a searchable repository that points to it. | <span class="repo-slot" data-profile-repo>[ your repository team ]</span> |
@@ -248,7 +248,7 @@ Fill these in before you run the session. If you have set up your [institution p
 - **I3.** Check that every source cited has a persistent identifier. Related links can be harvested from [OLS](https://www.ebi.ac.uk/ols4/) or [OpenAlex](https://openalex.org).
 - **R1.1.** Plain-English licence summaries: [tl;drLegal](https://www.tldrlegal.com). Guidance: OpenAIRE's [How do I license my research data?](https://www.openaire.eu/how-do-i-license-my-research-data). Collaborators, industry partners and consent forms may limit which licences you can use.
 - **R1.2.** Published, not FAIRly: the methods section often holds enough provenance. Legacy: contact the producer, or look for related theses, lab books or a lab technician who remembers.
-- **R1.3.** Support one to three standards across the institution rather than many; [ARC](https://arc-rdm.org) and [BIDS](https://bids.neuroimaging.io) are examples some institutions use. Keep structural metadata (e.g. RO-Crate) separate from content.
+- **R1.3.** Support one to three standards across the institution rather than many; [ARC](https://arc-rdm.org) and [BIDS](https://bids.neuroimaging.io) are examples some institutions use. Keep structural metadata (e.g. [RO-Crate](https://www.researchobject.org/ro-crate/)) separate from content.
 - **Legacy, generally:** harvest embedded metadata with [ExifTool](https://exiftool.org) to build a file inventory. If an AI tool helps summarise it, validate the output and record its use as provenance.
 - **All cases:** FAIR does not mean open. A closed dataset can still be FAIR.
 

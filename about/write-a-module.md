@@ -52,7 +52,7 @@ playbook: [fairification]
 
 | Field | What it does |
 |---|---|
-| `title`, `number` | The module's name and number. The number sets the order and appears as "Module 03" and "Level 03". |
+| `title`, `number` | The module's name and number. The number sets the order and appears as "Module 03". |
 | `summary` | Shown in the module list and in the session builder's suggestions. |
 | `certificate` | What the certificate of attendance says people took part in, e.g. "Making existing research data FAIR". Write it as a topic, not the module's title. If you leave it out, the certificate uses the title. |
 | `slide_title`, `slide_subtitle` | The title slide. If you leave them out, the title slide uses `title`. |
@@ -65,7 +65,7 @@ playbook: [fairification]
 | `playbook` | `fairification` or `communicate-advocate`. |
 | `isSideRoom` | `true` for a side-room module: it gets a side-room icon instead of a number. |
 | `status` | Leave it out when the module has a full session people can run. `in-progress` (being written) or `outline` (notes only, not planned as a full session) adds a label on its card, page and journeys, and keeps it out of Build a session, the promo kit and certificates. The labels and explanations are in `_data/statuses.yml`. |
-| `variant` | Only when a module exists in two versions side by side, e.g. `"A · as submitted"` and `"B · playbook"`. Shown as a label on both. Add `in_builder: false` to the version that shouldn't be suggested in Build a session. |
+| `variant` | Only when a module exists in two versions side by side, e.g. `"A – as submitted"` and `"B – playbook"`. Shown as a label on both. Add `in_builder: false` to the version that shouldn't be suggested in Build a session. |
 
 Values the session builder understands. Each one is a button in [Build a session](../../recommend/):
 
@@ -99,9 +99,9 @@ Here is how that works out in [module 03](../../modules/03-no-standards/):
 | Step | Time | Slides the room sees, in order |
 |---|---|---|
 | 1. Why spreadsheets need attention | 5 min | Why spreadsheets need special attention |
-| 3. What can you do with this data? | 10 min | The messy table with a "Your turn" box · What's wrong with it (the answers) |
-| 5. Fix the table | 8 min | Fix the table · One way to fix it |
-| 6. Build it FAIR from the start | 12 min | Build FAIR from the beginning · Three kinds of metadata · The data dictionary is essential · Write the data dictionary · Example entries · Document every transformation · Make it findable |
+| 3. What can you do with this data? | 10 min | The messy table with a "Your turn" box<br>What's wrong with it (the answers) |
+| 5. Fix the table | 8 min | Fix the table<br>One way to fix it |
+| 6. Build it FAIR from the start | 12 min | Build FAIR from the beginning<br>Three kinds of metadata<br>The data dictionary is essential<br>Write the data dictionary<br>Example entries<br>Document every transformation<br>Make it findable |
 
 So you write the session in two layers: first the steps (what happens, for how long, what the facilitator says), then, inside each step, the slides (what people look at).
 
@@ -201,7 +201,7 @@ A slide is built from blocks. Use the ones you need and leave the rest out. Each
     then: "One pair reads out their treatment entry"
 ```
 
-![Slide with a "Your turn · In pairs" box, a 4:00 timer, three numbered steps and a "Then" line](../../assets/images/guide/slide-task.jpg)
+![Slide with a "Your turn – In pairs" box, a 4:00 timer, three numbered steps and a "Then" line](../../assets/images/guide/slide-task.jpg)
 
 Use a task whenever people are meant to do something, so the room always knows what, with whom and for how long. `minutes` adds the countdown timer: click it or press T to start and pause, and it flashes at zero.
 

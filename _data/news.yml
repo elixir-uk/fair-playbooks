@@ -1,0 +1,21 @@
+# News, in the ELIXIR Toolkit Theme format: name, date (YYYY-MM-DD) and a
+# Markdown description. Newest first is not required: the page sorts by date.
+
+- name: CoSeC Conference, part of CIUK
+  date: 2026-12-02
+  description: Manchester. Talk and poster on the FAIR-in-action Bridge by Xènia Pérez Sitjà, with a live demo of the playbook site.
+- name: ELIXIR-UK All Hands Meeting
+  date: 2026-11-25
+  description: Liverpool, 25–26 November. Presented by Xènia Pérez Sitjà.
+- name: CaSDaR Data Steward Conference
+  date: 2026-11-17
+  description: Manchester and online, 17–18 November. Presented by Robert Andrews.
+- name: NorthernBUG 16
+  date: 2026-07-24
+  description: University of Bradford. A talk on ELIXIR-UK and a table activity, with around 75 registered, more than half of them PhD and master's students.
+- name: ELIXIR All Hands
+  date: 2026-06-08
+  description: Lyon, France, 8–10 June. Poster.
+- name: BioFAIR Showcase
+  date: 2026-05-14
+  description: Cambridge, 14–15 May. Poster.

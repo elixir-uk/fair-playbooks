@@ -1,0 +1,12 @@
+# Site visits, in the ELIXIR Toolkit Theme events format. Add a visit here once
+# it has a date; until then it stays in _data/visits.yml (confirmed or exploring).
+# Fields: name, startDate (YYYY-MM-DD), endDate (optional), startTime and
+# endTime (optional), location, description (Markdown, links allowed).
+# The Events page splits upcoming and past at today's date.
+#
+# Example:
+# - name: Cardiff University visit
+#   startDate: 2027-01-20
+#   location: Cardiff University
+#   description: A module run as a course and a game run as a stand, co-hosted with the local RDM team.
+[]

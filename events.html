@@ -1,0 +1,77 @@
+---
+layout: default
+title: Events and news
+permalink: /events/
+description: "Where the FAIR-in-action Playbook is being run and shown: upcoming visits and past events."
+---
+<h1>Events and news</h1>
+
+{%- assign visits = site.data.visits -%}
+<section id="coming-up">
+  <h2>Site visits</h2>
+  <p class="muted">We're taking the playbook to universities across the UK. Each visit is a module run as a course and a game run as a stand, co-hosted with the local team. RDM professionals from nearby universities are invited to audit the sessions, and we cover their travel and costs.</p>
+
+  <h3>Next stops<br><span class="muted">{{ visits.confirmed.window }}</span></h3>
+  <div class="yours-grid">
+    {%- for v in visits.confirmed.places %}
+    <div class="yours-step">
+      <div class="yours-num">{{ forloop.index }}</div>
+      <strong>{{ v.city }}</strong>
+      <p class="muted">{{ v.host }}{% if v.date %} – {{ v.date }}{% endif %}</p>
+    </div>
+    {%- endfor %}
+  </div>
+
+  <h3>Exploring<br><span class="muted">{{ visits.exploring.note | downcase }}</span></h3>
+  <div class="yours-grid">
+    {%- for v in visits.exploring.places %}
+    <div class="yours-step">
+      <div class="yours-num">?</div>
+      <strong>{{ v.city }}</strong>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+{%- assign evs = site.data.events %}
+{%- if evs and evs.size > 0 %}
+{%- assign evs = evs | sort: "startDate" | reverse %}
+<section id="dated-visits">
+  <h3 class="upcoming-head" hidden>Upcoming</h3>
+  <ul class="event-list" data-when="upcoming"></ul>
+  <h3 class="past-head">Past visits</h3>
+  <ul class="event-list" data-when="past">
+    {%- for e in evs %}
+    <li data-start="{{ e.startDate | date: '%Y-%m-%d' }}">
+      <strong>{{ e.name }}</strong><br>
+      <span class="muted">{{ e.startDate | date: "%-d %B %Y" }}{% if e.endDate %} to {{ e.endDate | date: "%-d %B %Y" }}{% endif %}{% if e.startTime %}, {{ e.startTime }}{% endif %}{% if e.endTime %} to {{ e.endTime }}{% endif %}{% if e.location %} – {{ e.location }}{% endif %}</span>
+      {%- if e.description %}{{ e.description | markdownify }}{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+<script>
+  /* As in the ELIXIR Toolkit Theme: visits starting today or later move to Upcoming, in the browser. */
+  (function () {
+    var today = new Date().toISOString().slice(0, 10);
+    var up = document.querySelector('[data-when="upcoming"]'), past = document.querySelector('[data-when="past"]');
+    Array.prototype.slice.call(past.children).filter(function (li) { return li.dataset.start >= today; }).reverse().forEach(function (li) { up.appendChild(li); });
+    document.querySelector('.upcoming-head').hidden = !up.children.length;
+    document.querySelector('.past-head').hidden = !past.children.length;
+  })();
+</script>
+{%- endif %}
+
+<section id="news">
+  <h2>News</h2>
+  {%- assign news = site.data.news | sort: "date" | reverse %}
+  <ul class="event-list">
+    {%- for n in news %}
+    <li>
+      <strong>{{ n.name }}</strong><br>
+      <span class="muted">{{ n.date | date: "%-d %B %Y" }}</span>
+      {%- if n.description %}{{ n.description | markdownify }}{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

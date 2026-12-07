@@ -110,6 +110,6 @@ Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy
 
 ## Licence
 
-The site, slides and guides state CC BY 4.0 for the playbook's own content. Reused material keeps its own licence and is credited where it's used (each module's "Built from" list, and the credits slide in the downloads). Fonts: SIL Open Font License. Vendored libraries: MIT (licences alongside them in `assets/vendor/`).
+The site, slides and guides state CC BY 4.0 for the playbook's own content. Reused material keeps its own licence and is credited where it's used (each module's "Built from" list, and the credits slide in the downloads). Fonts: Lato, JetBrains Mono and Press Start 2P, SIL Open Font License 1.1, loaded from Google Fonts. Vendored libraries: MIT (licences alongside them in `assets/vendor/`).
 
 **To do:** the repository has no `LICENSE` file yet. Add one (CC BY 4.0 for content; a code licence such as MIT if wanted) before others fork it.

@@ -28,7 +28,7 @@ layout: default
     {% if page.group_size %}<div><dt>Group size</dt><dd>{{ page.group_size }}</dd></div>{% endif %}
     {% if page.time %}<div><dt>Time</dt><dd>{{ page.time }}</dd></div>{% endif %}
     {% if page.prep %}<div><dt>Prep</dt><dd>{{ page.prep }}</dd></div>{% endif %}
-    {% if page.materials %}<div><dt>Materials</dt><dd>{{ page.materials }}</dd></div>{% endif %}
+    {% if page.materials %}<div><dt>Materials</dt><dd>{{ page.materials | slide_links }}</dd></div>{% endif %}
     {% if page.drop_in %}<div><dt>Drop-in stand</dt><dd>{{ page.drop_in }} <a href="#run-it-as-a-drop-in-stand">How to run it</a></dd></div>{% endif %}
   </dl>
 </section>
@@ -37,7 +37,7 @@ layout: default
 {% if page.source %}
 <section class="sources-strip">
   <span class="sources-eyebrow">Adapted from</span>
-  <p>{{ page.source }}{% if page.source_url %} – <a href="{{ page.source_url }}">{{ page.source_url }}</a>{% endif %} · <strong>{{ page.licence | default: "CC-BY 4.0" }}</strong></p>
+  <p>{{ page.source | slide_links }}{% if page.source_url %} – <a href="{{ page.source_url }}">{{ page.source_url }}</a>{% endif %} – <strong>{{ page.licence | default: "CC-BY 4.0" | slide_links }}</strong></p>
 </section>
 {% endif %}
 

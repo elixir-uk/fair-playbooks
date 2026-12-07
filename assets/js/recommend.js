@@ -104,7 +104,7 @@
       }
     }
     if (parts.length === 0) return 'Indirect match based on related tags.';
-    return parts.join(' · ');
+    return parts.join(' – ');
   }
 
   // Game-style stats and the resources you take into the room ("loot")
@@ -128,7 +128,7 @@
     const minutes = mod.minutes;
     return '' +
       '<div class="primary-card">' +
-      '<div class="primary-tag"><span class="pixel-icon" data-pixel-icon="star"></span>Main quest · ' + band.label + '</div>' +
+      '<div class="primary-tag"><span class="pixel-icon" data-pixel-icon="star"></span>Main quest – ' + band.label + '</div>' +
       '<h3 class="primary-title">' + mod.title + '</h3>' +
       '<p class="primary-summary">' + mod.summary + '</p>' +
       '<div class="primary-reason">' + reasoningSentence(matched) + '</div>' +
@@ -161,7 +161,7 @@
       '<a class="secondary-card" href="' + g.url + '">' +
       '<div class="secondary-band" data-tone="good">Game</div>' +
       '<div class="secondary-body">' +
-      '<div class="secondary-meta"><span class="secondary-time">' + esc(g.time || '') + (g.dropIn ? ' · works as a drop-in stand' : '') + '</span></div>' +
+      '<div class="secondary-meta"><span class="secondary-time">' + esc(g.time || '') + (g.dropIn ? ' – works as a drop-in stand' : '') + '</span></div>' +
       '<strong class="secondary-title">' + esc(g.title) + '</strong>' +
       '<div class="secondary-reason">' + reasoningSentence(item.matched) + '</div>' +
       '</div><div class="secondary-arrow">→</div></a>';

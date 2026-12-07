@@ -20,18 +20,18 @@
 {%- assign s_poll = sl.poll -%}
       <section data-background-color="#ffffff">
         <div class="dots"></div>
-        <div class="s-hud">Level <b>{{ include.num }}</b> · Step <b>{{ include.n }}/{{ include.total }}</b></div>
+        <div class="s-hud">Module <b>{{ include.num }}</b> – Step <b>{{ include.n }}/{{ include.total }}</b></div>
         <div class="s-wrap{% if sl.table or sl.cards %} has-table{% endif %}">
           <div class="s-grid{% if s_img %} two{% endif %}">
             <div>
               <h2 class="s-head">{{ s_head }}</h2>
-              {%- if sl.intro %}<p class="s-intro">{{ sl.intro }}</p>{% endif %}
+              {%- if sl.intro %}<p class="s-intro">{{ sl.intro | slide_links }}</p>{% endif %}
               {%- if sl.table %}
               <table class="s-table{% if sl.table.mono %} mono{% endif %}">
                 <thead><tr>{% for h in sl.table.head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
-                <tbody>{% for row in sl.table.rows %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+                <tbody>{% for row in sl.table.rows %}<tr>{% for c in row %}<td>{{ c | slide_links }}</td>{% endfor %}</tr>{% endfor %}</tbody>
               </table>
-              {%- if sl.table.credit %}<p class="poll-foot">{{ sl.table.credit }}</p>{% endif %}
+              {%- if sl.table.credit %}<p class="poll-foot">{{ sl.table.credit | slide_links }}</p>{% endif %}
               {%- endif %}
               {%- if sl.cards %}
               <div class="s-cards n{{ sl.cards.size }}{% if sl.numbered %} numbered{% endif %}">
@@ -39,14 +39,14 @@
                 <div class="s-card">
                   {%- if sl.numbered %}<span class="s-card-num">{{ forloop.index }}</span>{% endif %}
                   {%- if c.title %}<p class="s-card-title">{{ c.title }}</p>{% endif %}
-                  {%- if c.text %}<p class="s-card-text">{{ c.text }}</p>{% endif %}
-                  {%- if c.items %}<ul class="s-card-items">{% for it in c.items %}<li>{{ it }}</li>{% endfor %}</ul>{% endif %}
+                  {%- if c.text %}<p class="s-card-text">{{ c.text | slide_links }}</p>{% endif %}
+                  {%- if c.items %}<ul class="s-card-items">{% for it in c.items %}<li>{{ it | slide_links }}</li>{% endfor %}</ul>{% endif %}
                 </div>
                 {%- endfor %}
               </div>
               {%- endif %}
               {%- if s_lines and s_lines.size > 0 %}
-              <ul class="s-lines{% if s_lines.size > 4 %} dense{% endif %}">{% for pt in s_lines %}<li>{{ pt }}</li>{% endfor %}</ul>
+              <ul class="s-lines{% if s_lines.size > 4 %} dense{% endif %}">{% for pt in s_lines %}<li>{{ pt | slide_links }}</li>{% endfor %}</ul>
               {%- endif %}
               {%- if s_poll %}
               <div class="poll" data-poll-id="{{ include.slug }}-{{ include.n }}{% if include.k > 1 %}-{{ include.k }}{% endif %}">
@@ -67,18 +67,18 @@
               <div class="task">
                 <div class="task-top">
                   <span class="task-label">Your turn</span>
-                  {%- if sl.task.who %}<span class="task-who">· {{ sl.task.who }}</span>{% endif %}
-                  {%- if sl.task.minutes %}<button type="button" class="timer" data-sec="{{ sl.task.minutes | times: 60 }}" title="Start or pause the timer (T)">{{ sl.task.minutes }}:00</button>{% endif %}
+                  {%- if sl.task.who %}<span class="task-who">– {{ sl.task.who }}</span>{% endif %}
+                  {%- if sl.task.minutes %}<button type="button" class="timer" data-sec="{{ sl.task.minutes | times: 60 }}" title="Start or pause the timer (T)"><span class="timer-act">&#9654; Start</span> <span class="timer-time">{{ sl.task.minutes }}:00</span></button><span class="timer-hint">or press T</span>{% endif %}
                 </div>
-                <ol class="task-steps">{% for t in sl.task.steps %}<li>{{ t }}</li>{% endfor %}</ol>
-                {%- if sl.task.then %}<p class="task-then"><b>Then</b>{{ sl.task.then }}</p>{% endif %}
+                <ol class="task-steps">{% for t in sl.task.steps %}<li>{{ t | slide_links }}</li>{% endfor %}</ol>
+                {%- if sl.task.then %}<p class="task-then"><b>Then</b>{{ sl.task.then | slide_links }}</p>{% endif %}
               </div>
-              {%- elsif s_prompt %}<p class="s-prompt">{{ s_prompt }}</p>{% endif %}
+              {%- elsif s_prompt %}<p class="s-prompt">{{ s_prompt | slide_links }}</p>{% endif %}
             </div>
             {%- if s_img %}
             <figure class="s-fig">
               <img src="{{ s_img.src | relative_url }}" alt="{{ s_img.alt | escape }}" onerror="this.closest('figure').hidden=true" />
-              {%- if s_img.credit %}<figcaption>{{ s_img.credit }}</figcaption>{% endif %}
+              {%- if s_img.credit %}<figcaption>{{ s_img.credit | slide_links }}</figcaption>{% endif %}
             </figure>
             {%- endif %}
           </div>
@@ -92,11 +92,11 @@
       {%- if sl.answers %}
       <section data-background-color="#ffffff">
         <div class="dots"></div>
-        <div class="s-hud">Level <b>{{ include.num }}</b> · Step <b>{{ include.n }}/{{ include.total }}</b></div>
+        <div class="s-hud">Module <b>{{ include.num }}</b> – Step <b>{{ include.n }}/{{ include.total }}</b></div>
         <div class="s-wrap">
           <h2 class="s-head">{{ sl.answers.headline | default: 'Answers' }}</h2>
-          <ul class="s-lines answers">{% for a in sl.answers.lines %}<li>{{ a }}</li>{% endfor %}</ul>
-          {%- if sl.answers.prompt %}<p class="s-prompt">{{ sl.answers.prompt }}</p>{% endif %}
+          <ul class="s-lines answers">{% for a in sl.answers.lines %}<li>{{ a | slide_links }}</li>{% endfor %}</ul>
+          {%- if sl.answers.prompt %}<p class="s-prompt">{{ sl.answers.prompt | slide_links }}</p>{% endif %}
         </div>
       </section>
       {%- endif %}

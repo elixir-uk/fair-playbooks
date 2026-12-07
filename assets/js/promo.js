@@ -6,7 +6,7 @@
    A4 flyer are identical. Colours and logo come from the institution
    profile (live CSS tokens). Characters come from PixelPeople.cast.
 
-   Formats (px): slide 1920×1080 · square 1080×1080 · a4 1240×1754 (150 dpi)
+   Formats (px): slide 1920×1080 – square 1080×1080 – a4 1240×1754 (150 dpi)
    ═══════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -25,7 +25,7 @@
     var og = document.createElement('optgroup'); og.label = g[0];
     g[1].forEach(function (it) {
       all[it.id] = it;
-      var o = document.createElement('option'); o.value = it.id; o.textContent = it.kind + ' · ' + it.title; og.appendChild(o);
+      var o = document.createElement('option'); o.value = it.id; o.textContent = it.kind + ' – ' + it.title; og.appendChild(o);
     });
     select.appendChild(og);
   });
@@ -136,7 +136,7 @@
       o.push('<image href="' + esc(d.logo) + '" x="' + (lx + 8) + '" y="' + (m + 8) + '" width="' + (Math.round(lh * 2.4) - 16) + '" height="' + (lh - 16) + '" preserveAspectRatio="xMidYMid meet"/>');
     }
     var cr = Math.round(base * 0.021);
-    o.push('<text class="lt" x="' + (W - m) + '" y="' + (m + Math.round(lh * 0.45)) + '" font-size="' + cr + '" text-anchor="end" fill="' + T.light + '">ELIXIR-UK RDM Club · FAIR-in-action Playbook</text>');
+    o.push('<text class="lt" x="' + (W - m) + '" y="' + (m + Math.round(lh * 0.45)) + '" font-size="' + cr + '" text-anchor="end" fill="' + T.light + '">ELIXIR-UK RDM Club – FAIR-in-action Playbook</text>');
     o.push('<text class="lt" x="' + (W - m) + '" y="' + (m + Math.round(lh * 0.45) + Math.round(cr * 1.5)) + '" font-size="' + cr + '" text-anchor="end" fill="' + T.light + '" opacity=".75">commissioned by BioFAIR</text>');
 
     // Content is laid out top-down into columns; each column then scales
@@ -298,7 +298,7 @@
   function announcement() {
     var d = values();
     var when = [d.date, d.time].filter(Boolean).join(', ');
-    return [d.title, d.tagline, [when, d.place].filter(Boolean).join(' · '), d.book ? 'Sign up: ' + d.book : '', 'Part of the FAIR-in-action Playbook from the ELIXIR-UK RDM Club.'].filter(Boolean).join('\n');
+    return [d.title, d.tagline, [when, d.place].filter(Boolean).join(' – '), d.book ? 'Sign up: ' + d.book : '', 'Part of the FAIR-in-action Playbook from the ELIXIR-UK RDM Club.'].filter(Boolean).join('\n');
   }
 
   select.addEventListener('change', function () { fillFromSession(); draw(); });

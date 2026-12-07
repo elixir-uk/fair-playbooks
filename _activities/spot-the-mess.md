@@ -6,11 +6,11 @@ audience_label: "Students, PhDs, researchers – any size"
 group_size: "Pairs"
 time: "15–20 min"
 prep: "Download the messy spreadsheet and check it opens on the devices people will use. Have the list of common mistakes on your screen."
-materials: "The messy survey spreadsheet (Data Carpentry, on Figshare), a laptop or tablet per pair; the common mistakes list as your answer key"
+materials: "The messy survey spreadsheet ([Data Carpentry](https://datacarpentry.org), on Figshare), a laptop or tablet per pair; the common mistakes list as your answer key"
 drop_in: "2–3 minutes a visitor. One tab of the spreadsheet printed as a big poster, sticky notes."
-source: "Data Carpentry, Spreadsheets for ecologists: \"Formatting data tables in spreadsheets\" exercise and \"Common spreadsheet errors\". Reused unchanged."
+source: "[Data Carpentry](https://datacarpentry.org), Spreadsheets for ecologists: \"Formatting data tables in spreadsheets\" exercise and \"Common spreadsheet errors\". Reused unchanged."
 source_url: "https://datacarpentry.github.io/spreadsheet-ecology-lesson/01-format-data.html"
-licence: "CC BY 4.0 (Data Carpentry lesson materials). This run-sheet and stand sign: CC BY 4.0."
+licence: "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([Data Carpentry](https://datacarpentry.org) lesson materials). This run-sheet and stand sign: CC BY 4.0."
 playbook: [communicate-advocate]
 # For Build a session (values in _data/choices.yml)
 audience: [phd-student, researcher, postdoc, rdm-peer]

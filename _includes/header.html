@@ -15,9 +15,12 @@
       <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
     </button>
     <nav aria-label="Main" id="main-nav">
-      <a href="{{ '/modules/' | relative_url }}"{% if u contains '/modules/' %} aria-current="page"{% endif %}>Modules</a>
+      {%- assign tp = false -%}{%- if page.status == 'talking-points' or u contains '/talking-points/' -%}{%- assign tp = true -%}{%- endif %}
+      <a href="{{ '/modules/' | relative_url }}"{% if u contains '/modules/' and tp == false %} aria-current="page"{% endif %}>Modules</a>
       <a href="{{ '/journeys/' | relative_url }}"{% if u contains '/journeys/' %} aria-current="page"{% endif %}>Journeys</a>
       <a href="{{ '/activities/' | relative_url }}"{% if u contains '/activities/' %} aria-current="page"{% endif %}>Games</a>
+      <a href="{{ '/talking-points/' | relative_url }}"{% if tp %} aria-current="page"{% endif %}>Talking points</a>
+      <a href="{{ '/events/' | relative_url }}"{% if u contains '/events/' %} aria-current="page"{% endif %}>Events and news</a>
       <a href="{{ '/about/' | relative_url }}"{% if u contains '/about/' %} aria-current="page"{% endif %}>About</a>
       <a href="{{ '/recommend/' | relative_url }}" class="nav-start"{% if u contains '/recommend/' %} aria-current="page"{% endif %}>Build a session</a>
     </nav>

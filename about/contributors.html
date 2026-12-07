@@ -19,8 +19,8 @@ permalink: /about/contributors/
   {%- for p in people %}
   <li>
     <strong>{{ p.name }}</strong>{% if p.affiliation %}, {{ p.affiliation }}{% endif %}{% if p.role %} – {{ p.role }}{% endif %}
-    {%- if p.orcid %} · <a href="https://orcid.org/{{ p.orcid }}" aria-label="ORCID for {{ p.name }}">ORCID</a>{% endif %}
-    {%- if p.github %} · <a href="https://github.com/{{ p.github }}" aria-label="GitHub profile for {{ p.name }}">GitHub</a>{% endif %}
+    {%- if p.orcid %} – <a href="https://orcid.org/{{ p.orcid }}" aria-label="ORCID for {{ p.name }}">ORCID</a>{% endif %}
+    {%- if p.github %} – <a href="https://github.com/{{ p.github }}" aria-label="GitHub profile for {{ p.name }}">GitHub</a>{% endif %}
   </li>
   {%- endfor %}
 </ul>

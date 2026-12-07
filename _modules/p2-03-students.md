@@ -1,7 +1,7 @@
 ---
 title: "Advocating FAIR to students and PhDs"
 number: 13
-status: outline   # see _data/statuses.yml
+status: talking-points   # see _data/statuses.yml
 summary: "How to win over early-career researchers who generate the data, were never formally taught FAIR, and aren't graded on it. Built from real objections at Contentathon #3. Covers the barriers that stop them, the framings that work, and an activity to deliver it."
 duration: 40
 prerequisites: []
@@ -37,7 +37,10 @@ The framings the room judged strongest:
 - **Piggyback on what they already do.** Most students already back up their work religiously. Frame FAIR as "the backup you already do, plus a little cataloguing and metadata." They don't need a new habit, only a better version of one they have.
 - **"FAIR enough for your thesis."** Push back on the idea that "proper FAIR" is scary and complicated. Give them a short checklist of what their uni or community needs, and stop there.
 - **Make it about them.** "Helps future reusers" doesn't motivate a student. "Helps you, now" does.
-- The reframes that opened up the discussion: "How might we make a time-poor student see FAIR as saving them stress?" · "Give them something practical without having to understand all of FAIR" · "Make FAIR a normal part of research, not a bolt-on."
+- The reframes that opened up the discussion:
+  - "How might we make a time-poor student see FAIR as saving them stress?"
+  - "Give them something practical without having to understand all of FAIR"
+  - "Make FAIR a normal part of research, not a bolt-on."
 
 ## How to deliver it
 
@@ -53,4 +56,4 @@ Use these quotes word for word. They show that your pitch should lead with ease 
 
 ## Where this came from
 
-Contentathon #3 · Students and PhDs room · to be tested with real students at the October rollouts (Cluster A first) → refined into Playbook v2.
+Contentathon #3 – Students and PhDs room – to be tested with real students at the October rollouts (Cluster A first) → refined into Playbook v2.

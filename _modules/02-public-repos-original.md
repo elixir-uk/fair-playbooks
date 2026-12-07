@@ -1,7 +1,7 @@
 ---
 title: "When submitting data to a public repository solves most of the problem"
 number: 2
-variant: "A · as submitted"   # shown as a label on its card and page; version B is 02-public-repos
+variant: "A – as submitted"   # shown as a label on its card and page; version B is 02-public-repos
 in_builder: false             # not suggested in Build a session, certificates or promo
 sitemap: false
 summary: "The RNA-seq module exactly as its lead submitted it: the FAIR principles explained by checking them off on a real ArrayExpress dataset. Kept for comparison with the playbook version."

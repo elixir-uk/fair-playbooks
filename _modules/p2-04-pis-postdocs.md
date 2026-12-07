@@ -1,7 +1,7 @@
 ---
 title: "Advocating FAIR to PIs and senior postdocs"
 number: 14
-status: outline   # see _data/statuses.yml
+status: talking-points   # see _data/statuses.yml
 summary: "How to win over the people driving the science. They are short of time and engage mainly when a funder or journal forces them to. Built from real objections at Contentathon #3. Covers the barriers, the framings that work (recognition, saved time, expert support), and how to deliver them."
 duration: 45
 prerequisites: []
@@ -51,4 +51,4 @@ Recognition-led framings work best as one strong slide plus a story, such as a d
 
 ## Where this came from
 
-Contentathon #3 · PIs and postdocs room · to be tested at the October rollouts → refined into Playbook v2.
+Contentathon #3 – PIs and postdocs room – to be tested at the October rollouts → refined into Playbook v2.

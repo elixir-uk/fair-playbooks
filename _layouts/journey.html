@@ -35,7 +35,7 @@ layout: default
 {%- for j in site.journeys -%}{%- if j.url == page.url -%}{%- assign world = forloop.index -%}{%- endif -%}{%- endfor -%}
 
 <section class="world" aria-labelledby="world-title">
-  <p class="world-hud">World <b>{{ world }}</b> · <b>{{ page.journey_path.size }}</b> levels · <b>{{ total }}</b> min</p>
+  <p class="world-hud"><b>{{ page.journey_path.size }}</b> modules – <b>{{ total }}</b> min</p>
   <h2 id="world-title" class="world-title">The path</h2>
   <ol class="world-map">
     {%- for step in page.journey_path %}
@@ -46,7 +46,7 @@ layout: default
       {%- if mod %}
       <li class="world-node">
         <a href="{{ mod.url | relative_url }}">
-          <span class="world-level">{{ world }}-{{ forloop.index }}</span>
+          <span class="world-level">Step {{ forloop.index }}</span>
           <span class="world-circle">{%- if mod.isSideRoom -%}<span class="pixel-icon" data-pixel-icon="sideroom"></span>{%- else -%}{{ mod.number | prepend: '0' | slice: -2, 2 }}{%- endif -%}</span>
           <strong class="world-name">{{ mod.title }}</strong>
           {%- assign st = site.data.statuses[mod.status] -%}{% if st %}<span class="status-chip">{{ st.label }}</span>{% endif %}

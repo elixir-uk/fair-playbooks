@@ -18,7 +18,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Module {{ num }}: {{ mod.title }} · present mode</title>
+  <title>Module {{ num }}: {{ mod.title }} – present mode</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
@@ -49,7 +49,7 @@
     .t-start { margin: 1.6em 0 0; font-family: var(--pixel); font-size: 0.42em; letter-spacing: 0.06em; color: var(--accent-on-dark); animation: blink 1.1s steps(2) 3; }   /* blinks 3 times, then stays: WCAG 2.2.2 */
     @keyframes blink { 50% { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .t-start { animation: none; } }
-    /* Level complete slide */
+    /* Session complete slide */
     .lc-wrap { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.5em; }
     .lc-star { width: 3.2em; height: 3.2em; display: block; }
     .lc-star svg { width: 100%; height: 100%; display: block; }
@@ -105,6 +105,8 @@
     .task-who { font-family: var(--pixel); font-size: 0.36em; letter-spacing: 0.06em; text-transform: uppercase; }
     .timer { margin-left: auto; font-family: var(--pixel); font-size: 0.5em; background: var(--accent); color: var(--on-accent); border: 0; padding: 0.4em 0.7em; cursor: pointer; }
     .timer.done { animation: blink 0.6s steps(2) 6; }
+    .timer-act { opacity: 0.85; margin-right: 0.4em; }
+    .timer-hint { font-family: var(--mono); font-size: 0.4em; color: rgba(255,255,255,.75); white-space: nowrap; }
     @media (prefers-reduced-motion: reduce) { .timer.done { animation: none; } }
     .task-steps { margin: 0; padding: 0.5em 0.8em 0.3em 2.2em; font-size: 0.72em; line-height: 1.3; display: grid; gap: 0.25em; }
     .task-steps li::marker { font-weight: 900; color: var(--ink); }
@@ -150,7 +152,7 @@
 
     .bar { position:fixed; top:0; left:0; right:0; z-index:40; background:var(--ink); color:#fff; font:12px/1.5 var(--mono); padding:0.35rem 1rem; text-align:center; }
     /* The bar shows on the title slide, then gets out of the way while presenting.
-       It slides back on a mouse at the top edge, in the overview (Esc / O),
+       It slides back on a mouse at the top edge, in the overview (A / O),
        or when you return to the title slide. */
     .bar { transition: transform .2s ease; }
     body.is-presenting .bar { transform: translateY(-100%); }
@@ -161,7 +163,9 @@
     .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; text-align: left; }
     .bar-keys { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; }
     .bar kbd { display: inline-block; min-width: 1.5em; padding: 0 0.35em; margin-right: 0.3em; border: 1px solid rgba(255,255,255,.5); border-bottom-width: 2px; border-radius: 3px; font: inherit; text-align: center; color: #fff; }
-    @media print { .bar, .brandmark { display:none; } }
+    .leave-note { position:fixed; left:50%; bottom:2rem; transform:translateX(-50%); z-index:50; margin:0; background:var(--ink); color:#fff; font:14px/1.4 var(--mono); padding:0.6rem 1rem; border-radius:4px; }
+    .leave-note[hidden] { display:none; }
+    @media print { .bar, .brandmark, .leave-note { display:none; } }
   </style>
 </head>
 <body>
@@ -171,13 +175,15 @@
       <span><kbd>&rarr;</kbd> next</span>
       <span><kbd>S</kbd> script</span>
       <span><kbd>F</kbd> full screen</span>
-      <span><kbd>Esc</kbd> all slides</span>
+      <span><kbd>A</kbd> all slides</span>
+      <span><kbd>Esc</kbd> exit</span>
       <span><kbd>B</kbd> pause</span>
       <span><kbd>1</kbd>–<kbd>9</kbd> count hands</span>
       <span><kbd>T</kbd> timer</span>
       <span><kbd>?</kbd> all shortcuts</span>
     </span>
   </div>
+  <p class="leave-note" role="status" hidden>Press Esc again to leave the slides</p>
   <div class="brandmark"><span id="brand-org">ELIXIR-UK RDM Club</span></div>
 
   <div class="reveal" role="main">
@@ -209,7 +215,7 @@
         <div class="dots"></div>
         <div class="lc-wrap">
           <span class="lc-star" data-pixel-icon="star"></span>
-          <p class="lc-title">Level complete</p>
+          <p class="lc-title">Session complete</p>
           <p class="lc-sub">Thanks for playing. Before you go, write down one quick win you'll do this week.</p>
           <p class="lc-ask">Your one quick win?</p>
         </div>
@@ -229,7 +235,7 @@
           {%- endif %}
           <p class="s-licence"><b>Licence: CC BY 4.0.</b> Reuse and adapt these slides, crediting "FAIR-in-action Playbook, ELIXIR-UK RDM Club". Reused images and materials keep their own licences, as credited above.</p>
           <div class="s-partners">
-            <span>Built by the ELIXIR-UK RDM Club · commissioned by BioFAIR</span>
+            <span>Built by the ELIXIR-UK RDM Club – commissioned by BioFAIR</span>
             <img src="{{ base }}assets/branding/elixir-uk-logo.svg" alt="ELIXIR-UK" />
             <img src="{{ base }}assets/branding/BioFAIR-logo.png" alt="BioFAIR" />
           </div>
@@ -271,7 +277,20 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
   <script>
+    // Esc leaves (full screen first, then the slides, on a second press); A or O shows all slides.
+    var leaveArmed = null;
+    function leaveSlides() {
+      var note = document.querySelector('.leave-note');
+      if (Reveal.isOverlayOpen && Reveal.isOverlayOpen()) { Reveal.toggleHelp(false); return; }
+      if (Reveal.isOverview()) { Reveal.toggleOverview(false); return; }
+      if (document.fullscreenElement) { document.exitFullscreen(); return; }
+      if (leaveArmed) { location.href = document.querySelector('.bar-back').href; return; }
+      note.hidden = false;
+      leaveArmed = setTimeout(function () { leaveArmed = null; note.hidden = true; }, 2500);
+    }
     window.Reveal.initialize({ hash: true, center: false, width: 1280, height: 720, margin: 0, slideNumber: 'c/t', transition: 'fade', plugins: [ window.RevealNotes ] });
+    Reveal.addKeyBinding({ keyCode: 27, key: 'Esc', description: 'Leave the slides (press twice)' }, leaveSlides);
+    Reveal.addKeyBinding({ keyCode: 65, key: 'A', description: 'All slides' }, function () { Reveal.toggleOverview(); });
     // Hide the top bar once you're past the title slide; bring it back on demand.
     (function () {
       var body = document.body, bar = document.querySelector('.bar');
@@ -288,12 +307,20 @@
     // Activity timer: click (or press T) to start or pause; it counts down and flashes at zero.
     (function () {
       function fmt(n) { return Math.floor(n / 60) + ':' + ('0' + (n % 60)).slice(-2); }
+      // The button says what a click will do: Start, Pause, Resume or Again.
+      function show(b, act, time) {
+        b.querySelector('.timer-act').textContent = act;
+        b.querySelector('.timer-time').textContent = time;
+      }
       function toggle(b) {
-        if (b._t) { clearInterval(b._t); b._t = null; return; }
+        if (b._t) { clearInterval(b._t); b._t = null; show(b, '\u25B6 Resume', fmt(b._left)); return; }
         if (b._left == null || b._left <= 0) { b._left = +b.dataset.sec; b.classList.remove('done'); }
+        show(b, '\u275A\u275A Pause', fmt(b._left));
         b._t = setInterval(function () {
-          b._left -= 1; b.textContent = b._left > 0 ? fmt(b._left) : "Time's up";
-          if (b._left <= 0) { clearInterval(b._t); b._t = null; b.classList.add('done'); }
+          b._left -= 1;
+          if (b._left > 0) { show(b, '\u275A\u275A Pause', fmt(b._left)); return; }
+          clearInterval(b._t); b._t = null; b.classList.add('done');
+          show(b, '\u21BB Again', "Time's up");
         }, 1000);
       }
       document.addEventListener('click', function (e) { var b = e.target.closest('.timer'); if (b) toggle(b); });

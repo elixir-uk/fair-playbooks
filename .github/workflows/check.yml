@@ -40,10 +40,14 @@ jobs:
               echo "  ok $f"
             fi
           done
-          echo "Home page: On tour section"
+          echo "Home page: On tour line"
           grep -q 'id="on-tour"' _site/index.html
           grep -q 'Cardiff' _site/index.html
-          grep -q 'Manchester' _site/index.html
+          echo "  ok"
+          echo "Events and news page: visits and news"
+          test -f _site/events/index.html
+          grep -q 'Manchester' _site/events/index.html
+          grep -q 'id="news"' _site/events/index.html
           echo "  ok"
 
       - uses: actions/upload-artifact@v4

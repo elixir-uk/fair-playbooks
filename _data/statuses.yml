@@ -8,3 +8,6 @@ in-progress:
 outline:
   label: "Outline only"
   note: "This module is an outline: background notes for facilitators. It isn't planned as a full session with slides, so treat it as reading or as material to build your own session from."
+talking-points:
+  label: "Talking points"
+  note: "Talking points for RDM professionals: the objections you'll hear from this audience and what works in answer. Read it before you speak to them, or use it to plan your own session."

@@ -22,7 +22,7 @@ extra_js:
 ],
 "journeys": [
 {%- for j in site.journeys -%}
-{ "id": {{ j.slug | jsonify }}, "title": {{ j.title | jsonify }}, "tagline": {{ j.scenario | jsonify }}, "kind": "World {{ forloop.index }}", "minutes": 0, "audience": ["researcher", "postdoc", "phd-student"] }{% unless forloop.last %},{% endunless %}
+{ "id": {{ j.slug | jsonify }}, "title": {{ j.title | jsonify }}, "tagline": {{ j.scenario | jsonify }}, "kind": "Journey {{ forloop.index }}", "minutes": 0, "audience": ["researcher", "postdoc", "phd-student"] }{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
 ],
 "games": [

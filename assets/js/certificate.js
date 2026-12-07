@@ -51,7 +51,7 @@
           '<div class="cert-body">' +
             '<span class="cert-badge"><span class="pixel-icon" data-pixel-icon="star"></span></span>' +
             '<div class="cert-text">' +
-              '<p class="cert-level">Level complete</p>' +
+              '<p class="cert-level">Session complete</p>' +
               '<p class="cert-name">' + (name ? esc(name) : '<span class="cert-blank"></span>') + '</p>' +
               '<p class="cert-line">took part in</p>' +
               '<p class="cert-module">' + esc(form.covered.value.trim() || s.cert || s.title) + '</p>' +

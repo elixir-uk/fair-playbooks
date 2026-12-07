@@ -263,8 +263,10 @@
           if (sl.lines.length) s.addText(flat(sl.lines.map(function (t) { return lineRuns(t, p, {}); })),
             { x: 0.7, y: ty, w: 11.9, h: 6.4 - ty - (sl.prompt ? 0.6 : 0), fontFace: FONT, fontSize: 16, color: DEFAULT.ink, valign: 'top', paraSpaceAfter: 4 });
           if (sl.prompt) s.addText(linkRuns(sl.prompt, p, {}), { x: 0.7, y: 6.0, w: 11.9, h: 0.55, fontFace: FONT, fontSize: 16, bold: true, color: b.primary });
-        } else if (sl.lines.length) {
-          s.addText(flat(sl.lines.map(function (pt) {
+        } else {
+          // Every other slide: the headline, then the bullet lines under it
+          s.addText(asText(sl.headline, p), { x: 0.7, y: 0.9, w: textW, h: 1.6, fontFace: FONT, fontSize: 36, bold: true, color: b.primary, valign: 'bottom', fit: 'shrink' });
+          if (sl.lines.length) s.addText(flat(sl.lines.map(function (pt) {
             return lineRuns(pt, p, /^\d+\.\s/.test(asText(pt, p)) ? {} : { bullet: { indent: 22 } });
           })), { x: 0.7, y: 2.7, w: textW, h: sl.prompt ? 3.0 : 3.9, fontFace: FONT, fontSize: sl.lines.length > 4 ? 18 : 24,
             color: DEFAULT.ink, valign: 'top', paraSpaceAfter: 10 });

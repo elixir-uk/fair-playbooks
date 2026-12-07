@@ -10,7 +10,7 @@ materials: "Identical LEGO sets per team, the original game pack, printed metada
 drop_in: "3–5 minutes a visitor. A hidden model, its description and a set of loose bricks."
 source: "LEGO® Metadata for Reproducibility game pack – Mary Donaldson & Matt Mahon, University of Glasgow (2019). doi:10.36399/gla.pubs.196477"
 source_url: "https://eprints.gla.ac.uk/196477/"
-licence: "CC BY (original pack) · this run-sheet and worksheet CC BY 4.0"
+licence: "CC BY (original pack) · this run-sheet and worksheet [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
 playbook: [communicate-advocate]
 # For Build a session (values in _data/choices.yml)
 audience: [researcher, postdoc, pi]

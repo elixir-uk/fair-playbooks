@@ -70,7 +70,7 @@ session:
           - title: "What is RNA-seq?"
             items: ["Profiles gene expression across the whole genome", "Produces raw FASTQ files, processed into a count matrix", "Used to see which genes are on or off, e.g. in a disease"]
           - title: "Our dataset"
-            items: ["Alivernini et al. (2020), Nature Medicine", "Macrophages in the joints of people with rheumatoid arthritis", "ArrayExpress · E-MTAB-8316"]
+            items: ["Alivernini et al. (2020), Nature Medicine", "Macrophages in the joints of people with rheumatoid arthritis", "[ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) · [E-MTAB-8316](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8316)"]
       - headline: "Three parts of a submission"
         lines:
           - "Metadata: which samples, conditions and reagents"
@@ -98,14 +98,14 @@ session:
           who: "In pairs"
           minutes: 5
           steps:
-            - "Open the paper (doi.org/10.1038/s41591-020-0939-8) and find the accession for the bulk RNA-seq data"
-            - "Search for it on ArrayExpress"
+            - "Open the paper ([doi.org/10.1038/s41591-020-0939-8](https://doi.org/10.1038/s41591-020-0939-8)) and find the accession for the bulk RNA-seq data"
+            - "Search for it on [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/)"
             - "Note what you can see before you download anything"
           then: "Each pair names one thing the record shows without logging in"
         answers:
           headline: "What you should have found"
           lines:
-            - "E-MTAB-8316, in the Data Availability statement: the last of three accessions, one per assay"
+            - "[E-MTAB-8316](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8316), in the Data Availability statement: the last of three accessions, one per assay"
             - "The record shows the title, organism, experiment type, submission date, number of samples, licence and download links"
             - "All of it without logging in"
           prompt: "Accession numbers aren't always easy to find in a paper"
@@ -115,10 +115,10 @@ session:
     cut: "If short of time, skip the hands-on part and talk through one SDRF row together."
     principles: ["F2", "R1", "R1.3", "I1"]
     script: "Now the metadata. This is where most of the FAIR work happens, and where most of it goes wrong. ArrayExpress uses a standard called MAGE-TAB, with two files. The IDF covers the study: title, authors, design and protocols. The SDRF is a spreadsheet with one row per sample, its characteristics, and links to its raw files. Rich metadata means more than a title and a date: organism, tissue, disease, treatment, time points, and any confounders you recorded. It's also what makes the data findable. Search for synovial macrophage rheumatoid arthritis and you find this dataset because those words are in its metadata. Using a community format means tools and other databases can read it and compare it with datasets from around the world. Ontologies can sound daunting. They're dictionaries of terms a community has agreed on. If you describe the disease with a term from a disease ontology, such as rheumatic disease, your dataset can be merged with others that use the same term, without anyone chasing synonyms."
-    tip: "Give pairs 2–3 minutes before opening it up. If the venue's network blocks ArrayExpress or OLS, talk the room through one SDRF row on your own screen."
+    tip: "Give pairs 2–3 minutes before opening it up. If the venue's network blocks [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) or [OLS](https://www.ebi.ac.uk/ols4/), talk the room through one SDRF row on your own screen."
     slides:
       - headline: "Two files describe the experiment"
-        intro: "ArrayExpress uses the MAGE-TAB standard"
+        intro: "[ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) uses the [MAGE-TAB](https://www.fged.org/projects/mage-tab/) standard"
         table:
           head: ["File", "What it holds"]
           rows:
@@ -136,10 +136,10 @@ session:
           who: "In pairs"
           minutes: 8
           steps:
-            - "Open the SDRF file for E-MTAB-8316"
+            - "Open the SDRF file for [E-MTAB-8316](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8316)"
             - "Which variables are recorded? Are they named clearly and consistently?"
             - "Are controlled terms used, or free text?"
-            - "Look up rheumatic disease in OLS (ebi.ac.uk/ols4). Which ontology is it from?"
+            - "Look up rheumatic disease in [OLS](https://www.ebi.ac.uk/ols4/) (ebi.ac.uk/ols4). Which ontology is it from?"
           then: "Who is responsible for the quality of this metadata: the researcher, the repository or the journal?"
         answers:
           headline: "What people usually find"
@@ -175,7 +175,7 @@ session:
     minutes: "40–45"
     checkpoint: true
     script: "The most common failure is leaving FAIR to the end. The data is deposited the week before the paper goes in, under time pressure, with whatever metadata can be scraped together. Batch information is gone. Sample names are inconsistent. The SDRF is incomplete. The fix is to keep a metadata spreadsheet like a lab notebook. Start it on day one and add to it as you go. By the time you submit, it's already done."
-    tip: "Then point people to your preferred repository, and to FAIRsharing for other data types."
+    tip: "Then point people to your preferred repository, and to [FAIRsharing](https://fairsharing.org) for other data types."
     slides:
       - headline: "The most common failure"
         lines:
@@ -211,7 +211,7 @@ session:
               - "RNA quality metrics"
               - "Covariates from your design, such as age, sex, BMI or time point"
               - "Workflow and software parameters and versions"
-        prompt: "In ArrayExpress this becomes the IDF and SDRF, generated through Annotare"
+        prompt: "In [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) this becomes the IDF and SDRF, generated through Annotare"
       - headline: "What would you have missed?"
         task:
           who: "With the people around you"
@@ -234,7 +234,7 @@ session:
 
 Run this module with researchers whose data type has a well-established public repository: sequencing, proteomics, metabolomics, structures. They often think of deposition as an admin step at the end of a project, or don't know how much of FAIR the repository already handles for them.
 
-The session follows one published RNA-seq dataset in ArrayExpress from the paper to the metadata files. It uses RNA-seq as the example; you don't need to teach an RNA-seq workflow, and the same structure applies to other data types with a community repository.
+The session follows one published RNA-seq dataset in [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) from the paper to the metadata files. It uses RNA-seq as the example; you don't need to teach an RNA-seq workflow, and the same structure applies to other data types with a community repository.
 
 This module assumes people know what FAIR is. If they don't, run [What is FAIR?](../00-what-is-fair/) first. For data with no community repository, use [When there is no community standard or repository](../03-no-standards/) instead.
 
@@ -263,15 +263,15 @@ Participants leave knowing which parts of FAIR the repository takes care of, whi
 - **Your preferred repository**: <span class="repo-slot" data-profile-repo>[ your institution's preferred repository ]</span>
 - **Licensing advice**: <span class="repo-slot" data-profile-help="licensing">[ library scholarly communications ]</span>
 - **Research data support**: <span class="repo-slot" data-profile-team>[ set up your institution profile ]</span>
-- **Swap the example** for a dataset in your audience's repository (PRIDE, MetaboLights, the Human Cell Atlas, ENA) if RNA-seq is too far from their work. Keep the same three questions: what did the repository do, what did the researcher provide, what's missing?
+- **Swap the example** for a dataset in your audience's repository (PRIDE, MetaboLights, the Human Cell Atlas, [ENA](https://www.ebi.ac.uk/ena/)) if RNA-seq is too far from their work. Keep the same three questions: what did the repository do, what did the researcher provide, what's missing?
 
-Before the session, check that ArrayExpress and OLS load on the venue's network, since institutional firewalls sometimes block them. Participants need a laptop or a phone with internet access; pairs can share one. Have the [SDRF file](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8316) open in a tab in case the download is slow.
+Before the session, check that [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) and [OLS](https://www.ebi.ac.uk/ols4/) load on the venue's network, since institutional firewalls sometimes block them. Participants need a laptop or a phone with internet access; pairs can share one. Have the [SDRF file](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8316) open in a tab in case the download is slow.
 
 ## What goes wrong
 
 **People can't find the accession in the paper.** Point them to the Data Availability section at the end, and say it's the last of three. It shows how hard accession numbers can be to find.
 
-**The venue network blocks ArrayExpress or OLS.** Run the exercises on your own screen and talk the room through one SDRF row.
+**The venue network blocks [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) or [OLS](https://www.ebi.ac.uk/ols4/).** Run the exercises on your own screen and talk the room through one SDRF row.
 
 **The room doesn't work with sequencing data.** Name their repository and say the structure is the same. Spend less time on RNA-seq and more on who does what.
 
@@ -282,11 +282,11 @@ Before the session, check that ArrayExpress and OLS load on the venue's network,
 ## FAIR mapping
 
 <details markdown="1">
-<summary><strong>For the facilitator:</strong> who does what for each principle, using ArrayExpress as the example. Use as a lookup, and send it as a handout afterwards.</summary>
+<summary><strong>For the facilitator:</strong> who does what for each principle, using [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) as the example. Use as a lookup, and send it as a handout afterwards.</summary>
 
 | Principle | Meaning | ArrayExpress's role |
 |---|---|---|
-| **F1** persistent identifier | Globally unique identifier that never changes, for data and metadata | Assigns the accession number (e.g. E-MTAB-8316) |
+| **F1** persistent identifier | Globally unique identifier that never changes, for data and metadata | Assigns the accession number (e.g. [E-MTAB-8316](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8316)) |
 | **F2** rich metadata | Descriptive metadata that makes discovery possible | Researcher writes it; the repository indexes it |
 | **F3** metadata names the data | Metadata explicitly names the data it describes | The SDRF links sample metadata to data files |
 | **F4** searchable | Metadata registered in a searchable resource | ArrayExpress search index |
@@ -297,7 +297,7 @@ Before the session, check that ArrayExpress and OLS load on the venue's network,
 | **R1** richly described | Many accurate, relevant attributes | Supplied by the researcher |
 | **R1.1** licence | Clear data usage licence | Licence adopted at submission |
 | **R1.2** provenance | Detailed origin and processing information | Protocol and processing metadata |
-| **R1.3** community standards | Meets domain standards | MAGE-TAB, checked by the curation team |
+| **R1.3** community standards | Meets domain standards | [MAGE-TAB](https://www.fged.org/projects/mage-tab/), checked by the curation team |
 
 The session covers F1, F2, F4, I1, R1, R1.1 and R1.2 directly, with A1 and A1.1 in passing.
 

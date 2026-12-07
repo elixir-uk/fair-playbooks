@@ -9,7 +9,7 @@ prep: "Print or project the cards. Optional: a live poll (Slido/Menti) for the v
 materials: "Scenario cards (below), a way to vote (hands, or a live poll)"
 drop_in: "About 30 seconds a visitor. Two jars and a pile of tokens."
 source: "Original to this playbook. The format is a common 'FAIR or not?' engagement pattern; the scenarios are new."
-licence: "CC BY 4.0 – add your own scenarios"
+licence: "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) – add your own scenarios"
 playbook: [communicate-advocate]
 # For Build a session (values in _data/choices.yml)
 audience: [researcher, phd-student, postdoc, pi, rdm-peer]

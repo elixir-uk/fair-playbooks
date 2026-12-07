@@ -122,7 +122,7 @@ Maintainer and support route.
 
 ## Where this overlaps with other modules
 
-- Module 1 (tools and resources) – Zenodo and FAIRsharing are referenced throughout
+- Module 1 (tools and resources) – [Zenodo](https://zenodo.org) and [FAIRsharing](https://fairsharing.org) are referenced throughout
 - Module 2 (public repos) – code that processes a public-repo dataset belongs in a FAIR GitHub repo paired with that dataset
 
 > Facilitator note: this module was developed in a single 1-hour parallel session at Contentathon #2 (May 2026). It's deliberately written as a checklist. It works well as a structured walkthrough exercise where participants score their own repository (or a chosen public one) against the checklist.

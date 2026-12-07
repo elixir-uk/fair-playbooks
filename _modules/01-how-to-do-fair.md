@@ -34,18 +34,18 @@ session:
     slide:
       headline: "Three tools, one map"
       lines:
-        - "RDMkit · FAIR Cookbook · FAIRsharing"
+        - "[RDMkit](https://rdmkit.elixir-europe.org) · [FAIR Cookbook](https://faircookbook.elixir-europe.org) · [FAIRsharing](https://fairsharing.org)"
         - "Then a quick tour of tools for each letter of FAIR"
   - title: "RDMkit"
     minutes: "6–13"
     script: "RDMkit is maintained by ELIXIR, Europe's life-science data infrastructure. It's a community-maintained guide to good research data management, across the whole data lifecycle and not only FAIR. Think of it as your first stop for the question: how do I approach data management for my kind of data? It's organised both by topic and by discipline, so it helps whether or not you know your exact question. Let's try it. In pairs, find the section for your own discipline, if there is one, and search for one topic you're unsure about, such as sensitive data, data management plans or metadata. In three minutes, tell us one thing you learned."
-    tip: "RDMkit doesn't cover every discipline equally. If a pair can't find their field, treat that as a useful finding, note it as a gap and move on."
+    tip: "[RDMkit](https://rdmkit.elixir-europe.org) doesn't cover every discipline equally. If a pair can't find their field, treat that as a useful finding, note it as a gap and move on."
     slide:
       headline: "RDMkit: where do I start?"
       lines:
         - "Find your discipline. Is it there?"
         - "Search one topic you're unsure about"
-        - "rdmkit.elixir-europe.org"
+        - "[rdmkit.elixir-europe.org](https://rdmkit.elixir-europe.org)"
       prompt: "In pairs, 3 minutes: one thing you didn't know"
   - title: "FAIR Cookbook"
     minutes: "13–20"
@@ -55,7 +55,7 @@ session:
       lines:
         - "Find a recipe on identifiers or licensing"
         - "Beginner, or technical?"
-        - "faircookbook.elixir-europe.org"
+        - "[faircookbook.elixir-europe.org](https://faircookbook.elixir-europe.org)"
       prompt: "In pairs, 3 minutes: one recipe you'd bookmark"
   - title: "FAIRsharing"
     minutes: "20–27"
@@ -66,7 +66,7 @@ session:
       lines:
         - "Search your data type, organism or discipline"
         - "Does it list a metadata standard? A repository?"
-        - "fairsharing.org"
+        - "[fairsharing.org](https://fairsharing.org)"
       prompt: "In pairs, 3 minutes: anything you didn't know existed?"
   - title: "Tools by FAIR letter"
     minutes: "27–39"
@@ -75,9 +75,9 @@ session:
     slide:
       headline: "More tools, by letter"
       lines:
-        - "F: DataCite, Crossref, ORCID, ROR, re3data"
-        - "A: discipline repositories, Zenodo, your institution's repository"
-        - "I: OLS, OBO Foundry, BioPortal, Bioschemas"
+        - "F: [DataCite](https://datacite.org), [Crossref](https://www.crossref.org), [ORCID](https://orcid.org), [ROR](https://ror.org), [re3data](https://www.re3data.org)"
+        - "A: discipline repositories, [Zenodo](https://zenodo.org), your institution's repository"
+        - "I: [OLS](https://www.ebi.ac.uk/ols4/), [OBO Foundry](https://obofoundry.org), [BioPortal](https://bioportal.bioontology.org), [Bioschemas](https://bioschemas.org)"
         - "R: Creative Commons chooser, file-format guidance"
   - title: "Wrap-up"
     minutes: "39–42"
@@ -87,9 +87,9 @@ session:
     slide:
       headline: "Come back when you need them"
       lines:
-        - "RDMkit: orientation"
-        - "FAIR Cookbook: a specific task"
-        - "FAIRsharing: standards and repositories"
+        - "[RDMkit](https://rdmkit.elixir-europe.org): orientation"
+        - "[FAIR Cookbook](https://faircookbook.elixir-europe.org): a specific task"
+        - "[FAIRsharing](https://fairsharing.org): standards and repositories"
       prompt: "Which tool will you use in the next month?"
 ---
 
@@ -130,27 +130,27 @@ Many tools support more than one letter. Each is listed once, under its most dir
 
 **Findable:** a persistent, unique identifier; rich, machine-readable metadata; registration in a searchable resource.
 
-- Identifiers: [DataCite](https://datacite.org) (DOIs for many kinds of item), [Crossref](https://www.crossref.org) (DOIs for written outputs), [Identifiers.org](https://identifiers.org) (compact identifiers across life-science databases, part of ELIXIR), [ORCID](https://orcid.org) (researchers), [ROR](https://ror.org) (organisations), and the Digital Preservation Coalition's guidance on identifier systems.
+- Identifiers: [DataCite](https://datacite.org) (DOIs for many kinds of item), [Crossref](https://www.crossref.org) (DOIs for written outputs), [Identifiers.org](https://identifiers.org) (compact identifiers across life-science databases, part of ELIXIR), [ORCID](https://orcid.org) (researchers), [ROR](https://ror.org) (organisations), and the [Digital Preservation Coalition's guidance on identifier systems](https://www.dpconline.org/handbook/technical-solutions-and-tools/persistent-identifiers).
 - Finding repositories: [re3data](https://www.re3data.org), a registry of research data repositories.
-- Metadata standards: the [Helmholtz Metadata Standards Catalog](https://helmholtz-metadaten.de/tools/metadata-standards-catalog), the [Data Documentation Initiative](https://ddialliance.org), the URGE tool for writing a dataset README (University of South-Eastern Norway), [bio.tools](https://bio.tools) (ELIXIR's registry of bioinformatics tools, described with the EDAM ontology) and [Bioschemas](https://bioschemas.org), which extends Schema.org with life-science types so datasets show up in Google Dataset Search.
+- Metadata standards: the [Helmholtz Metadata Standards Catalog](https://helmholtz-metadaten.de/tools/metadata-standards-catalog), the [Data Documentation Initiative](https://ddialliance.org), the [URGE](https://urge.usn.no/) tool for writing a dataset README (University of South-Eastern Norway), [bio.tools](https://bio.tools) (ELIXIR's registry of bioinformatics tools, described with the [EDAM](https://edamontology.org/page) ontology) and [Bioschemas](https://bioschemas.org), which extends [Schema.org](https://schema.org) with life-science types so datasets show up in [Google Dataset Search](https://datasetsearch.research.google.com/).
 
 **Accessible:** retrieval by open, standard protocols; metadata that stays open even if the data is restricted.
 
 - Protocols: HTTPS, [OAI-PMH](https://www.openarchives.org/pmh/).
-- Repositories: [Zenodo](https://zenodo.org) (general-purpose, hosted at CERN, DataCite DOIs, versioning, up to 50 GB per record), [GEO](https://www.ncbi.nlm.nih.gov/geo/) (gene expression, NCBI) and [ENA](https://www.ebi.ac.uk/ena/) (sequencing, EMBL-EBI). Check your own: <span class="repo-slot" data-profile-repo>[ your institution's repository ]</span>.
-- Data management platforms: [FAIRDOMHub](https://fairdomhub.org), built on the ISA (Investigation, Study, Assay) framework for multi-omics experiments.
+- Repositories: [Zenodo](https://zenodo.org) (general-purpose, hosted at CERN, [DataCite](https://datacite.org) DOIs, versioning, up to 50 GB per record), [GEO](https://www.ncbi.nlm.nih.gov/geo/) (gene expression, NCBI) and [ENA](https://www.ebi.ac.uk/ena/) (sequencing, EMBL-EBI). Check your own: <span class="repo-slot" data-profile-repo>[ your institution's repository ]</span>.
+- Data management platforms: [FAIRDOMHub](https://fairdomhub.org), built on the [ISA](https://isa-tools.org/index.html) (Investigation, Study, Assay) framework for multi-omics experiments.
 
 **Interoperable:** shared vocabularies, ontologies and formats, so data can be combined and used by different tools.
 
 - [Ontology Lookup Service](https://www.ebi.ac.uk/ols4/), one place to search the latest biomedical ontologies.
 - [OBO Foundry](https://obofoundry.org): Gene Ontology, Cell Ontology, ChEBI, UBERON, OBI and the Human Phenotype Ontology, the standard controlled vocabularies for life-science data.
 - [BioPortal](https://bioportal.bioontology.org), over 1,000 biomedical ontologies, including ones outside OBO.
-- [FAST](https://www.oclc.org/research/areas/data-science/fast.html), a controlled subject vocabulary; ISO 639 for languages; Bioschemas (see Findable).
+- [FAST](https://www.oclc.org/research/areas/data-science/fast.html), a controlled subject vocabulary; [ISO 639](https://www.iso.org/iso-639-language-code) for languages; [Bioschemas](https://bioschemas.org) (see Findable).
 
 **Reusable:** suitable formats, a clear licence and provenance.
 
 - The [Creative Commons licence chooser](https://chooser-beta.creativecommons.org), which also gives you the machine-readable licence code.
-- FAIR Spectra, guidance on file formats.
+- [FAIR Spectra](https://fairspectra.net/), guidance on file formats.
 - The File Check Assistant from the UK Centre for Ecology and Hydrology.
 - The ontology tools above, because rich standard annotation supports reuse too.
 
@@ -158,21 +158,21 @@ Many tools support more than one letter. Each is listed once, under its most dir
 
 - Data management planning: [DMPonline](https://dmponline.dcc.ac.uk) (Digital Curation Centre) and the [Data Stewardship Wizard](https://ds-wizard.org).
 - Packaging data with its metadata: [RO-Crate](https://www.researchobject.org/ro-crate/).
-- Minimum-information checklists by domain, from the MIBBI project: MIAME, MIMARKS, MIAPPE, MIAPE and MIQAS.
-- A general walkthrough: "Making your Research Data FAIR with OSF: A Practical Guide".
-- Checking how FAIR a dataset is: [F-UJI](https://www.f-uji.net), and the FAIRsFAIR project's assessment tools.
+- Minimum-information checklists by domain, such as MIAME, MIMARKS, MIAPPE, MIAPE and MIQAS.
+- The [OSF](https://osf.io/) (Open Science Framework).
+- Checking how FAIR a dataset is: [F-UJI](https://www.f-uji.net), and the FAIRsFAIR project's [assessment tools](https://www.fairsfair.eu/tools-software).
 
 ## What to adapt locally
 
 - **Your institution's repository**: <span class="repo-slot" data-profile-repo>[ your institution's preferred repository ]</span>. Mention it under Accessible.
 - **Research data support**: <span class="repo-slot" data-profile-team>[ set up your institution profile ]</span>, for disciplines the three tools don't cover well.
-- **Examples in the exercises**: swap "single cell" in the FAIRsharing exercise for a data type your audience works with.
+- **Examples in the exercises**: swap "single cell" in the [FAIRsharing](https://fairsharing.org) exercise for a data type your audience works with.
 
-Before the session, check that RDMkit, the FAIR Cookbook and FAIRsharing load on the venue's network, since institutional firewalls sometimes block them. Participants need a laptop or phone; pairs can share one. Check whether your audience's disciplines are well covered in RDMkit and FAIRsharing, so you're ready if they aren't.
+Before the session, check that [RDMkit](https://rdmkit.elixir-europe.org), the [FAIR Cookbook](https://faircookbook.elixir-europe.org) and FAIRsharing load on the venue's network, since institutional firewalls sometimes block them. Participants need a laptop or phone; pairs can share one. Check whether your audience's disciplines are well covered in RDMkit and FAIRsharing, so you're ready if they aren't.
 
 ## What goes wrong
 
-**Someone's discipline isn't well covered.** Say so; coverage varies. Suggest they ask <span class="repo-slot" data-profile-team>[ research data support ]</span> for discipline-specific guidance, and mention that RDMkit and FAIRsharing both accept community contributions.
+**Someone's discipline isn't well covered.** Say so; coverage varies. Suggest they ask <span class="repo-slot" data-profile-team>[ research data support ]</span> for discipline-specific guidance, and mention that [RDMkit](https://rdmkit.elixir-europe.org) and [FAIRsharing](https://fairsharing.org) both accept community contributions.
 
 **The network blocks one of the sites.** Show it on your own screen instead of asking everyone to reach it.
 

@@ -88,7 +88,7 @@ session:
     checkpoint: true
     cut: "If short of time, cap the feedback at 3 minutes."
     script: "In pairs, you have five minutes. Look at this table and list every problem you can find, and what would need to change before someone else could reliably reuse it. … Let's hear one problem from each of two or three pairs. … Now the answers. The resolution column contains 512x512, which isn't a resolution at all. It's most likely the image size in pixels, entered in the wrong column. It looks plausible and it's wrong. The organism column mixes a scientific name with common names, Drosophila, fly and mouse. Pick one convention and use it everywhere. And drug1 and drug2 mean nothing to anyone outside the original team, which is a clear case for a data dictionary. None of these fixes needs special software. They're conventions. Making a spreadsheet FAIR is mostly about consistency and agreement."
-    tip: "Hand out the table (below) and keep the answers back until after the exercise. Set a visible five-minute timer. Prompt stuck pairs with: what does 512x512 mean in the Resolution column? Can you tell what drug1 and drug2 are? The table is imaging data, but participants don't need imaging expertise to spot the problems. You can swap in a messy table from your own institution, keeping the same kinds of problem. For a longer, hands-on version, use the original Data Carpentry messy spreadsheet instead (see Participant materials)."
+    tip: "Hand out the table (below) and keep the answers back until after the exercise. Set a visible five-minute timer. Prompt stuck pairs with: what does 512x512 mean in the Resolution column? Can you tell what drug1 and drug2 are? The table is imaging data, but participants don't need imaging expertise to spot the problems. You can swap in a messy table from your own institution, keeping the same kinds of problem. For a longer, hands-on version, use the original [Data Carpentry](https://datacarpentry.org) messy spreadsheet instead (see Participant materials)."
     slide:
       headline: "What can you do with this data?"
       table:
@@ -215,7 +215,7 @@ session:
     checkpoint: true
     cut: "If short of time, cover technical and provenance metadata in full and summarise discovery metadata in one sentence."
     script: "This is the main message of the session. Design your table before you collect a single row. Collect data straight into that Tidy structure. Analyse from a flat copy and keep wide or pivoted views separate. Then when it's time to share, the table is already FAIR and sharing is quick. Every FAIR spreadsheet needs three kinds of metadata. Technical metadata describes the table itself. This is the data dictionary: for each column, its name, type, unit, description and allowed values. Spell out any in-house abbreviations, and define your missing-value code once and use it everywhere. Provenance metadata describes how the data was produced: renamed variables, recoded values, derived columns and quality-control steps. Prefer scripted changes in R or Python over manual edits in Excel, because a script can be rerun and checked. If you use an AI tool to clean or transform data, record exactly what it changed. Discovery metadata lets people find and cite the dataset: title, creator, description, licence and identifiers. Fill it in before the data is public; it costs little now. Use international standards where you can: ISO 8601 for dates, standard units, recognised country codes. You can keep all this in a README file, a README tab in the workbook, or a formal package such as Frictionless Data or RO-Crate."
-    tip: "Optional discussion: how much of your work is cleaning up a spreadsheet just before submission or publication? Walk through the example data dictionary (below): sample_id, treatment, collection_date and value. For provenance, name the four things to record: renamed variables, recoded values, derived variables and quality-control steps. The source slides use MedDRA as a vocabulary example; use one closer to your audience, and point them to FAIRsharing to find theirs."
+    tip: "Optional discussion: how much of your work is cleaning up a spreadsheet just before submission or publication? Walk through the example data dictionary (below): sample_id, treatment, collection_date and value. For provenance, name the four things to record: renamed variables, recoded values, derived variables and quality-control steps. The source slides use MedDRA as a vocabulary example; use one closer to your audience, and point them to [FAIRsharing](https://fairsharing.org) to find theirs."
     slides:
       - headline: "Build FAIR from the beginning"
         intro: "Make the table FAIR when you create it, then use that same table throughout the study."
@@ -243,7 +243,7 @@ session:
             text: "Describes how the data was produced. Every renamed, recoded or derived variable, ideally recorded in code."
           - title: "Discovery"
             text: "Describes the dataset so it can be found and cited: title, creator, description, licence, identifiers. Fill it in before going public."
-        prompt: "Keep it in a README file, a README tab, or a package such as Frictionless Data or RO-Crate"
+        prompt: "Keep it in a README file, a README tab, or a package such as [Frictionless Data](https://frictionlessdata.io/introduction/) or [RO-Crate](https://www.researchobject.org/ro-crate/)"
       - headline: "The data dictionary is essential"
         intro: "Define every column: spell out abbreviations, and give units, a description, the data type, validation and, for more complex data, keys."
         table:
@@ -294,7 +294,7 @@ session:
               - "Dates and times: ISO 8601 (YYYY-MM-DD)"
               - "Units: recognised international units, stated in the variable name or the metadata"
               - "Country codes: an internationally recognised standard"
-              - "Vocabularies: check FAIRsharing for your discipline's standard (e.g. MedDRA)"
+              - "Vocabularies: check [FAIRsharing](https://fairsharing.org) for your discipline's standard (e.g. MedDRA)"
   - title: "Going public with no dedicated repository"
     minutes: "48–53"
     cut: "Show the four points; drop the discussion."
@@ -343,7 +343,7 @@ session:
           - text: "Design the spreadsheet as a FAIR table before you collect a single row"
           - text: "Tidy Data underlies everything else: one row per observation, one column per variable, one value per cell"
           - text: "You need all three kinds of metadata: technical, provenance and discovery"
-          - text: "Use ISO standards for dates, units and country codes, and check FAIRsharing for vocabularies"
+          - text: "Use ISO standards for dates, units and country codes, and check [FAIRsharing](https://fairsharing.org) for vocabularies"
           - text: "With no dedicated repository: ask about your institutional repository, anonymise, have a DMP, watch export control"
           - text: "Keep raw, unaltered data in its own file, separate from anything processed"
       - headline: "One thing you'll change"
@@ -379,7 +379,7 @@ Participants leave able to spot the common problems in a spreadsheet, build thei
 | Spreadsheet lessons and curation | [Data Carpentry](https://datacarpentry.org), the Data Curation Network's Excel data curation primer (GitHub: DataCurationNetwork/data-primers), Open Data Editor (Open Knowledge Foundation) | **Linked** |
 | Describing and packaging a table | [Frictionless Data](https://frictionlessdata.io/introduction/), [RO-Crate](https://www.researchobject.org/ro-crate/), [DataCite](https://datacite.org) for discovery fields | **Linked** |
 | Discipline standards and vocabularies | [FAIRsharing](https://fairsharing.org) | **Linked** |
-| Longer alternative to the exercise (10 min) | [Data Carpentry, Spreadsheets for ecologists: Formatting data tables](https://datacarpentry.github.io/spreadsheet-ecology-lesson/01-format-data.html), messy survey data [on Figshare](https://ndownloader.figshare.com/files/2252083), CC BY 4.0 | **Reused unchanged**. With the person next to you, open the file, find what's wrong, and discuss how you'd clean the 2013 and 2014 tabs and combine them into one spreadsheet, without changing the original. Use the lesson's [common mistakes](https://datacarpentry.github.io/spreadsheet-ecology-lesson/02-common-mistakes.html) as the answers. |
+| Longer alternative to the exercise (10 min) | [Data Carpentry, Spreadsheets for ecologists: Formatting data tables](https://datacarpentry.github.io/spreadsheet-ecology-lesson/01-format-data.html), messy survey data [on Figshare](https://ndownloader.figshare.com/files/2252083), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | **Reused unchanged**. With the person next to you, open the file, find what's wrong, and discuss how you'd clean the 2013 and 2014 tabs and combine them into one spreadsheet, without changing the original. Use the lesson's [common mistakes](https://datacarpentry.github.io/spreadsheet-ecology-lesson/02-common-mistakes.html) as the answers. |
 | Bad habits, tips, example data dictionary, failings and takeaways | Contentathon slide deck (lead: Richard Ostler); the tips reuse EuroBioimaging training material | **Handout**, below |
 | Data dictionary template (step 6) | Written at the Contentathon (lead: Richard Ostler) | **Declared gap**, below. Adapt it as a team. |
 
@@ -459,7 +459,7 @@ Across the whole sheet: spaces in headers and file names cause problems for many
 1. Design the spreadsheet as a FAIR table before you collect a single row.
 2. Tidy Data underlies everything else: one row per observation, one column per variable, one value per cell.
 3. You need all three kinds of metadata: technical (the data dictionary), provenance (every transformation) and discovery (title, creator, description, licence, identifiers).
-4. Use ISO standards for dates, units and country codes, and check FAIRsharing for your discipline's vocabularies.
+4. Use ISO standards for dates, units and country codes, and check [FAIRsharing](https://fairsharing.org) for your discipline's vocabularies.
 5. With no dedicated repository, ask about your institutional repository, anonymise, have a data management plan and watch for export control.
 6. Keep the raw, unaltered data in its own file, separate from anything processed.
 
@@ -500,7 +500,7 @@ Before the session, print the exercise table (one per pair) and keep the answers
 
 **Someone's institute already has a data dictionary standard.** Use theirs. Check it covers the three kinds of metadata and Tidy Data; the principles matter more than this template.
 
-**Someone asks about a specific standard you don't know.** Point them to FAIRsharing rather than improvising details.
+**Someone asks about a specific standard you don't know.** Point them to [FAIRsharing](https://fairsharing.org) rather than improvising details.
 
 **You run out of time before going public.** Show the four points in under a minute and send the details afterwards. Don't cut the exercise, Tidy Data or the three kinds of metadata. The key message is to use a repository, institutional or general, because repositories support FAIR.
 
@@ -510,6 +510,6 @@ Before the session, print the exercise table (one per pair) and keep the answers
 
 **Missing data and coded values** (with step 4). Null, an empty string and zero are different values and are handled differently in code, for example when filtering. Null means no data; zero means a measured value of zero. Software and languages treat blanks and nulls differently. Coded values can categorise missing data, or values at a detection limit, but text codes can turn a numeric column into text, and numeric codes give wrong results if they aren't excluded from calculations. Make sure everyone understands how missing data and codes are handled, and record it in the data dictionary.
 
-**Normalised data** (after Tidy Data). Analysis often uses wide, cross-tabulated tables with duplicated values, lists in cells, or values turned into column headers. Normalised data stores each value once, in related tables: for example one table of monitoring sites and another of the observations made at each. A unique key column (site_id) identifies each site, and the observations table refers to it, so the two can be joined safely. Frictionless Data can describe these relationships.
+**Normalised data** (after Tidy Data). Analysis often uses wide, cross-tabulated tables with duplicated values, lists in cells, or values turned into column headers. Normalised data stores each value once, in related tables: for example one table of monitoring sites and another of the observations made at each. A unique key column (site_id) identifies each site, and the observations table refers to it, so the two can be joined safely. [Frictionless Data](https://frictionlessdata.io/introduction/) can describe these relationships.
 
 **Data types** (with step 4 or 6). Excel doesn't enforce data types. Cell formats only change how values are displayed, and you can still type text into a number column. Validation rules help, but they're lost when you save as CSV, and CSV has no column types either. So record column types and validation rules in the data dictionary. Frictionless Data offers a formal way to do this that Python and R can use when loading the data.

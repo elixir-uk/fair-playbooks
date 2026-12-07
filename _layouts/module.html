@@ -158,7 +158,7 @@ layout: default
           <div class="fac-script"><span class="fac-label">Say</span><p>{{ step.script }}</p></div>
         {% endif %}
         {% if step.tip %}
-          <div class="fac-script fac-tip"><span class="fac-label">Tip</span><p>{{ step.tip }}</p></div>
+          <div class="fac-script fac-tip"><span class="fac-label">Tip</span><p>{{ step.tip | slide_links }}</p></div>
         {% endif %}
         {%- if step.slides %}
           {%- for blk in step.slides %}{% include fac-slide.html sl=blk step=step first=forloop.first %}{% endfor %}

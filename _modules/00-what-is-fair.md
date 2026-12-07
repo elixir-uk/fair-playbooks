@@ -16,6 +16,12 @@ sources:
   - name: "RDMkit – Why RDM?"
     url: "https://rdmkit.elixir-europe.org"
     note: "Framing for why FAIR matters in practice"
+  - name: "The Turing Way – FAIR principles"
+    url: "https://book.the-turing-way.org/reproducible-research/rdm/rdm-fair/"
+    note: "Plain-language chapter on the FAIR principles; source of the FAIR illustration by Scriberia (CC BY 4.0)"
+  - name: "OpenAIRE – How to make your data FAIR"
+    url: "https://www.openaire.eu/how-to-make-your-data-fair"
+    note: "Guide for researchers, letter by letter, with links to repositories and standards"
 tags: [foundations, principles]
 drawnFromExistingResources: true
 # Foundational primer – belongs to both playbooks
@@ -36,6 +42,10 @@ session:
         - "Published in 2016 in Scientific Data ([Wilkinson et al.](https://www.nature.com/articles/sdata201618))"
         - "For people and for machines"
         - "For data you share openly or with restricted access"
+      image:
+        src: "/assets/images/turing-way/fair-principles.jpg"
+        alt: "Illustration of the FAIR principles as a building on a path, with Findable, Accessible, Interoperable and Reusable in four circles around it"
+        credit: "The Turing Way project illustration by Scriberia. Used under a CC-BY 4.0 licence. DOI: [10.5281/zenodo.3332807](https://doi.org/10.5281/zenodo.3332807)"
   - title: "The four groups"
     minutes: 6
     script: "One line per letter. Findable: the data and its metadata are deposited and described so that people and machines can locate them. Accessible: once found, the data can be retrieved using clear protocols. Interoperable: it uses shared vocabularies and formats, so it can be combined with other data. Reusable: it is well described, clearly licensed and meets community standards."
@@ -81,6 +91,7 @@ session:
         - "[GO FAIR](https://www.go-fair.org/fair-principles/): the 15 principles with examples"
         - "[RDMkit](https://rdmkit.elixir-europe.org): why FAIR matters in practice"
         - "[Wilkinson et al. 2016](https://www.nature.com/articles/sdata201618): the original paper"
+        - "[OpenAIRE guide](https://www.openaire.eu/how-to-make-your-data-fair): how to make your data FAIR, letter by letter"
       prompt: "Which letter is weakest for your own data?"
 ---
 
@@ -105,3 +116,5 @@ Link to these rather than reproducing them:
 
 - [GO FAIR – FAIR principles](https://www.go-fair.org/fair-principles/)
 - [RDMkit – FAIR foundations](https://rdmkit.elixir-europe.org/)
+- [The Turing Way – FAIR principles](https://book.the-turing-way.org/reproducible-research/rdm/rdm-fair/)
+- [OpenAIRE – How to make your data FAIR](https://www.openaire.eu/how-to-make-your-data-fair)

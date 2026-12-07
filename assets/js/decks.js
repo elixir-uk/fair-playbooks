@@ -87,6 +87,7 @@
         if (n.nodeType !== 1) return;
         var href = n.tagName === 'A' ? (n.getAttribute('href') || '') : '';
         if (/^https?:/.test(href)) out.push({ text: n.textContent, options: Object.assign({}, opts, { hyperlink: { url: href, tooltip: href } }) });
+        else if (n.tagName === 'STRONG' || n.tagName === 'B') { var keep = opts; opts = Object.assign({}, opts, { bold: true }); walk(n); opts = keep; }
         else walk(n);
       });
     })(parse(html, p));

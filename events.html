@@ -33,8 +33,9 @@ description: "Where the FAIR-in-action Playbook is being run and shown: upcoming
   </div>
 </section>
 
-{%- assign evs = site.data.events | sort: "startDate" | reverse %}
-{%- if evs.size > 0 %}
+{%- assign evs = site.data.events %}
+{%- if evs and evs.size > 0 %}
+{%- assign evs = evs | sort: "startDate" | reverse %}
 <section id="dated-visits">
   <h3 class="upcoming-head" hidden>Upcoming</h3>
   <ul class="event-list" data-when="upcoming"></ul>

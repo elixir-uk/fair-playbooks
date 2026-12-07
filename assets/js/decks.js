@@ -148,6 +148,7 @@
       table: sl.table || null,
       answers: sl.answers || null,
       poll: !!sl.poll,
+      icon: sl.icon || null,
       image: sl.image || (first ? st.image : null) || null
     };
   }
@@ -175,6 +176,12 @@
       img.onerror = function () { resolve(null); };
       img.src = src;
     });
+  }
+  // A pixel icon (pixel-icons.js) as a PNG, with the CSS colours resolved to their fallbacks
+  function iconPng(name) {
+    if (!name || !window.PixelIcons) return Promise.resolve(null);
+    var svg = window.PixelIcons.svg(name).replace(/var\(--[\w-]+, (#[0-9a-fA-F]+)\)/g, '$1').replace('<svg ', '<svg width="256" height="256" ');
+    return svg ? toPng('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), 256) : Promise.resolve(null);
   }
   function fileName(d, p, suffix) {
     var who = p && (p.shortName || p.name);
@@ -220,10 +227,17 @@
       // One slide per step (images load first so the order holds)
       var flat = [];
       session.forEach(function (st) { slidesOf(st).forEach(function (sl, k) { flat.push({ st: st, sl: sl, first: k === 0 }); }); });
-      return Promise.all(flat.map(function (f) {
-        var im = f.sl.image;
-        return im ? toPng(assetUrl(im.src)) : Promise.resolve(null);
-      })).then(function (images) { return { flat: flat, images: images }; });
+      // Icons used on cards, rasterised once each
+      var names = {};
+      flat.forEach(function (f) { (f.sl.cards || []).forEach(function (c) { if (c.icon) names[c.icon] = 1; }); });
+      var icons = {};
+      return Promise.all(Object.keys(names).map(function (n) { return iconPng(n).then(function (png) { icons[n] = png; }); })).then(function () {
+        return Promise.all(flat.map(function (f) {
+          if (f.sl.icon) return iconPng(f.sl.icon);
+          var im = f.sl.image;
+          return im ? toPng(assetUrl(im.src)) : Promise.resolve(null);
+        }));
+      }).then(function (images) { return { flat: flat, images: images, icons: icons }; });
     }).then(function (res) {
       res.flat.forEach(function (f, i) {
         var st = f.st, sl = f.sl, img = res.images[i];
@@ -257,8 +271,17 @@
               if (c.title) runsC.push({ text: asText(c.title, p), options: { bold: true, fontSize: 16, color: b.primary, breakLine: true } });
               if (c.text) runsC = runsC.concat(lineRuns(c.text, p, { fontSize: 12 }));
               (c.items || []).forEach(function (it) { runsC = runsC.concat(lineRuns(it, p, { fontSize: 12, bullet: { indent: 12 } })); });
-              s.addText(runsC, { x: cx, y: cy, w: cw, h: ch, fontFace: FONT, color: DEFAULT.ink, valign: 'top', margin: 8,
-                fill: { color: 'F4F7F9' }, line: { color: b.primary, width: 1.5 }, paraSpaceAfter: 4 });
+              var ic = c.icon && res.icons[c.icon], pad = ic ? 0.6 : 0;
+              s.addShape(pptx.ShapeType.rect, { x: cx, y: cy, w: cw, h: ch, fill: { color: 'F4F7F9' }, line: { color: b.primary, width: 1.5 } });
+              if (ic) s.addImage({ data: ic.data, x: cx + 0.12, y: cy + 0.12, w: 0.45, h: 0.45 });
+              if (c.table) {
+                if (runsC.length) s.addText(runsC, { x: cx, y: cy + pad, w: cw, h: 0.45, fontFace: FONT, color: DEFAULT.ink, valign: 'top', margin: 8 });
+                var trows = [c.table.head.map(function (h) { return { text: String(h), options: { bold: true, color: 'FFFFFF', fill: { color: b.primary } } }; })]
+                  .concat(c.table.rows.map(function (rw) { return rw.map(function (x) { return { text: String(x == null ? '' : x) }; }); }));
+                s.addTable(trows, { x: cx + 0.12, y: cy + pad + 0.5, w: cw - 0.24, fontFace: FONT, fontSize: 10, color: DEFAULT.ink, border: { type: 'solid', pt: 1, color: b.primary } });
+              } else {
+                s.addText(runsC, { x: cx, y: cy + pad, w: cw, h: ch - pad, fontFace: FONT, color: DEFAULT.ink, valign: 'top', margin: 8, paraSpaceAfter: 4 });
+              }
             });
             ty = top + areaH + 0.25;
           }
@@ -278,12 +301,13 @@
             fill: { color: b.primary }, line: { type: 'none' }, color: 'FFFFFF', fontFace: FONT, fontSize: 18, bold: true, valign: 'middle', margin: 12 });
         }
         if (img) {
-          var boxX = 5.9, boxY = 0.5, boxW = 7.0, boxH = 6.3 - (sl.image.credit ? 0.45 : 0);
+          var credit = sl.image && !sl.icon ? sl.image.credit : null;
+          var boxX = 5.9, boxY = sl.icon ? 1.5 : 0.5, boxW = 7.0, boxH = sl.icon ? 4 : 6.3 - (credit ? 0.45 : 0);
           var r = Math.min(boxW / img.w, boxH / img.h);
           var w = img.w * r, h = img.h * r;
           s.addImage({ data: img.data, x: boxX + (boxW - w) / 2, y: boxY, w: w, h: h });
-          if (sl.image.credit) {
-            s.addText(linkRuns(sl.image.credit, p, {}), { x: boxX, y: boxY + h + 0.05, w: boxW, h: 0.45, fontFace: FONT, fontSize: 9, color: DEFAULT.muted, valign: 'top' });
+          if (credit) {
+            s.addText(linkRuns(credit, p, {}), { x: boxX, y: boxY + h + 0.05, w: boxW, h: 0.45, fontFace: FONT, fontSize: 9, color: DEFAULT.muted, valign: 'top' });
           }
         }
         footer(s);
@@ -528,6 +552,7 @@
               children.push(para(runs(parse(t, p)), { bullet: { level: 0 } }));
             });
             if (sl.table) children.push(labelled('Table:', sl.table.head.join(' | ') + ' (' + sl.table.rows.length + ' rows)'));
+            (sl.cards || []).forEach(function (c) { if (c.table) children.push(labelled('Table' + (c.title ? ' (' + asText(c.title, p) + ')' : '') + ':', c.table.head.join(' | ') + ' (' + c.table.rows.length + ' rows)')); });
             sl.lines.forEach(function (pt) { children.push(para(runs(parse(pt, p)), { bullet: { level: 0 } })); });
             if (sl.prompt) children.push(labelled('Prompt for the room:', runs(parse(sl.prompt, p))));
             if (sl.answers) children.push(labelled((sl.answers.headline || 'Answers') + ':', (sl.answers.lines || []).join(' – ')));

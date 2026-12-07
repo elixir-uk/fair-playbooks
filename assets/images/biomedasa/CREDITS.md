@@ -6,13 +6,9 @@ University of Liverpool. Licence for reuse: to be confirmed with Eva Caamaño Gu
 
 | File | What it is | Credit |
 |---|---|---|
-| fair-icons.png | FAIR letters with icons | Microsoft Office icons, from the CBF slides |
-| chef-female.png, chef-male.png | Chef icons | Microsoft Office icons, from the CBF slides |
 | data-metadata-link.png | Data and metadata tables linked by sample ID | CBF slides |
-| fairsharing-logo.png, hdruk-logo.png, redcap-logo.png, hgnc-logo.png | Resource logos | Each logo belongs to its resource |
-| ensembl-ids.png, snomed.jpg | Examples of Ensembl stable IDs and SNOMED CT | Ensembl; SNOMED International |
+| ensembl-ids.png | Examples of Ensembl stable IDs | Ensembl |
 | covid-genomicc-paper.png | Header of Pairo-Castineira et al. (2021) Genetic mechanisms of critical illness in COVID-19, Nature 591, 92–98 | Nature |
 | tb-rna-paper.png | Header of Zak et al. (2016) A blood RNA signature for tuberculosis disease risk: a prospective cohort study, Lancet 387(10035):2312–2322, doi:10.1016/S0140-6736(15)01316-1 | The Lancet |
 | pkpd-fair-sources.jpg | Infographic: FAIR sources for PK/PD modelling | CBF slides; source to confirm |
-| stopwatch.png | Stopwatch icon | Microsoft Office icon, from the CBF slides |
 | placeholder-stock.svg | Placeholder where the original used a stock photo | – |

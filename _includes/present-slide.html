@@ -68,7 +68,7 @@
                 <div class="task-top">
                   <span class="task-label">Your turn</span>
                   {%- if sl.task.who %}<span class="task-who">· {{ sl.task.who }}</span>{% endif %}
-                  {%- if sl.task.minutes %}<button type="button" class="timer" data-sec="{{ sl.task.minutes | times: 60 }}" title="Start or pause the timer (T)">{{ sl.task.minutes }}:00</button>{% endif %}
+                  {%- if sl.task.minutes %}<button type="button" class="timer" data-sec="{{ sl.task.minutes | times: 60 }}" title="Start or pause the timer (T)"><span class="timer-act">&#9654; Start</span> <span class="timer-time">{{ sl.task.minutes }}:00</span></button><span class="timer-hint">or press T</span>{% endif %}
                 </div>
                 <ol class="task-steps">{% for t in sl.task.steps %}<li>{{ t | slide_links }}</li>{% endfor %}</ol>
                 {%- if sl.task.then %}<p class="task-then"><b>Then</b>{{ sl.task.then | slide_links }}</p>{% endif %}

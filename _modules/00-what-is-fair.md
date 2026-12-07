@@ -1,14 +1,15 @@
 ---
-title: "What is FAIR, and why do I need it?"
+title: "What is FAIR data, and why do I need it?"
 number: 0
-status: outline   # see _data/statuses.yml
-summary: "FAIR data is Findable, Accessible, Interoperable and Reusable. It describes whether data can be found, understood and reused by people and machines once you decide to share it, open or restricted. This module is a foundation primer for audiences new to the topic."
+summary: "FAIR data is Findable, Accessible, Interoperable and Reusable. It describes whether data can be found, downloaded, understood and reused by people and machines when you decide to share it, openly or with restricted access. This module is a foundation primer for audiences new to the topic."
+benefit: "Know what the four letters ask of your data, and what FAIR doesn't mean."
+certificate: "What FAIR data is: the four groups of FAIR principles and common misconceptions"
 duration: 20
 prerequisites: []
 sources:
   - name: "GO FAIR – FAIR Principles"
     url: "https://www.go-fair.org/fair-principles/"
-    note: "Canonical plain-language statement of the four principles"
+    note: "Definitions and examples of the 15 FAIR principles"
   - name: "Wilkinson et al. 2016 (Scientific Data)"
     url: "https://www.nature.com/articles/sdata201618"
     note: "The original FAIR Guiding Principles paper"
@@ -23,14 +24,72 @@ audience: [researcher, phd-student, postdoc, pi, rdm-peer]
 scenario: [starting-project, training-team, advocating-internally]
 dataType: [n-a]
 intent: [motivate, signpost]
+session:
+  - title: "What FAIR stands for"
+    minutes: 5
+    script: "FAIR stands for Findable, Accessible, Interoperable and Reusable. The FAIR Guiding Principles were published in 2016 in Scientific Data. There are 15 of them, in four groups, one for each letter. They describe whether data can be found, downloaded, understood and reused, by people and by machines, when you decide to share it. That can be openly or with restricted access."
+    principles: ["F", "A", "I", "R"]
+    slide:
+      headline: "FAIR: Findable, Accessible, Interoperable, Reusable"
+      lines:
+        - "15 principles, in four groups"
+        - "Published in 2016 in Scientific Data ([Wilkinson et al.](https://www.nature.com/articles/sdata201618))"
+        - "For people and for machines"
+        - "For data you share openly or with restricted access"
+  - title: "The four groups"
+    minutes: 6
+    script: "One line per letter. Findable: the data and its metadata are deposited and described so that people and machines can locate them. Accessible: once found, the data can be retrieved using clear protocols. Interoperable: it uses shared vocabularies and formats, so it can be combined with other data. Reusable: it is well described, clearly licensed and meets community standards."
+    tip: "Keep this to the four groups. If people want the 15 principles, point them to [GO FAIR](https://www.go-fair.org/fair-principles/)."
+    slide:
+      headline: "The 15 principles, in four groups"
+      cards:
+        - title: "Findable"
+          text: "Data and metadata are deposited and described so that people and machines can locate them."
+        - title: "Accessible"
+          text: "Once found, data can be retrieved using clear protocols."
+        - title: "Interoperable"
+          text: "Data uses shared vocabularies and formats, so it can be combined with other data."
+        - title: "Reusable"
+          text: "Data is well described, licensed clearly and meets community standards."
+  - title: "Three misconceptions"
+    minutes: 6
+    script: "Three things people often believe about FAIR. Ask for hands on each, then go through them."
+    slides:
+      - headline: "Which of these have you heard?"
+        poll:
+          question: "Which of these have you heard, or believed?"
+          options: ["FAIR means open", "FAIR is just for big repositories", "FAIR is just a checklist"]
+      - headline: "Accessible doesn't mean open"
+        lines:
+          - "Accessible doesn't necessarily mean open: restricted access is allowed"
+          - "FAIR asks you to be clear about how the data can be accessed"
+        image:
+          src: "/assets/images/nfdi4bioimage/data-available-upon-request.jpg"
+          alt: "Cartoon about data that is only available upon request"
+          credit: "“Data is available upon request”, NFDI4BIOIMAGE Consortium (2024): NFDI4BIOIMAGE data management illustrations by Henning Falk, Zenodo, [https://doi.org/10.5281/zenodo.14186100](https://doi.org/10.5281/zenodo.14186100), CC-BY 4.0"
+      - headline: "The other two"
+        lines:
+          - "Not just for big repositories: it applies to your spreadsheet too"
+          - "Not just a checklist: principles you apply with judgement and tools"
+  - title: "Where to go next"
+    minutes: 3
+    checkpoint: true
+    script: "Don't try to cover everything here. These are the places to go for more."
+    slide:
+      headline: "Where to go next"
+      lines:
+        - "[GO FAIR](https://www.go-fair.org/fair-principles/): the 15 principles with examples"
+        - "[RDMkit](https://rdmkit.elixir-europe.org): why FAIR matters in practice"
+        - "[Wilkinson et al. 2016](https://www.nature.com/articles/sdata201618): the original paper"
+      prompt: "Which letter is weakest for your own data?"
 ---
 
 This module sets out the basic vocabulary used in the rest of the playbook. Don't rewrite what others have already explained well. Draw on trusted resources and adapt them for your audience.
 
-## The four principles
+## The 15 principles, in four groups
 
-- **Findable** – data and metadata are described in a way that humans and machines can locate them
-- **Accessible** – once found, data can be retrieved using clear protocols (this does not mean "open")
+- **Findable** – data and metadata are deposited and described in a way that humans and machines can locate them
+- **Accessible** – once found, data can be retrieved using clear protocols (this does not necessarily mean "open", since restricted access is also permitted)
 - **Interoperable** – data uses shared vocabularies and formats so it can be combined with other data
 - **Reusable** – data is well-described, licensed clearly, and meets community standards
 
@@ -38,7 +97,7 @@ This module sets out the basic vocabulary used in the rest of the playbook. Don'
 
 - "FAIR means open" – no. It means being clear about how the data can be accessed
 - "FAIR is just for big repositories" – it applies to your spreadsheet too
-- "FAIR is a checklist" – FAIR is a set of principles that you apply using judgement and tools
+- "FAIR is just a checklist" – FAIR is a set of principles that you apply using judgement and tools
 
 ## Recommended further reading
 
@@ -46,4 +105,3 @@ Link to these rather than reproducing them:
 
 - [GO FAIR – FAIR principles](https://www.go-fair.org/fair-principles/)
 - [RDMkit – FAIR foundations](https://rdmkit.elixir-europe.org/)
-

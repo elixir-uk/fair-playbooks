@@ -1,33 +1,11 @@
-# Events, in the ELIXIR Toolkit Theme format (same fields as RDMkit and other ETT sites).
-# One list for past and upcoming: the Events page sorts by startDate and splits them
-# at today's date. Fields: name, startDate (YYYY-MM-DD), endDate (optional),
-# startTime and endTime (optional), location, description (Markdown, links allowed).
-
-- name: CoSeC Conference, part of CIUK
-  startDate: 2026-12-02
-  location: Manchester
-  description: Talk and poster on the FAIR-in-action Bridge by Xènia Pérez Sitjà, with a live demo of the playbook site.
-- name: ELIXIR-UK All Hands Meeting
-  startDate: 2026-11-25
-  endDate: 2026-11-26
-  location: Liverpool
-  description: Presented by Xènia Pérez Sitjà.
-- name: CaSDaR Data Steward Conference
-  startDate: 2026-11-17
-  endDate: 2026-11-18
-  location: Manchester and online
-  description: Presented by Robert Andrews.
-- name: NorthernBUG 16
-  startDate: 2026-07-24
-  location: University of Bradford
-  description: A talk on ELIXIR-UK and a table activity, with around 75 registered, more than half of them PhD and master's students.
-- name: ELIXIR All Hands
-  startDate: 2026-06-08
-  endDate: 2026-06-10
-  location: Lyon, France
-  description: Poster.
-- name: BioFAIR Showcase
-  startDate: 2026-05-14
-  endDate: 2026-05-15
-  location: Cambridge
-  description: Poster.
+# Site visits, in the ELIXIR Toolkit Theme events format. Add a visit here once
+# it has a date; until then it stays in _data/visits.yml (confirmed or exploring).
+# Fields: name, startDate (YYYY-MM-DD), endDate (optional), startTime and
+# endTime (optional), location, description (Markdown, links allowed).
+# The Events page splits upcoming and past at today's date.
+#
+# Example:
+# - name: Cardiff University visit
+#   startDate: 2027-01-20
+#   location: Cardiff University
+#   description: A module run as a course and a game run as a stand, co-hosted with the local RDM team.

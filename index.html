@@ -59,10 +59,10 @@ description: A facilitator's kit for RDM professionals running FAIR sessions –
 <section>
   <h2 class="section-head"><span class="section-num">02</span> The activities</h2>
   <p class="muted">Facilitator-ready building blocks, built on established FAIR resources. Working with people who don't care about FAIR yet? Set up a drop-in stand in your faculty foyer with one of the <a href="{{ '/activities/' | relative_url }}">games</a>.</p>
-  {%- assign guides = modules | where_exp: "m", "m.playbook contains 'communicate-advocate'" -%}
+  {%- assign guides = modules | where_exp: "m", "m.number >= 10" -%}
   <h3 class="grid-head">Sessions to run</h3>
   <div class="module-grid">
-    {% for mod in modules %}{% unless mod.playbook contains 'communicate-advocate' %}{% include module-card.html mod=mod %}{% endunless %}{% endfor %}
+    {% for mod in modules %}{% if mod.number < 10 %}{% include module-card.html mod=mod %}{% endif %}{% endfor %}
   </div>
   {%- if guides.size > 0 %}
   <h3 class="grid-head">Conversation guides</h3>

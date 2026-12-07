@@ -4,12 +4,12 @@
   <div class="module-card-top">
     <div class="module-number">{{ mod.number | prepend: '0' | slice: -2, 2 }}{% if mod.isSideRoom %} <span class="pixel-icon" data-pixel-icon="sideroom" title="Side room"></span>{% endif %}</div>
     {% if mod.variant %}<span class="variant-chip">Version {{ mod.variant | split: ' – ' | first }}</span>{% endif %}
-    {%- assign st = site.data.statuses[mod.status] -%}{% if st %}<span class="status-chip">{{ st.label }}</span>{% endif %}
+    {%- assign st = site.data.statuses[mod.status] -%}{% if st and mod.status != 'talking-points' %}<span class="status-chip">{{ st.label }}</span>{% endif %}
   </div>
   <strong class="module-title">{{ mod.title }}</strong>
   <p class="module-summary">{{ mod.summary }}</p>
   <div class="module-meta">
-    {%- if site.data.statuses[mod.status] %}
+    {%- if site.data.statuses[mod.status] and mod.status != 'talking-points' %}
     <span>{{ site.data.statuses[mod.status].label | downcase }}</span>
     {%- else %}
     <span>{{ mod.duration }} min</span>

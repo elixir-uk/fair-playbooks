@@ -38,8 +38,8 @@ description: "Where the FAIR-in-action Playbook is being run and shown: upcoming
     {%- for e in site.data.events.past %}
     <li>
       <strong>{{ e.title }}</strong><br>
-      <span class="muted">{{ e.date | date: "%-d %B %Y" }} – {{ e.place }}</span>
-      <p>{{ e.what }}{% if e.link %} <a href="{{ e.link }}">More</a>{% endif %}</p>
+      <span class="muted">{% if e.when %}{{ e.when }}{% else %}{{ e.date | date: "%-d %B %Y" }}{% endif %} – {{ e.place }}{% if e.who %}<br>Presented by {{ e.who }}{% endif %}</span>
+      {%- if e.what or e.link %}<p>{{ e.what }}{% if e.link %} <a href="{{ e.link }}">More</a>{% endif %}</p>{% endif %}
     </li>
     {%- endfor %}
   </ul>

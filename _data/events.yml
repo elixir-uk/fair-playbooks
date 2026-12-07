@@ -1,21 +1,19 @@
 # Past events shown on the Events and news page, newest first.
-# Each entry: date (YYYY-MM-DD), title, place, what (what was shown or run),
-# and optional link: (slides, poster or write-up).
+# Each entry: date (YYYY-MM-DD, used for order), when (as shown, if it differs
+# from the date), title, place, who (presenter), what (optional) and link (optional).
 
 past:
   - date: 2026-12-02
     title: CoSeC Conference, part of CIUK
     place: Manchester
+    who: Xènia Pérez Sitjà
     what: Talk and poster on the FAIR-in-action Bridge, with a live demo of the playbook site.
+  - date: 2026-11-25
+    when: 25–26 November 2026
+    title: ELIXIR-UK All Hands Meeting
+    place: Liverpool
+    who: Xènia Pérez Sitjà
   - date: 2026-07-24
     title: NorthernBUG 16
     place: University of Bradford
     what: A talk on ELIXIR-UK and a table activity, with around 75 registered, more than half of them PhD and master's students.
-  - date: 2026-07-01
-    title: Contentathon 3
-    place: Online
-    what: Communicating and advocating FAIR, by audience. The talking points were drafted from it.
-  - date: 2026-05-28
-    title: Contentathon 2
-    place: Online
-    what: Making data FAIR in practice, the basis of the modules.

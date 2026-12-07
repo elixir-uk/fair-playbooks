@@ -183,7 +183,7 @@ layout: default
 {% endif %}
 
 {% include module-data.html mod=page html=content %}
-<script src="{{ '/assets/js/decks.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/decks.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% else %}
 {%- assign st = site.data.statuses[page.status] -%}
 <div class="info-block">

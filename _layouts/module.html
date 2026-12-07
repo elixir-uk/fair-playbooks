@@ -13,7 +13,7 @@ layout: default
 <!-- TITLE: the module number and title, nothing else -->
 <div class="mod-title">
   <div class="mod-hero-number">
-    {%- if page.isSideRoom -%}<span class="pixel-icon" data-pixel-icon="sideroom"></span>{%- else -%}{{ page.number | prepend: '0' | slice: -2, 2 }}{%- endif -%}
+    {%- if page.status == 'talking-points' -%}<span class="pixel-icon" data-pixel-icon="speech"></span>{%- elsif page.isSideRoom -%}<span class="pixel-icon" data-pixel-icon="sideroom"></span>{%- else -%}{{ page.number | prepend: '0' | slice: -2, 2 }}{%- endif -%}
   </div>
   <div class="mod-title-content">
     {%- assign st = site.data.statuses[page.status] -%}

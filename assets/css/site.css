@@ -896,3 +896,6 @@ html.eightbit body::after { content: ''; position: fixed; inset: 0; z-index: 250
 }
 .grid-head { margin: 2rem 0 0; font-size: 1.1rem; }
 .grid-head + .module-grid { margin-top: 0.75rem; }
+.event-list { list-style: none; padding: 0; }
+.event-list li { padding: 1rem 0; border-top: 1px solid var(--line, #dde3e7); }
+.event-list p { margin: 0.4rem 0 0; }

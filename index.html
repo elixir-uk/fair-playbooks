@@ -55,27 +55,41 @@ description: A facilitator's kit for RDM professionals running FAIR sessions –
   </div>
 </section>
 
-<!-- MODULES -->
+<!-- PLAYBOOK 1 -->
 <section>
-  <h2 class="section-head"><span class="section-num">02</span> The activities</h2>
-  <p class="muted">Facilitator-ready building blocks, built on established FAIR resources. Working with people who don't care about FAIR yet? Set up a drop-in stand in your faculty foyer with one of the <a href="{{ '/activities/' | relative_url }}">games</a>.</p>
-  {%- assign guides = modules | where_exp: "m", "m.number >= 10" -%}
-  <h3 class="grid-head">Sessions to run</h3>
+  <h2 class="section-head"><span class="section-num">02</span> Playbook 1: FAIRification</h2>
+  <p class="muted">Course modules for researchers and students who need to make their data FAIR. Each one is a session plan with slides, a facilitator script and exercises, built on established FAIR resources.</p>
   <div class="module-grid">
     {% for mod in modules %}{% if mod.number < 10 %}{% include module-card.html mod=mod %}{% endif %}{% endfor %}
   </div>
-  {%- if guides.size > 0 %}
-  <h3 class="grid-head">Conversation guides</h3>
-  <p class="muted">Outlines for RDM professionals: what to say, and what works, with each audience. Not sessions to deliver as they are.</p>
-  <div class="module-grid">
-    {% for mod in guides %}{% include module-card.html mod=mod %}{% endfor %}
+</section>
+
+<!-- PLAYBOOK 2 -->
+<section>
+  <h2 class="section-head"><span class="section-num">03</span> Playbook 2: Communicating and advocating FAIR</h2>
+  <p class="muted">For people who don't care about FAIR yet.</p>
+  <h3 class="grid-head">Games for a drop-in stand</h3>
+  <p class="muted">Set one up in a faculty foyer, or use it at a lab meeting or as a module warm-up. Each has a run-sheet and printable handouts.</p>
+  <div class="act-grid">
+    {%- assign acts = site.activities | sort: 'title' -%}
+    {%- for a in acts %}
+    <a class="card act-tile" href="{{ a.url | relative_url }}">
+      <strong>{{ a.title }}</strong>
+      <p class="muted">{{ a.summary }}</p>
+      {% if a.time %}<dl class="act-tile-meta"><div><dt>Time</dt><dd>{{ a.time }}</dd></div></dl>{% endif %}
+    </a>
+    {%- endfor %}
   </div>
-  {%- endif %}
+  <h3 class="grid-head">Conversation guides</h3>
+  <p class="muted">Outlines for RDM professionals on what to say, and what works, with each audience.</p>
+  <div class="module-grid">
+    {% for mod in modules %}{% if mod.number >= 10 %}{% include module-card.html mod=mod %}{% endif %}{% endfor %}
+  </div>
 </section>
 
 <!-- MAKE IT YOURS -->
 <section id="make-it-yours">
-  <h2 class="section-head"><span class="section-num">03</span> Make it yours</h2>
+  <h2 class="section-head"><span class="section-num">04</span> Make it yours</h2>
   <p class="muted">Add your institution's details once on the <a href="{{ '/branding/' | relative_url }}">set-up page</a> and the materials you download or present carry them.</p>
   <div class="yours-grid">
     <div class="yours-step">
@@ -103,7 +117,7 @@ description: A facilitator's kit for RDM professionals running FAIR sessions –
 <!-- ON TOUR -->
 {%- assign visits = site.data.visits -%}
 <section id="on-tour">
-  <h2 class="section-head"><span class="section-num">04</span> On tour</h2>
+  <h2 class="section-head"><span class="section-num">05</span> On tour</h2>
   <p class="muted">We're taking the playbooks to universities across the UK. Each visit is a Playbook 1 course and a Playbook 2 stand, co-hosted with the local team. RDM professionals from nearby universities are invited to audit the sessions, and we cover their travel and costs.</p>
 
   <h3>Next stops<br><span class="muted">{{ visits.confirmed.window }}</span></h3>

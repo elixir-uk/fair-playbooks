@@ -20,7 +20,8 @@
   // workshop wifi and don't depend on a CDN.
   var LIBS = {
     pptx: 'assets/vendor/pptxgenjs-3.12.0.bundle.js',
-    docx: 'assets/vendor/docx-8.5.0.umd.js'
+    docx: 'assets/vendor/docx-8.5.0.umd.js',
+    handout: 'assets/vendor/docx-8.5.0.umd.js'
   };
   var loading = {};
 
@@ -333,7 +334,8 @@
   }
 
   // ─────────────────────────── Facilitator guide (.docx) ───────────────────────────
-  function buildDocx(d, p) {
+  // handout = true builds the participant handout instead of the facilitator guide.
+  function buildDocx(d, p, handout) {
     var D = window.docx, b = brand(p), org = orgName(p);
     var session = d.session || [];
     var children = [];
@@ -437,6 +439,51 @@
         var bytes = Uint8Array.from(atob(logo.data.split(',')[1]), function (c) { return c.charCodeAt(0); });
         children.push(new D.Paragraph({ children: [new D.ImageRun({ data: bytes, transformation: { width: Math.round(48 * logo.w / logo.h), height: 48 } })] }));
       }
+      if (handout) {
+        // Participant handout: the exercises with their links, then every link in slide order.
+        // Answer slides and facilitator notes stay out.
+        children.push(para([new D.TextRun({ text: 'PARTICIPANT HANDOUT · MODULE ' + pad2(d.number), bold: true, color: b.accentText })]));
+        children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title), bold: true, color: b.primary })] }));
+        if (d.benefit) children.push(labelled("What's in it for you:", asText(d.benefit)));
+        children.push(para([new D.TextRun({ text: 'Keep this open during the session: the links below are the ones on the slides. From ' + org + '.', color: DEFAULT.muted })]));
+        var seen = {}, links = [];
+        function collect(html) {
+          parse(html, p).querySelectorAll('a[href^="http"]').forEach(function (a) {
+            var u = a.getAttribute('href');
+            if (!seen[u]) { seen[u] = 1; links.push({ text: a.textContent.trim(), url: u }); }
+          });
+        }
+        function hasLink(html) { return !!parse(html, p).querySelector('a[href^="http"]'); }
+        var any = false;
+        session.forEach(function (st) {
+          slidesOf(st).forEach(function (sl, k) {
+            var blk = (st.slides && st.slides.length) ? st.slides[k] : (st.slide || {});
+            if (sl.poll) return;
+            [sl.intro, sl.prompt].concat(sl.lines).forEach(function (t) { if (t) collect(t); });
+            (sl.cards || []).forEach(function (c) { if (c.text) collect(c.text); (c.items || []).forEach(collect); });
+            if (sl.table) sl.table.rows.forEach(function (row) { row.forEach(function (c) { collect(String(c == null ? '' : c)); }); });
+            var task = blk.task && !blk.poll;
+            var linked = sl.lines.filter(hasLink);
+            if (!task && !sl.prompt && !linked.length) return;
+            if (!any) { children.push(heading('Exercises and links', D.HeadingLevel.HEADING_1)); any = true; }
+            children.push(heading(asText(sl.headline, p) + (blk.task && blk.task.minutes ? '  (' + blk.task.minutes + ' min)' : ''), D.HeadingLevel.HEADING_2));
+            if (task) {
+              (blk.task.steps || []).forEach(function (t, i) { children.push(para([new D.TextRun({ text: (i + 1) + '. ' })].concat(runs(parse(t, p))), { indent: { left: 360 } })); });
+              if (blk.task.then) children.push(labelled('Then:', runs(parse(blk.task.then, p))));
+            } else {
+              linked.forEach(function (t) { children.push(para(runs(parse(t, p)), { bullet: { level: 0 } })); });
+              if (sl.prompt) children.push(labelled('Think about:', runs(parse(sl.prompt, p))));
+            }
+          });
+        });
+        if (links.length) {
+          children.push(heading('All the links from this session', D.HeadingLevel.HEADING_1));
+          links.forEach(function (l) {
+            children.push(para([new D.ExternalHyperlink({ link: l.url, children: [new D.TextRun({ text: l.text, style: 'Hyperlink' })] }),
+              new D.TextRun({ text: l.text === l.url ? '' : ' – ' + l.url, color: DEFAULT.muted })], { bullet: { level: 0 } }));
+          });
+        }
+      } else {
       children.push(para([new D.TextRun({ text: 'FACILITATOR GUIDE · MODULE ' + pad2(d.number), bold: true, color: b.accentText })]));
       children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title), bold: true, color: b.primary })] }));
       children.push(para([new D.TextRun({ text: asText(d.summary) })]));
@@ -487,6 +534,7 @@
         });
       }
       if (after) children = children.concat(blocks(after));
+      }
 
       if (d.sources && d.sources.length) {
         children.push(heading('Built from', D.HeadingLevel.HEADING_1));
@@ -509,7 +557,7 @@
       if (spaced.length) children.push(new D.Paragraph({ children: spaced }));
       var doc = new D.Document({
         creator: org,
-        title: asText(d.title) + ' – facilitator guide',
+        title: asText(d.title) + (handout ? ' – participant handout' : ' – facilitator guide'),
         styles: { default: { document: { run: { font: 'Lato', size: 22 } } } },
         sections: [{ children: children }]
       });
@@ -517,7 +565,7 @@
     }).then(function (blob) {
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = fileName(d, p, '-facilitator-guide.docx');
+      a.download = fileName(d, p, handout ? '-participant-handout.docx' : '-facilitator-guide.docx');
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
     });
@@ -531,7 +579,7 @@
     if ('requestIdleCallback' in window) window.addEventListener('load', function () { requestIdleCallback(warm, { timeout: 4000 }); });
     else window.addEventListener('load', function () { setTimeout(warm, 1500); });
   }
-  var BUILDERS = { pptx: buildPptx, docx: buildDocx };
+  var BUILDERS = { pptx: buildPptx, docx: buildDocx, handout: function (d, p) { return buildDocx(d, p, true); } };
   document.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('[data-download]');
     if (!btn) return;

@@ -253,7 +253,7 @@
           // Headline, then the table or the cards, then the task steps underneath
           s.addText(asText(sl.headline, p), { x: 0.7, y: 0.8, w: 11.9, h: 0.8, fontFace: FONT, fontSize: 30, bold: true, color: b.primary, valign: 'top' });
           var top = 1.7;
-          if (sl.intro) { s.addText(linkRuns(sl.intro, p, {}), { x: 0.7, y: 1.55, w: 11.9, h: 0.5, fontFace: FONT, fontSize: 14, color: DEFAULT.muted, valign: 'top' }); top = 2.1; }
+          if (sl.intro) { s.addText(linkRuns(sl.intro, p, {}), { x: 0.7, y: 1.55, w: 11.9, h: 0.5, fontFace: FONT, fontSize: 16, bold: true, color: DEFAULT.ink, valign: 'top' }); top = 2.1; }
           var ty;
           if (sl.table) {
             var rows = [sl.table.head.map(function (h) { return { text: String(h), options: { bold: true, color: 'FFFFFF', fill: { color: b.primary } } }; })]
@@ -291,9 +291,11 @@
         } else {
           // Every other slide: the headline, then the bullet lines under it
           s.addText(asText(sl.headline, p), { x: 0.7, y: 0.9, w: textW, h: 1.6, fontFace: FONT, fontSize: 36, bold: true, color: b.primary, valign: 'bottom', fit: 'shrink' });
+          var ly = 2.7;
+          if (sl.intro) { s.addText(linkRuns(sl.intro, p, {}), { x: 0.7, y: 2.6, w: textW, h: 0.6, fontFace: FONT, fontSize: 20, bold: true, color: DEFAULT.ink, valign: 'top' }); ly = 3.25; }
           if (sl.lines.length) s.addText(flat(sl.lines.map(function (pt) {
             return lineRuns(pt, p, /^\d+\.\s/.test(asText(pt, p)) ? {} : { bullet: { indent: 22 } });
-          })), { x: 0.7, y: 2.7, w: textW, h: sl.prompt ? 3.0 : 3.9, fontFace: FONT, fontSize: sl.lines.length > 4 ? 18 : 24,
+          })), { x: 0.7, y: ly, w: textW, h: (sl.prompt ? 5.7 : 6.6) - ly, fontFace: FONT, fontSize: sl.lines.length > 4 ? 18 : 24,
             color: DEFAULT.ink, valign: 'top', paraSpaceAfter: 10 });
         }
         if (sl.prompt && !sl.table && !sl.cards) {

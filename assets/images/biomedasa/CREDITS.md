@@ -2,7 +2,7 @@
 
 Taken from the BIOMEDASA FAIR talk (v3.0, March 2026) by Dr Zeliha Gozde Sahin,
 Dr Eva Caamaño Gutiérrez and Dr Saskia Lawson-Tovey, Computational Biology Facility,
-University of Liverpool. Licence for reuse: to be confirmed with Eva Caamaño Gutiérrez.
+University of Liverpool. Shared with permission of Eva Caamaño Gutiérrez.
 
 | File | What it is | Credit |
 |---|---|---|

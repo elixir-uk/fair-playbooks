@@ -7,11 +7,11 @@ benefit: "Leave with one change you can make from today to increase the impact o
 certificate: "FAIR in depth: making your data work harder"
 duration: 60
 prerequisites: []
-# Authors of the original BIOMEDASA FAIR talk (v3.0, March 2026). Licence for reuse: to be confirmed with Eva Caamaño Gutiérrez.
+# Authors of the original BIOMEDASA FAIR talk (v3.0, March 2026).
 leadContributors: ["Dr Zeliha Gozde Sahin", "Dr Eva Caamaño Gutiérrez", "Dr Saskia Lawson-Tovey"]
 sources:
   - name: "BIOMEDASA – More Publications, Stronger Grants: Making Your Data Work Harder (FAIR talk, v3.0, March 2026)"
-    note: "By Dr Zeliha Gozde Sahin, Dr Eva Caamaño Gutiérrez and Dr Saskia Lawson-Tovey, Computational Biology Facility (CBF), University of Liverpool. Co-designers and advisors: Dr Anthony Evans, Dr Christina McDonald, Dr Susana Gonzalez Dominguez, Dr Maria Tsakiroglou, Dr Shakir Atoyebi. Licence for reuse to be confirmed."
+    note: "By Dr Zeliha Gozde Sahin, Dr Eva Caamaño Gutiérrez and Dr Saskia Lawson-Tovey, Computational Biology Facility (CBF), University of Liverpool. Co-designers and advisors: Dr Anthony Evans, Dr Christina McDonald, Dr Susana Gonzalez Dominguez, Dr Maria Tsakiroglou, Dr Shakir Atoyebi."
 tags: [foundations, principles, biomedical, clinical]
 drawnFromExistingResources: true
 playbook: [fairification]
@@ -172,9 +172,9 @@ session:
           - "✔️ Good practice: Data repository with governance (EGA, RedCap, etc.)"
           - "❌ Bad practice: “Data on a USB stick”, “Data on private drive” → inaccessible after someone leaves or there is malfunction of hardware"
         image:
-          src: "/assets/images/biomedasa/placeholder-stock.svg"
-          alt: "Placeholder: the original used a stock photo captioned Data available upon request"
-          credit: "Image to come: the original slide used a stock photo"
+          src: "/assets/images/nfdi4bioimage/data-available-upon-request.jpg"
+          alt: "Cartoon: a researcher phones for data while a skeleton sits beside the ringing phone. Caption: Data is available upon request"
+          credit: "\"Data is available upon request\", NFDI4BIOIMAGE Consortium (2024), illustration by Henning Falk, [doi:10.5281/zenodo.14186100](https://doi.org/10.5281/zenodo.14186100), CC BY 4.0"
       - headline: "FAIR – Accessible"
         lines:
           - "Accessible = Store data and methods in secure institutional systems"
@@ -323,8 +323,6 @@ session:
 ---
 
 > **Built from** the BIOMEDASA FAIR talk by Dr Zeliha Gozde Sahin, Dr Eva Caamaño Gutiérrez and Dr Saskia Lawson-Tovey (CBF, University of Liverpool).
->
-> **Licence: to be confirmed** with Eva Caamaño Gutiérrez.
 
 This is the long version of the FAIR introduction. For a 20-minute primer, use the [short version](../00-what-is-fair/).
 

@@ -443,7 +443,7 @@
       if (handout) {
         // Participant handout: the exercises with their links, then every link in slide order.
         // Answer slides and facilitator notes stay out.
-        children.push(para([new D.TextRun({ text: 'PARTICIPANT HANDOUT · MODULE ' + pad2(d.number), bold: true, color: b.accentText })]));
+        children.push(para([new D.TextRun({ text: 'MODULE ' + pad2(d.number) + ' PARTICIPANT HANDOUT', bold: true, color: b.accentText })]));
         children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title), bold: true, color: b.primary })] }));
         if (d.benefit) children.push(labelled("What's in it for you:", asText(d.benefit)));
         children.push(para([new D.TextRun({ text: 'Keep this open during the session: the links below are the ones on the slides. From ' + org + '.', color: DEFAULT.muted })]));

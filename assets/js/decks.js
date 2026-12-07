@@ -372,7 +372,8 @@
           var href = tag === 'A' ? (n.getAttribute('href') || '') : '';
           if (/^https?:/.test(href)) {
             out.push(new D.ExternalHyperlink({ link: href, children: [new D.TextRun({ text: n.textContent.replace(/\s+/g, ' '), bold: f.bold, style: 'Hyperlink' })] }));
-            if (href !== n.textContent.trim()) out.push(new D.TextRun({ text: ' (' + href + ')', color: DEFAULT.muted }));
+            var shown = n.textContent.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
+            if (href.replace(/^https?:\/\//, '').replace(/\/$/, '') !== shown) out.push(new D.TextRun({ text: ' (' + href + ')', color: DEFAULT.muted }));
             return;
           }
           out = out.concat(runs(n, f));
@@ -464,7 +465,8 @@
             if (sl.table) sl.table.rows.forEach(function (row) { row.forEach(function (c) { collect(String(c == null ? '' : c)); }); });
             var task = blk.task && !blk.poll;
             var linked = sl.lines.filter(hasLink);
-            if (!task && !sl.prompt && !linked.length) return;
+            var linkedPrompt = sl.prompt && hasLink(sl.prompt) ? sl.prompt : '';
+            if (!task && !linkedPrompt && !linked.length) return;
             if (!any) { children.push(heading('Exercises and links', D.HeadingLevel.HEADING_1)); any = true; }
             children.push(heading(asText(sl.headline, p) + (blk.task && blk.task.minutes ? '  (' + blk.task.minutes + ' min)' : ''), D.HeadingLevel.HEADING_2));
             if (task) {
@@ -472,7 +474,7 @@
               if (blk.task.then) children.push(labelled('Then:', runs(parse(blk.task.then, p))));
             } else {
               linked.forEach(function (t) { children.push(para(runs(parse(t, p)), { bullet: { level: 0 } })); });
-              if (sl.prompt) children.push(labelled('Think about:', runs(parse(sl.prompt, p))));
+              if (linkedPrompt) children.push(para(runs(parse(linkedPrompt, p)), { bullet: { level: 0 } }));
             }
           });
         });
@@ -480,7 +482,7 @@
           children.push(heading('All the links from this session', D.HeadingLevel.HEADING_1));
           links.forEach(function (l) {
             children.push(para([new D.ExternalHyperlink({ link: l.url, children: [new D.TextRun({ text: l.text, style: 'Hyperlink' })] }),
-              new D.TextRun({ text: l.text === l.url ? '' : ' – ' + l.url, color: DEFAULT.muted })], { bullet: { level: 0 } }));
+              new D.TextRun({ text: l.url.replace(/^https?:\/\//, '').replace(/\/$/, '') === l.text.replace(/\/$/, '') ? '' : ' – ' + l.url, color: DEFAULT.muted })], { bullet: { level: 0 } }));
           });
         }
       } else {
@@ -536,7 +538,12 @@
       if (after) children = children.concat(blocks(after));
       }
 
-      if (d.sources && d.sources.length) {
+      if (d.sources && d.sources.length && handout) {
+        children.push(heading('Sources and further reading', D.HeadingLevel.HEADING_1));
+        d.sources.forEach(function (src) {
+          children.push(para(src.url ? [new D.ExternalHyperlink({ link: src.url, children: [new D.TextRun({ text: src.name, style: 'Hyperlink' })] })] : [new D.TextRun({ text: src.name })], { bullet: { level: 0 } }));
+        });
+      } else if (d.sources && d.sources.length) {
         children.push(heading('Built from', D.HeadingLevel.HEADING_1));
         d.sources.forEach(function (src) {
           children.push(para([new D.TextRun({ text: src.name, bold: true }), new D.TextRun({ text: (src.note ? ' – ' + src.note : '') + (src.url ? ' (' + src.url + ')' : '') })], { bullet: { level: 0 } }));
@@ -544,7 +551,7 @@
       }
 
       children.push(heading('Licence', D.HeadingLevel.HEADING_1));
-      children.push(para([new D.TextRun({ text: 'CC BY 4.0. ', bold: true }), new D.TextRun({ text: 'Reuse and adapt this guide, crediting "FAIR-in-action Playbook, ELIXIR-UK RDM Club". Reused images and materials keep their own licences, as credited above. https://creativecommons.org/licenses/by/4.0/' })]));
+      children.push(para([new D.TextRun({ text: 'CC BY 4.0. ', bold: true }), new D.TextRun({ text: 'Reuse and adapt this ' + (handout ? 'handout' : 'guide') + ', crediting "FAIR-in-action Playbook, ELIXIR-UK RDM Club". Reused images and materials keep their own licences, as credited above. https://creativecommons.org/licenses/by/4.0/' })]));
       children.push(para([new D.TextRun({ text: 'Built by the ELIXIR-UK RDM Club · commissioned by BioFAIR', color: DEFAULT.muted })]));
       return Promise.all([toPng(base() + 'assets/branding/elixir-uk-logo.svg', 600), toPng(base() + 'assets/branding/BioFAIR-logo.png', 600)]);
     }).then(function (partners) {

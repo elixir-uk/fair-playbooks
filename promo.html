@@ -17,7 +17,7 @@ extra_js:
 "modules": [
 {%- assign mods = site.modules | where_exp: "m", "m.in_builder != false and m.status != 'outline' and m.status != 'in-progress' and m.status != 'talking-points'" | sort: 'number' -%}
 {%- for m in mods -%}
-{ "id": {{ m.slug | jsonify }}, "title": {{ m.slide_title | default: m.title | jsonify }}, "tagline": {{ m.benefit | default: m.slide_subtitle | default: m.summary | jsonify }}, "kind": "Module {{ m.number | prepend: '0' | slice: -2, 2 }}", "minutes": {{ m.duration | default: 0 }}, "audience": {% if m.audience %}{{ m.audience | jsonify }}{% else %}[]{% endif %} }{% unless forloop.last %},{% endunless %}
+{ "id": {{ m.slug | jsonify }}, "title": {{ m.slide_title | default: m.title | jsonify }}, "tagline": {{ m.benefit | default: m.slide_subtitle | default: m.summary | jsonify }}, "kind": "Module", "minutes": {{ m.duration | default: 0 }}, "audience": {% if m.audience %}{{ m.audience | jsonify }}{% else %}[]{% endif %} }{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
 ],
 "journeys": [

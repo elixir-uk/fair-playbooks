@@ -20,7 +20,7 @@
 {%- assign s_poll = sl.poll -%}
       <section data-background-color="#ffffff">
         <div class="dots"></div>
-        <div class="s-hud">Module <b>{{ include.num }}</b> – Step <b>{{ include.n }}/{{ include.total }}</b></div>
+        <div class="s-hud">Step <b>{{ include.n }}/{{ include.total }}</b></div>
         <div class="s-wrap{% if sl.table or sl.cards %} has-table{% endif %}">
           <div class="s-grid{% if s_img %} two{% endif %}">
             <div>
@@ -92,7 +92,7 @@
       {%- if sl.answers %}
       <section data-background-color="#ffffff">
         <div class="dots"></div>
-        <div class="s-hud">Module <b>{{ include.num }}</b> – Step <b>{{ include.n }}/{{ include.total }}</b></div>
+        <div class="s-hud">Step <b>{{ include.n }}/{{ include.total }}</b></div>
         <div class="s-wrap">
           <h2 class="s-head">{{ sl.answers.headline | default: 'Answers' }}</h2>
           <ul class="s-lines answers">{% for a in sl.answers.lines %}<li>{{ a | slide_links }}</li>{% endfor %}</ul>

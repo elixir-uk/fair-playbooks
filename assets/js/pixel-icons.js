@@ -109,6 +109,24 @@
       '................',
       '................'
     ],
+    slides: [
+      '................',
+      '.kkkkkkkkkkkkkk.',
+      '.kwwwwwwwwwwwwk.',
+      '.kwaaaaawwwwwwk.',
+      '.kwwwwwwwwwwwwk.',
+      '.kwkkkkkkkkwwwk.',
+      '.kwwwwwwwwwwwwk.',
+      '.kwkkkkkkwwwwwk.',
+      '.kwwwwwwwwwwwwk.',
+      '.kkkkkkkkkkkkkk.',
+      '.......kk.......',
+      '......k..k......',
+      '.....k....k.....',
+      '....k......k....',
+      '...k........k...',
+      '................'
+    ],
     sideroom: [
       '................',
       '........kkkkkk..',

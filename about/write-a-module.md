@@ -52,7 +52,7 @@ playbook: [fairification]
 
 | Field | What it does |
 |---|---|
-| `title`, `number` | The module's name and number. The number sets the order and appears as "Module 03". |
+| `title`, `number` | The module's name and number. The number sets the order and sets the order modules are listed in. It isn't shown on the site, so a new module can go between two others: give it a number in between, such as 2.5. |
 | `summary` | Shown in the module list and in the session builder's suggestions. |
 | `certificate` | What the certificate of attendance says people took part in, e.g. "Making existing research data FAIR". Write it as a topic, not the module's title. If you leave it out, the certificate uses the title. |
 | `slide_title`, `slide_subtitle` | The title slide. If you leave them out, the title slide uses `title`. |

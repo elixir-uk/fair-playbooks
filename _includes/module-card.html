@@ -5,7 +5,7 @@
     {%- if mod.status == 'talking-points' %}
     <div class="module-number"><span class="pixel-icon" data-pixel-icon="speech" title="Talking points"></span></div>
     {%- else %}
-    <div class="module-number">{{ mod.number | prepend: '0' | slice: -2, 2 }}{% if mod.isSideRoom %} <span class="pixel-icon" data-pixel-icon="sideroom" title="Side room"></span>{% endif %}</div>
+    <div class="module-number">{% if mod.isSideRoom %}<span class="pixel-icon" data-pixel-icon="sideroom" title="Side room"></span>{% else %}<span class="pixel-icon" data-pixel-icon="slides" title="Module"></span>{% endif %}</div>
     {%- endif %}
     {% if mod.variant %}<span class="variant-chip">Version {{ mod.variant | split: ' – ' | first }}</span>{% endif %}
     {%- assign st = site.data.statuses[mod.status] -%}{% if st and mod.status != 'talking-points' %}<span class="status-chip">{{ st.label }}</span>{% endif %}

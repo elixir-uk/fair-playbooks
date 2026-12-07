@@ -189,7 +189,7 @@
     pptx.title = asText(d.title);
     pptx.company = org;
     var FONT = 'Lato';
-    var footerText = org + ' – Module ' + pad2(d.number) + ' – ' + asText(d.title);
+    var footerText = org + ' – ' + asText(d.title);
     function footer(s, color) {
       s.addText(footerText, { x: 0.5, y: 7.0, w: 12.3, h: 0.3, fontFace: FONT, fontSize: 10, color: color || DEFAULT.muted });
     }
@@ -443,7 +443,7 @@
       if (handout) {
         // Participant handout: the exercises with their links, then every link in slide order.
         // Answer slides and facilitator notes stay out.
-        children.push(para([new D.TextRun({ text: 'MODULE ' + pad2(d.number) + ' PARTICIPANT HANDOUT', bold: true, color: b.accentText })]));
+        children.push(para([new D.TextRun({ text: 'PARTICIPANT HANDOUT', bold: true, color: b.accentText })]));
         children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title), bold: true, color: b.primary })] }));
         if (d.benefit) children.push(labelled("What's in it for you:", asText(d.benefit)));
         children.push(para([new D.TextRun({ text: 'Keep this open during the session: the links below are the ones on the slides. From ' + org + '.', color: DEFAULT.muted })]));
@@ -486,7 +486,7 @@
           });
         }
       } else {
-      children.push(para([new D.TextRun({ text: 'FACILITATOR GUIDE – MODULE ' + pad2(d.number), bold: true, color: b.accentText })]));
+      children.push(para([new D.TextRun({ text: 'FACILITATOR GUIDE', bold: true, color: b.accentText })]));
       children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title), bold: true, color: b.primary })] }));
       children.push(para([new D.TextRun({ text: asText(d.summary) })]));
       if (d.benefit) children.push(labelled("What's in it for participants:", asText(d.benefit)));

@@ -4,7 +4,7 @@ title: Home
 description: A facilitator's kit for RDM professionals running FAIR sessions – choose, adapt, deploy
 ---
 {%- comment -%} Ports src/pages/index.astro (canonical, non-forked variant) {%- endcomment -%}
-{%- assign modules = site.modules | sort: 'path' -%}
+{%- assign modules = site.modules | sort: 'number' -%}
 
 <!-- HERO -->
 <section class="hero">
@@ -72,6 +72,7 @@ description: A facilitator's kit for RDM professionals running FAIR sessions –
     {%- assign acts = site.activities | sort: 'title' -%}
     {%- for a in acts %}
     <a class="card act-tile" href="{{ a.url | relative_url }}">
+      <div class="module-number"><span class="pixel-icon" data-pixel-icon="dice" title="Game"></span></div>
       <strong>{{ a.title }}</strong>
       <p class="muted">{{ a.summary }}</p>
       {% if a.time %}<dl class="act-tile-meta"><div><dt>Time</dt><dd>{{ a.time }}</dd></div></dl>{% endif %}

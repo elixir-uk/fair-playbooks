@@ -18,7 +18,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Module {{ num }}: {{ mod.title }} – present mode</title>
+  <title>{{ mod.title }} – present mode</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
@@ -170,7 +170,7 @@
 </head>
 <body>
   <div class="bar">
-    <a href="{{ mod.url | relative_url }}" class="bar-back">&larr; Module {{ num }}</a>
+    <a href="{{ mod.url | relative_url }}" class="bar-back">&larr; Back to the module</a>
     <span class="bar-keys" aria-label="Keyboard shortcuts">
       <span><kbd>&rarr;</kbd> next</span>
       <span><kbd>S</kbd> script</span>

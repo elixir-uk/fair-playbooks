@@ -32,15 +32,33 @@ description: "Where the FAIR-in-action Playbook is being run and shown: upcoming
   </div>
 </section>
 
+<section id="upcoming-events" hidden>
+  <h2>Upcoming events</h2>
+  <ul class="event-list" data-when="upcoming"></ul>
+</section>
+
 <section id="past">
   <h2>Where the playbook has been</h2>
-  <ul class="event-list">
-    {%- for e in site.data.events.past %}
-    <li>
-      <strong>{{ e.title }}</strong><br>
-      <span class="muted">{% if e.when %}{{ e.when }}{% else %}{{ e.date | date: "%-d %B %Y" }}{% endif %} – {{ e.place }}{% if e.who %}<br>Presented by {{ e.who }}{% endif %}</span>
-      {%- if e.what or e.link %}<p>{{ e.what }}{% if e.link %} <a href="{{ e.link }}">More</a>{% endif %}</p>{% endif %}
+  {%- assign events = site.data.events | sort: "startDate" | reverse %}
+  <ul class="event-list" data-when="past">
+    {%- for e in events %}
+    <li data-start="{{ e.startDate | date: '%Y-%m-%d' }}">
+      <strong>{{ e.name }}</strong><br>
+      <span class="muted">{{ e.startDate | date: "%-d %B %Y" }}{% if e.endDate %} to {{ e.endDate | date: "%-d %B %Y" }}{% endif %}{% if e.startTime %}, {{ e.startTime }}{% endif %}{% if e.endTime %} to {{ e.endTime }}{% endif %}{% if e.location %} – {{ e.location }}{% endif %}</span>
+      {%- if e.description %}{{ e.description | markdownify }}{% endif %}
     </li>
     {%- endfor %}
   </ul>
 </section>
+
+<script>
+  /* Like the ELIXIR Toolkit Theme: anything starting today or later moves to Upcoming,
+     in the visitor's browser, so the split stays right between site builds. */
+  (function () {
+    var today = new Date().toISOString().slice(0, 10);
+    var up = document.querySelector('[data-when="upcoming"]');
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-when="past"] li'));
+    items.filter(function (li) { return li.dataset.start >= today; }).reverse().forEach(function (li) { up.appendChild(li); });
+    if (up.children.length) document.getElementById('upcoming-events').hidden = false;
+  })();
+</script>

@@ -1,34 +1,33 @@
-# Past events shown on the Events and news page, newest first.
-# Each entry: date (YYYY-MM-DD, used for order), when (as shown, if it differs
-# from the date), title, place, who (presenter), what (optional) and link (optional).
+# Events, in the ELIXIR Toolkit Theme format (same fields as RDMkit and other ETT sites).
+# One list for past and upcoming: the Events page sorts by startDate and splits them
+# at today's date. Fields: name, startDate (YYYY-MM-DD), endDate (optional),
+# startTime and endTime (optional), location, description (Markdown, links allowed).
 
-past:
-  - date: 2026-12-02
-    title: CoSeC Conference, part of CIUK
-    place: Manchester
-    who: Xènia Pérez Sitjà
-    what: Talk and poster on the FAIR-in-action Bridge, with a live demo of the playbook site.
-  - date: 2026-11-25
-    when: 25–26 November 2026
-    title: ELIXIR-UK All Hands Meeting
-    place: Liverpool
-    who: Xènia Pérez Sitjà
-  - date: 2026-11-17
-    when: 17–18 November 2026
-    title: CaSDaR Data Steward Conference
-    place: Manchester and online
-    who: Robert Andrews
-  - date: 2026-07-24
-    title: NorthernBUG 16
-    place: University of Bradford
-    what: A talk on ELIXIR-UK and a table activity, with around 75 registered, more than half of them PhD and master's students.
-  - date: 2026-06-08
-    when: 8–10 June 2026
-    title: ELIXIR All Hands
-    place: Lyon, France
-    what: Poster.
-  - date: 2026-05-14
-    when: 14–15 May 2026
-    title: BioFAIR Showcase
-    place: Cambridge
-    what: Poster.
+- name: CoSeC Conference, part of CIUK
+  startDate: 2026-12-02
+  location: Manchester
+  description: Talk and poster on the FAIR-in-action Bridge by Xènia Pérez Sitjà, with a live demo of the playbook site.
+- name: ELIXIR-UK All Hands Meeting
+  startDate: 2026-11-25
+  endDate: 2026-11-26
+  location: Liverpool
+  description: Presented by Xènia Pérez Sitjà.
+- name: CaSDaR Data Steward Conference
+  startDate: 2026-11-17
+  endDate: 2026-11-18
+  location: Manchester and online
+  description: Presented by Robert Andrews.
+- name: NorthernBUG 16
+  startDate: 2026-07-24
+  location: University of Bradford
+  description: A talk on ELIXIR-UK and a table activity, with around 75 registered, more than half of them PhD and master's students.
+- name: ELIXIR All Hands
+  startDate: 2026-06-08
+  endDate: 2026-06-10
+  location: Lyon, France
+  description: Poster.
+- name: BioFAIR Showcase
+  startDate: 2026-05-14
+  endDate: 2026-05-15
+  location: Cambridge
+  description: Poster.

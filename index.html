@@ -66,7 +66,7 @@ description: A facilitator's kit for RDM professionals running FAIR sessions –
     {% for mod in modules %}{% if mod.number < 10 %}{% include module-card.html mod=mod %}{% endif %}{% endfor %}
   </div>
 
-  <h3 class="grid-head">Games</h3>
+  <h3 class="grid-head">Games and engagement activities</h3>
   <p class="muted">For people who don't care about FAIR yet. Run one as a drop-in stand in a faculty foyer, at a lab meeting or as a module warm-up. Each has a run-sheet and printable handouts.</p>
   <div class="act-grid">
     {%- assign acts = site.activities | sort: 'title' -%}

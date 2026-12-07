@@ -69,10 +69,6 @@ session:
         poll:
           question: "Which of these have you heard, or believed?"
           options: ["FAIR means open", "FAIR is just for big repositories", "FAIR is just a checklist"]
-        image:
-          src: "/assets/images/nfdi4bioimage/data-steward.jpg"
-          alt: "Cartoon trading card of a data steward as a wizard under a sun labelled FAIR, with powers such as Access Wizard and Preservation Prodigy"
-          credit: "“Data Steward”, NFDI4BIOIMAGE Consortium (2024): NFDI4BIOIMAGE data management illustrations by Henning Falk, Zenodo, [https://doi.org/10.5281/zenodo.14186100](https://doi.org/10.5281/zenodo.14186100), CC-BY 4.0"
       - headline: "FAIR ≠ OPEN"
         lines:
           - "Accessible doesn't necessarily mean open: restricted access is allowed"

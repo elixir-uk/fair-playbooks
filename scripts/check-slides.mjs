@@ -35,6 +35,9 @@ for (const id of ids) {
       let over = 0, wide = 0;
       sec.querySelectorAll('*').forEach((el) => {
         if (el.closest('aside.notes, .dots, .s-hud')) return;
+        // Measure what you can see (text, images, boxes), not the full-height layout wrappers
+        const visible = !el.children.length || el.matches('img, svg, table, li, p, h1, h2, h3, figcaption, button, .s-card, .task, .poll');
+        if (!visible) return;
         const st = getComputedStyle(el);
         if (st.display === 'none' || st.visibility === 'hidden' || st.position === 'fixed') return;
         const r = el.getBoundingClientRect();

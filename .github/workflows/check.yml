@@ -30,8 +30,8 @@ jobs:
       - name: Check the built pages
         run: ruby scripts/check-pages.rb
 
-      # Opens every presenter page in a headless browser (see the script)
-      - name: Check every slide fits
+      # Opens the slides and module pages in a headless browser (see the scripts)
+      - name: Check the slides and the downloads
         run: |
           mkdir -p /tmp/serve && ln -s "$PWD/_site" /tmp/serve/fair-playbooks
           (cd /tmp/serve && python3 -m http.server 4000 >/dev/null 2>&1 &)
@@ -41,6 +41,7 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1.49.1
           npx playwright install --with-deps chromium
           node scripts/check-slides.mjs http://localhost:4000/fair-playbooks
+          node scripts/check-downloads.mjs http://localhost:4000/fair-playbooks
 
       - uses: actions/upload-artifact@v4
         if: always()

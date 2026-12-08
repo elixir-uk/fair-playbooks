@@ -1,16 +1,15 @@
 ---
 title: "When a public repository solves most of the problem"
 number: 2
-variant: "B – playbook"   # version A (as submitted) is 02-public-repos-original
 summary: "For many life-science data types (sequencing, proteomics, structures), depositing in a community repository takes care of much of FAIR. Using a real RNA-seq dataset in ArrayExpress, participants see what the repository does for them and what they still have to provide themselves: rich metadata, shared vocabulary, a licence and provenance."
 certificate: "Making research data FAIR through a public repository"   # what the certificate of attendance says was covered
-duration: 45
+duration: 60
 prerequisites: ["00-what-is-fair"]
-timing_note: "The steps follow the section times in the source guide."
+credit: "Built from FAIR Pointers and the Galaxy Training Network tutorial FAIRification of an RNAseq dataset"
 sources:
   - name: "Galaxy Training Network – FAIRification of an RNAseq dataset"
     url: "https://training.galaxyproject.org/training-material/topics/fair/tutorials/fair-rna/tutorial.html"
-    note: "The tutorial this module is built from. It covers all 15 FAIR principles; this session uses seven."
+    note: "One of the two sources this session is built from. It covers all 15 FAIR principles; this session covers ten."
   - name: "EMBL-EBI ArrayExpress – E-MTAB-8316"
     url: "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8316"
     note: "The worked example: bulk RNA-seq from Alivernini et al. (2020), Nature Medicine"
@@ -25,7 +24,7 @@ sources:
     note: "The metadata format ArrayExpress uses (IDF and SDRF files)"
   - name: "FAIR Pointers"
     url: "https://elixir-uk.github.io/FAIR-Pointers/"
-    note: "Overview of the FAIR principles to point participants to"
+    note: "One of the two sources this session is built from"
   - name: "GO FAIR – FAIR principles"
     url: "https://www.go-fair.org/fair-principles/"
     note: "The principles with practical examples"
@@ -45,7 +44,7 @@ session:
   - title: "What a repository can and can't do"
     minutes: "0–10"
     principles: ["F", "A", "I", "R"]
-    script: "Welcome. Today we'll look at a real, published dataset and see how FAIR works in practice: actual files, accession numbers and metadata. FAIR stands for Findable, Accessible, Interoperable and Reusable. The principles were published in 2016 as a framework for making research outputs useful to people and to machines. One thing to keep in mind all session: depositing your data does some of this for you. A repository gives you a permanent web address and makes your data downloadable. It can't write good descriptions of your data for you, and it can't make you use the right terms, although the repository we'll look at has a curation team that helps. We'll focus on seven of the fifteen principles. The Galaxy training this session is built from covers all fifteen, and the link is in your handout."
+    script: "Welcome. Today we'll look at a real, published dataset and see how FAIR works in practice: actual files, accession numbers and metadata. FAIR stands for Findable, Accessible, Interoperable and Reusable. The principles were published in 2016 as a framework for making research outputs useful to people and to machines. One thing to keep in mind all session: depositing your data does some of this for you. A repository gives you a permanent web address and makes your data downloadable. It can't write good descriptions of your data for you, and it can't make you use the right terms, although the repository we'll look at has a curation team that helps. We'll cover ten of the fifteen principles. The Galaxy training this session is built from covers all fifteen, and the link is in your handout."
     tip: "If the group hasn't met FAIR before, spend two extra minutes on the letters and ask what they think each means before you explain. If they are experienced RDM practitioners, move quickly and give the time to the exercises. This module assumes people have done What is FAIR? or know the principles already."
     slides:
       - headline: "Deposit it, and you're partly done"
@@ -116,7 +115,7 @@ session:
     cut: "If short of time, skip the hands-on part and talk through one SDRF row together."
     principles: ["F2", "R1", "R1.3", "I1"]
     script: "Now the metadata. This is where most of the FAIR work happens, and where most of it goes wrong. ArrayExpress uses a standard called MAGE-TAB, with two files. The IDF covers the study: title, authors, design and protocols. The SDRF is a spreadsheet with one row per sample, its characteristics, and links to its raw files. Rich metadata means more than a title and a date: organism, tissue, disease, treatment, time points, and any confounders you recorded. It's also what makes the data findable. Search for synovial macrophage rheumatoid arthritis and you find this dataset because those words are in its metadata. Using a community format means tools and other databases can read it and compare it with datasets from around the world. Ontologies can sound daunting. They're dictionaries of terms a community has agreed on. If you describe the disease with a term from a disease ontology, such as rheumatic disease, your dataset can be merged with others that use the same term, without anyone chasing synonyms."
-    tip: "Give pairs 2–3 minutes before opening it up. If the venue's network blocks [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) or [OLS](https://www.ebi.ac.uk/ols4/), talk the room through one SDRF row on your own screen."
+    tip: "Give pairs 2–3 minutes before opening it up. If the venue's network blocks [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) or [OLS](https://www.ebi.ac.uk/ols4/), talk the room through one SDRF row on your own screen. FAIR checks mostly test the metadata, not the data itself: a dataset can tick every box and still be hard to reuse. This exercise is where people find that out, so give it its full time."
     slides:
       - headline: "Two files describe the experiment"
         intro: "[ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) uses the [MAGE-TAB](https://www.fged.org/projects/mage-tab/) standard"
@@ -172,35 +171,9 @@ session:
         poll:
           question: "Which do you already record for your own data?"
           options: ["Protocols", "Software versions", "Reference genome", "A licence"]
-  - title: "Where it goes wrong"
-    minutes: "40–45"
-    checkpoint: true
-    script: "The most common failure is leaving FAIR to the end. The data is deposited the week before the paper goes in, under time pressure, with whatever metadata can be scraped together. Batch information is gone. Sample names are inconsistent. The SDRF is incomplete. The fix is to keep a metadata spreadsheet like a lab notebook. Start it on day one and add to it as you go. By the time you submit, it's already done."
-    tip: "Then point people to your preferred repository, and to [FAIRsharing](https://fairsharing.org) for other data types."
-    slides:
-      - headline: "The most common failure"
-        lines:
-          - "Deposited the week before the paper goes in"
-          - "Batch information gone"
-          - "Sample names inconsistent"
-          - "The SDRF incomplete"
-        prompt: "Start the metadata spreadsheet on day one"
-      - headline: "Key takeaways"
-        numbered: true
-        cards:
-          - text: "Repositories handle the plumbing: identifiers, search, download"
-          - text: "Researchers supply the content: descriptions, terms, provenance"
-          - text: "Not every repository curates, and not every data type has a standard"
-          - text: "Metadata quality can't be automated. Use ontologies and define your variables"
-        task:
-          who: "Everyone"
-          steps:
-            - "Name one thing you'll record from now on"
-          then: "Tell your neighbour, then a few people share with the room"
   - title: "Build your metadata spreadsheet"
-    minutes: "45–55"
-    optional: true
-    cut: "Add-on. Run it if you have time and the room wants it."
+    minutes: "40–50"
+    cut: "If short of time, show the columns together and send the template afterwards."
     script: "Everything we've talked about, the rich metadata, the controlled terms, the batch information, has to come from somewhere. It comes from a spreadsheet you fill in while you run your experiment. In ArrayExpress, that spreadsheet becomes the SDRF and IDF files, which you generate through the Annotare submission tool. Bioinformaticians who analyse RNA-seq regularly ask for these."
     tip: "Start from the SDRF file and let people add what they think is missing."
     slides:
@@ -227,9 +200,45 @@ session:
           lines:
             - "Batch information is often lost if nobody records it at the bench"
             - "Start the spreadsheet when you design the experiment"
+  - title: "Where it goes wrong"
+    minutes: "50–60"
+    checkpoint: true
+    script: "The most common failure is leaving FAIR to the end. The data is deposited the week before the paper goes in, under time pressure, with whatever metadata can be scraped together. Batch information is gone. Sample names are inconsistent. The SDRF is incomplete. The fix is to keep a metadata spreadsheet like a lab notebook. Start it on day one and add to it as you go. By the time you submit, it's already done."
+    tip: "Then point people to your preferred repository, and to [FAIRsharing](https://fairsharing.org) for other data types."
+    slides:
+      - headline: "The most common failure"
+        lines:
+          - "Deposited the week before the paper goes in"
+          - "Batch information gone"
+          - "Sample names inconsistent"
+          - "The SDRF incomplete"
+        prompt: "Start the metadata spreadsheet on day one"
+      - headline: "What you covered today"
+        cards:
+          - title: "The repository did this for you"
+            principles: ["F1", "F4", "A1", "A1.1"]
+          - title: "You supply this"
+            principles: ["F2", "I1", "R1", "R1.1", "R1.2", "R1.3"]
+          - title: "Nobody checks this for you"
+            text: "Whether someone else can understand and use the data itself"
+        prompt: "The principles got the dataset found and opened. \"Could you reuse this?\" is where you found out whether it was usable."
+      - headline: "Key takeaways"
+        numbered: true
+        cards:
+          - text: "Repositories handle the plumbing: identifiers, search, download"
+          - text: "Researchers supply the content: descriptions, terms, provenance"
+          - text: "Not every repository curates, and not every data type has a standard"
+          - text: "Metadata quality can't be automated. Use ontologies and define your variables"
+        task:
+          who: "Everyone"
+          steps:
+            - "Name one thing you'll record from now on"
+          then: "Tell your neighbour, then a few people share with the room"
+      - headline: "Want to go further?"
+        lines:
+          - "[FAIRification of an RNAseq dataset](https://training.galaxyproject.org/training-material/topics/fair/tutorials/fair-rna/tutorial.html): the Galaxy Training Network tutorial this session draws on, with all 15 principles, at your own pace"
+          - "[FAIRsharing](https://fairsharing.org): find the repository and the standards for your own data type"
 ---
-
-<p class="callout"><strong>Version B: playbook version.</strong> Reorganised from the module lead's original around what the repository does for you and what you still provide, with the FAIR principles in the facilitator notes. Compare it with <a href="../02-public-repos-original/">version A, as submitted</a>, which walks through the FAIR principles one by one.</p>
 
 ## The situation
 
@@ -244,8 +253,6 @@ This module assumes people know what FAIR is. If they don't, run [What is FAIR?]
 Participants leave knowing which parts of FAIR the repository takes care of, which parts are their job, and that their part starts with a metadata spreadsheet on day one of the experiment.
 
 ## The session plan
-
-{{ page.timing_note }}
 
 <div class="session-slot"></div>
 

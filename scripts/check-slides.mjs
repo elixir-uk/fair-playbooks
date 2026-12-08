@@ -92,12 +92,14 @@ async function measureSlide(i) {
   const box = slide.getBoundingClientRect();
   // The footer line (.dots) is the lowest point content may reach
   const line = slide.querySelector(':scope > .dots');
-  const floor = line ? line.getBoundingClientRect().top : box.bottom;
+  // The FAIR label sits just above the line; content must stay above the label
+  const label = slide.querySelector(':scope > .s-fair');
+  const floor = label ? label.getBoundingClientRect().top : line ? line.getBoundingClientRect().top : box.bottom;
 
   let pastBottom = 0, pastRight = 0;
   for (const el of slide.querySelectorAll('*')) {
     // Speaker notes and slide furniture are not slide content
-    if (el.closest('aside.notes, .dots, .s-hud')) continue;
+    if (el.closest('aside.notes, .dots, .s-hud, .s-fair')) continue;
     // Measure what you can see (text, images, boxes), not the full-height
     // layout wrappers around them
     const visible = !el.children.length || el.matches('img, svg, table, li, p, h1, h2, h3, figcaption, button, .s-card, .task, .poll');

@@ -6,8 +6,9 @@
    carries the current branding, logo and local contacts. No build step, no
    stale files.
 
-     <button data-download="pptx">  → editable slides (PowerPoint / Google Slides)
-     <button data-download="docx">  → editable facilitator guide (Word / Google Docs)
+     <button data-download="pptx">     → editable slides (PowerPoint / Google Slides)
+     <button data-download="docx">     → editable facilitator guide (Word / Google Docs)
+     <button data-download="handout"> → participant handout (Word / Google Docs)
 
    Libraries (assets/vendor/) load on the first click.
    ═══════════════════════════════════════════════════════════════════════ */
@@ -113,11 +114,6 @@
     var n = String(m || '').match(/\d+/g);
     return n && n.length >= 2 ? (+n[1] - +n[0]) : (n ? +n[0] : null);
   }
-  function totalMinutes(session) {
-    var last = session[session.length - 1];
-    var n = last && String(last.minutes || '').match(/\d+/g);
-    return n ? n[n.length - 1] : '';
-  }
 
   // What the ROOM sees for a step: its `slide:` block, falling back to
   // title / points / exercise for modules that don't have one yet.
@@ -204,16 +200,11 @@
     }
 
     var logoSrc = b.logo || (base() + 'assets/branding/elixir-uk-logo-negative.svg');
-    // Decorative corner circles removed: slides stay plain.
-    function dots() {}
-    function smallDots() {}
-
     return toPng(logoSrc, 600).then(function (logo) {
       // Title slide
       var s = pptx.addSlide();
       s.background = { color: b.primary };
-      dots(s, true); smallDots(s);
-      if (logo) s.addImage({ data: logo.data, x: 0.7, y: 0.7, h: 0.8, w: 0.8 * logo.w / logo.h });
+      if (logo) s.addImage({ data: logo.data, x: 0.7, y: 0.7, h: 0.8, w: 0.8 * logo.w / logo.h, altText: org + ' logo' });
       s.addText(asText(d.slideTitle || d.title), { x: 0.7, y: 2.4, w: 9.4, h: 2.4, fontFace: FONT, fontSize: 44, bold: true, color: 'FFFFFF', valign: 'top' });
       if (d.slideSubtitle) s.addText(asText(d.slideSubtitle), { x: 0.7, y: 4.75, w: 9, h: 0.7, fontFace: FONT, fontSize: 20, color: 'DDE3E7', valign: 'top' });
       if (d.benefit) {
@@ -226,25 +217,24 @@
       footer(s, 'AEBCC6');
 
       // One slide per step (images load first so the order holds)
-      var flat = [];
-      session.forEach(function (st) { slidesOf(st).forEach(function (sl, k) { flat.push({ st: st, sl: sl, first: k === 0 }); }); });
+      var slides = [];
+      session.forEach(function (st) { slidesOf(st).forEach(function (sl, k) { slides.push({ st: st, sl: sl, first: k === 0 }); }); });
       // Icons used on cards, rasterised once each
       var names = {};
-      flat.forEach(function (f) { (f.sl.cards || []).forEach(function (c) { if (c.icon) names[c.icon] = 1; }); });
+      slides.forEach(function (f) { (f.sl.cards || []).forEach(function (c) { if (c.icon) names[c.icon] = 1; }); });
       var icons = {};
       return Promise.all(Object.keys(names).map(function (n) { return iconPng(n).then(function (png) { icons[n] = png; }); })).then(function () {
-        return Promise.all(flat.map(function (f) {
+        return Promise.all(slides.map(function (f) {
           if (f.sl.icon) return iconPng(f.sl.icon);
           var im = f.sl.image;
           return im ? toPng(assetUrl(im.src)) : Promise.resolve(null);
         }));
-      }).then(function (images) { return { flat: flat, images: images, icons: icons }; });
+      }).then(function (images) { return { slides: slides, images: images, icons: icons }; });
     }).then(function (res) {
-      res.flat.forEach(function (f, i) {
+      res.slides.forEach(function (f, i) {
         var st = f.st, sl = f.sl, img = res.images[i];
         var s = pptx.addSlide();
         s.background = { color: 'FFFFFF' };
-        dots(s, false); if (!img && !sl.table && !sl.cards) smallDots(s);
         var textW = img ? 5.0 : 9.4;
         if (sl.label) {
           s.addText(sl.label, { x: 0.7, y: 0.35, w: 6, h: 0.4, fontFace: FONT, fontSize: 12, bold: true, charSpacing: 2,
@@ -274,7 +264,7 @@
               (c.items || []).forEach(function (it) { runsC = runsC.concat(lineRuns(it, p, { fontSize: 12, bullet: { indent: 12 } })); });
               var ic = c.icon && res.icons[c.icon], pad = ic ? 0.6 : 0;
               s.addShape(pptx.ShapeType.rect, { x: cx, y: cy, w: cw, h: ch, fill: { color: 'F4F7F9' }, line: { color: b.primary, width: 1.5 } });
-              if (ic) s.addImage({ data: ic.data, x: cx + 0.12, y: cy + 0.12, w: 0.45, h: 0.45 });
+              if (ic) s.addImage({ data: ic.data, x: cx + 0.12, y: cy + 0.12, w: 0.45, h: 0.45, altText: '' }); // decorative: the card title says it
               if (c.table) {
                 if (runsC.length) s.addText(runsC, { x: cx, y: cy + pad, w: cw, h: 0.45, fontFace: FONT, color: DEFAULT.ink, valign: 'top', margin: 8 });
                 var trows = [c.table.head.map(function (h) { return { text: String(h), options: { bold: true, color: 'FFFFFF', fill: { color: b.primary } } }; })]
@@ -308,7 +298,7 @@
           var boxX = 5.9, boxY = sl.icon ? 1.5 : 0.5, boxW = 7.0, boxH = sl.icon ? 4 : 6.3 - (credit ? 0.45 : 0);
           var r = Math.min(boxW / img.w, boxH / img.h);
           var w = img.w * r, h = img.h * r;
-          s.addImage({ data: img.data, x: boxX + (boxW - w) / 2, y: boxY, w: w, h: h });
+          s.addImage({ data: img.data, x: boxX + (boxW - w) / 2, y: boxY, w: w, h: h, altText: sl.icon ? '' : (sl.image.alt || '') });
           if (credit) {
             s.addText(linkRuns(credit, p, {}), { x: boxX, y: boxY + h + 0.05, w: boxW, h: 0.45, fontFace: FONT, fontSize: 9, color: DEFAULT.muted, valign: 'top' });
           }
@@ -321,7 +311,6 @@
         if (sl.answers) {
           var a = pptx.addSlide();
           a.background = { color: 'FFFFFF' };
-          dots(a, false);
           a.addText(asText(sl.answers.headline || 'Answers', p), { x: 0.7, y: 0.5, w: 11.9, h: 0.9, fontFace: FONT, fontSize: 32, bold: true, color: b.primary, valign: 'top' });
           a.addText(flat((sl.answers.lines || []).map(function (t) { return lineRuns(t, p, { bullet: { indent: 18 } }); })),
             { x: 0.7, y: 1.5, w: 11.9, h: 4.6, fontFace: FONT, fontSize: 16, color: DEFAULT.ink, valign: 'top', paraSpaceAfter: 6 });
@@ -348,11 +337,11 @@
         { text: 'creativecommons.org/licenses/by/4.0', options: { hyperlink: { url: 'https://creativecommons.org/licenses/by/4.0/' } } }
       ], { x: 0.5, y: 4.95, w: 8.2, h: 1.1, fontFace: FONT, fontSize: 13, color: DEFAULT.ink, valign: 'top' });
       s.addText('Built by the ELIXIR-UK RDM Club – commissioned by BioFAIR', { x: 0.5, y: 6.1, w: 8.2, h: 0.4, fontFace: FONT, fontSize: 12, color: DEFAULT.muted });
-      var lx = 9.2;
-      partners.forEach(function (lg) {
+      var lx = 9.2, partnerNames = ['ELIXIR-UK logo', 'BioFAIR logo'];
+      partners.forEach(function (lg, k) {
         if (!lg) return;
         var h = 0.85, w = h * lg.w / lg.h;
-        s.addImage({ data: lg.data, x: lx, y: 5.15, h: h, w: w });
+        s.addImage({ data: lg.data, x: lx, y: 5.15, h: h, w: w, altText: partnerNames[k] });
         lx += w + 0.35;
       });
       footer(s);
@@ -465,7 +454,7 @@
     return toPng(logoSrc, 600).then(function (logo) {
       if (logo) {
         var bytes = Uint8Array.from(atob(logo.data.split(',')[1]), function (c) { return c.charCodeAt(0); });
-        children.push(new D.Paragraph({ children: [new D.ImageRun({ data: bytes, transformation: { width: Math.round(48 * logo.w / logo.h), height: 48 } })] }));
+        children.push(new D.Paragraph({ children: [new D.ImageRun({ data: bytes, transformation: { width: Math.round(48 * logo.w / logo.h), height: 48 }, altText: { name: 'logo', title: org + ' logo', description: org + ' logo' } })] }));
       }
       if (handout) {
         // Participant handout: the exercises with their links, then every link in slide order.
@@ -583,10 +572,13 @@
       children.push(para([new D.TextRun({ text: 'Built by the ELIXIR-UK RDM Club – commissioned by BioFAIR', color: DEFAULT.muted })]));
       return Promise.all([toPng(base() + 'assets/branding/elixir-uk-logo.svg', 600), toPng(base() + 'assets/branding/BioFAIR-logo.png', 600)]);
     }).then(function (partners) {
-      var imgs = partners.filter(Boolean).map(function (lg) {
+      var partnerNames = ['ELIXIR-UK logo', 'BioFAIR logo'];
+      var imgs = partners.map(function (lg, k) {
+        if (!lg) return null;
         var bytes = Uint8Array.from(atob(lg.data.split(',')[1]), function (c) { return c.charCodeAt(0); });
-        return new D.ImageRun({ data: bytes, transformation: { width: Math.round(56 * lg.w / lg.h), height: 56 } });
-      });
+        return new D.ImageRun({ data: bytes, transformation: { width: Math.round(56 * lg.w / lg.h), height: 56 },
+          altText: { name: partnerNames[k], title: partnerNames[k], description: partnerNames[k] } });
+      }).filter(Boolean);
       var spaced = [];
       imgs.forEach(function (im, i) { if (i) spaced.push(new D.TextRun({ text: '    ' })); spaced.push(im); });
       if (spaced.length) children.push(new D.Paragraph({ children: spaced }));
@@ -641,11 +633,13 @@
     var original = label.textContent;
     label.textContent = 'Building…';
     loadScript(base() + LIBS[kind])
+      .catch(function (err) { err.connection = true; throw err; })
       .then(function () { return BUILDERS[kind](d, profile()); })
       .then(function () { label.textContent = original; })
       .catch(function (err) {
         console.error(err);
-        label.textContent = 'Download failed – check your connection';
+        // A library that won't load is usually the connection; anything else is a fault in the build
+        label.textContent = err.connection ? 'Download failed – check your connection' : 'Download failed – please report this on GitHub';
         setTimeout(function () { label.textContent = original; }, 4000);
       })
       .then(function () { btn.removeAttribute('aria-busy'); });

@@ -5,7 +5,7 @@
 // saves the files and checks what is inside them:
 //   - each file is produced, without a script error
 //   - the PowerPoint has a slide with the text of every slide headline that
-//     the live presenter page shows
+//     the live presenter page shows, and every slide image, with its alt text
 //   - the guide has a section for every step of the session, and uses Word's
 //     real heading styles
 //   - the guide and the handout have the licence in their footer
@@ -49,6 +49,11 @@ for (const id of modules) {
   await page.goto(`${BASE}/modules/${id}/`, { waitUntil: 'load' });
   const module = await page.$eval('#fair-module', (el) => JSON.parse(el.textContent));
   const steps = (module.session || []).map((s) => s.title).filter(Boolean);
+  // The alt text of every image on the slides (images that a slide icon replaces don't count)
+  const imageAlts = (module.session || [])
+    .flatMap((st) => st.slides || (st.slide ? [st.slide] : []))
+    .filter((sl) => sl.image && sl.image.alt && !sl.icon)
+    .map((sl) => sl.image.alt);
 
   for (const kind of ['pptx', 'docx', 'handout']) {
     scriptErrors = [];
@@ -70,6 +75,12 @@ for (const id of modules) {
       const text = xmlText(file, 'ppt/slides/*.xml');
       for (const h of headlines) {
         if (!text.includes(normalise(h))) failures.push(`${id} – PowerPoint: no slide has the headline "${h}"`);
+      }
+      // Pictures carry their alt text as descr="…"; a missing one means the image
+      // didn't make it into the file, or went in without a description
+      const descr = [...unzip(file, 'ppt/slides/*.xml').matchAll(/<p:cNvPr[^>]*\sdescr="([^"]*)"/g)].map((m) => normalise(decode(m[1])));
+      for (const alt of imageAlts) {
+        if (!descr.includes(normalise(alt))) failures.push(`${id} – PowerPoint: the image "${alt.slice(0, 60)}" is missing or has no alt text`);
       }
     } else {
       const body = xmlText(file, 'word/document.xml');

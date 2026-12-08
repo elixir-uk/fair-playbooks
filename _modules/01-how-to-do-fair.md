@@ -1,7 +1,7 @@
 ---
 title: "Tools and resources to create and support FAIR data"
 number: 1
-summary: "A hands-on tour of three resources every RDM professional should know: RDMkit for orientation, the FAIR Cookbook for a specific task and FAIRsharing for standards and repositories. Participants try each one on their own discipline, then get a quick map of more specific tools for each letter of FAIR."
+summary: "A hands-on tour of three resources every life science RDM professional should know: RDMkit for orientation, the FAIR Cookbook for a specific task and FAIRsharing for standards and repositories. Participants try each one with their own discipline or data type, then get a quick map of more specific tools for each letter of FAIR."
 certificate: "Using tools and resources for FAIR data: RDMkit, the FAIR Cookbook and FAIRsharing"   # what the certificate of attendance says was covered
 duration: 40
 prerequisites: ["00-what-is-fair"]
@@ -29,7 +29,7 @@ benefit: "Know which of three tools to open for which question, and where to loo
 session:
   - title: "Three tools to know"
     minutes: "0–5"
-    script: "Welcome. This session is a practical tour of the tools and resources that help you make data FAIR. We won't go over what FAIR means again. If you want to go back to first principles, the FAIR principles page and the 2016 paper by Wilkinson and colleagues in Scientific Data are the references. By the end you'll have tried three core tools yourselves, you'll know where to find more specific tools for whichever letter of FAIR you need help with, and you'll know where to look for anything we don't cover."
+    script: "Welcome. This session is a practical tour of the tools and resources that help you make data FAIR. By the end you'll have tried three core tools yourselves, you'll know where to find more specific tools for whichever letter or category of FAIR you need help with, and you'll know where to look for anything we don't cover."
     tip: "Many tools serve more than one letter of FAIR. Say so now, so people aren't surprised when the same tool turns up twice later."
     slide:
       headline: "Three tools, one map"
@@ -38,8 +38,8 @@ session:
         - "Then a quick tour of tools for each letter of FAIR"
   - title: "RDMkit"
     minutes: "5–10"
-    script: "RDMkit is maintained by ELIXIR, Europe's life-science data infrastructure. It's a community-maintained guide to good research data management, across the whole data lifecycle and not only FAIR. Think of it as your first stop for the question: how do I approach data management for my kind of data? It's organised both by topic and by discipline, so it helps whether or not you know your exact question. Let's try it. In pairs, find the section for your own discipline, if there is one, and search for one topic you're unsure about, such as sensitive data, data management plans or metadata. In three minutes, tell us one thing you learned."
-    tip: "[RDMkit](https://rdmkit.elixir-europe.org) doesn't cover every discipline equally. If a pair can't find their field, treat that as a useful finding, note it as a gap and move on."
+    script: "RDMkit is maintained by ELIXIR, Europe's life-science data infrastructure. It's a community-maintained guide to good research data management, across the whole data lifecycle and not only FAIR. Think of it as your first stop for the question: how do I approach data management for my kind of data? It's organised both by topic and by discipline, so it can help if you know the questions you want to ask. Let's try it. In pairs, find the section for your own discipline, if there is one, and search for one topic you're unsure about, such as sensitive data, data management plans or metadata. In three minutes, tell us one thing you learned."
+    tip: "[RDMkit](https://rdmkit.elixir-europe.org) doesn't cover every discipline equally. If a pair can't find their field, treat that as a useful finding, note it as a gap and move on. If people are clearly stuck, suggest a topic for them to view, for example Human data, but only if it is relevant to your audience."
     slide:
       headline: "RDMkit: where do I start?"
       lines:
@@ -49,7 +49,7 @@ session:
       prompt: "In pairs, 3 minutes: one thing you didn't know"
   - title: "FAIR Cookbook"
     minutes: "10–15"
-    script: "The FAIR Cookbook came out of FAIRplus, a European project that ran from 2019 to 2022 and developed guidelines and tools for making life-science data FAIR. Where RDMkit gives you broad orientation, the Cookbook gives you step-by-step recipes for one specific task, such as assigning identifiers or choosing a licence. The recipes are organised by FAIR principle and by task, and the two resources work well together. In pairs, find a recipe on identifiers or licensing and skim it. Is it written for a beginner, or does it assume a technical background? In three minutes, tell us one recipe you'd bookmark."
+    script: "The FAIR Cookbook came out of FAIRplus, a European project that ran from 2019 to 2022 and developed guidelines and tools for making life-science data FAIR. Where RDMkit gives you broad orientation, the Cookbook gives you step-by-step recipes for specific tasks, such as assigning identifiers or choosing a data licence. The recipes are organised by FAIR letter or category and by task, and the Cookbook and RDMkit complement one another well, with cross-links between them where relevant. In pairs, find a recipe on identifiers or licensing and skim read it. Is it written for a beginner, or does it assume a technical background? In three minutes, tell us one recipe you'd bookmark for your own work."
     slide:
       headline: "FAIR Cookbook: how do I do this step?"
       lines:
@@ -59,7 +59,7 @@ session:
       prompt: "In pairs, 3 minutes: one recipe you'd bookmark"
   - title: "FAIRsharing"
     minutes: "15–20"
-    script: "FAIRsharing is a registry. You don't deposit data there. You search it to find which standards, databases and policies exist for your kind of data, by discipline, subject or data type. Being listed in FAIRsharing doesn't automatically mean a community endorses a standard, so check what you find. In pairs, search for your own data type, organism or discipline, for example single cell. Pick one result: does it list a recommended metadata standard, or a public repository? In three minutes, tell us whether you found something you didn't know existed."
+    script: "FAIRsharing is a registry. You don't deposit data here, but instead search to find which standards, databases and policies exist for your kind of data, by discipline, subject or data type. Being listed in FAIRsharing doesn't automatically mean a community endorses a standard, so check what you find. In pairs, search for your own data type, organism or discipline, for example single cell. Pick one result: does it list a recommended metadata standard, or a public repository? In three minutes, tell us what you found that you didn't know existed."
     tip: "Coverage varies a lot by discipline. A well-established field such as genomics has far richer entries than a niche or emerging one. Say so if it comes up."
     slide:
       headline: "FAIRsharing: which standard applies?"
@@ -70,8 +70,8 @@ session:
       prompt: "In pairs, 3 minutes: anything you didn't know existed?"
   - title: "Tools by FAIR letter"
     minutes: "20–35"
-    script: "Beyond these three there are dozens of more specific tools, each most useful for one letter of FAIR. This is a quick tour; the full list is in your handout. Findable: DataCite and Crossref give identifiers to data and publications, ORCID to researchers and ROR to organisations. Same idea, different things. Accessible: prefer a discipline repository, such as GEO for expression data or ENA for sequencing, over a generalist one like Zenodo when there's a good fit, and check what your own institution offers first. Interoperable: the OBO Foundry ontologies, such as the Gene Ontology, Cell Ontology, ChEBI, UBERON, OBI and the Human Phenotype Ontology, are the standard controlled vocabularies for life-science data. Reusable: a licence chooser, guidance on file formats, and the same ontology tools again, because rich annotation helps reuse as well."
-    tip: "About three minutes per letter. Let people follow on their own screens. Use the ontology tools reappearing under Reusable to show that the FAIR letters overlap."
+    script: "Beyond these three resources, there are dozens more, usually catering for one of the FAIR letters or categories. This is a quick tour; the full list of tools and their uses is in your handout. Findable: DataCite and Crossref give identifiers for data and publications, ORCID for researchers and ROR for organisations. Same idea, different things. Accessible: where possible use a discipline repository, such as GEO for expression data or ENA for sequencing, over a generalist one like Zenodo. A well-used repository makes your data more likely to be discovered and accessed by others. Interoperable: the OBO Foundry ontologies, such as the Gene Ontology, Cell Ontology, ChEBI, UBERON, OBI and the Human Phenotype Ontology, are the standard controlled vocabularies for life-science data. When these standards are used, your data can be more easily discovered, linked with and combined with data from other researchers. Reusable: a licence chooser, guidance on file formats, and the same ontology tools again, because rich annotation helps reuse as well."
+    tip: "About three minutes per letter. Let people follow on their own screens. Use the ontology tools reappearing under Reusable to show that the FAIR letters overlap. Where repositories come up, you can point to your own institution's repository."
     slide:
       headline: "More tools, by letter"
       lines:
@@ -82,7 +82,7 @@ session:
   - title: "Wrap-up"
     minutes: "35–40"
     checkpoint: true
-    script: "Two things to take away. RDMkit for orientation, the FAIR Cookbook for a specific task, FAIRsharing for standards and repositories. And today was a map. Come back to these tools when you need them. Which one tool are you most likely to use in the next month?"
+    script: "Two things to take away. RDMkit for orientation, the FAIR Cookbook for a specific task, FAIRsharing for standards and repositories. And today was an orientation. Come back to these tools when you need them. Which one tool are you most likely to use in the next month?"
     tip: "Send the handout afterwards: the quick reference, the full list by FAIR letter and the other things to consider."
     slide:
       headline: "Come back when you need them"
@@ -95,13 +95,13 @@ session:
 
 ## The situation
 
-Run this module with people who know what FAIR is but not which tools help them do it: researchers, data stewards, and trainers who will run the session themselves. They have usually come across one or two of these resources and don't know when to use which.
+This module is for people who know what FAIR is but not which tools help them do it: researchers, data stewards and trainers who will go on to run the session themselves. They have usually come across one or two of these resources and don't know when to use which.
 
-This module doesn't explain FAIR. If the room needs that first, run [What is FAIR?](../00-what-is-fair/). The three core tools come up again in later modules.
+This module doesn't explain FAIR. If the room needs that first, run [What is FAIR data, and why do I need it?](../00-what-is-fair/). The three core tools come up again in later modules.
 
 ## The decision
 
-Participants leave knowing which tool to open for which question, having tried each one on their own discipline, and knowing where to find more specific tools for the letter of FAIR they need help with.
+Participants leave knowing which tool to use for which purpose, having tried each one on their own discipline, and knowing where to find more specific tools for the letter of FAIR they need help with.
 
 ## The session plan
 
@@ -180,4 +180,4 @@ Before the session, check that [RDMkit](https://rdmkit.elixir-europe.org), the [
 
 **Someone already knows all three tools.** Ask them to help other pairs, or to find one tool in the handout that's new to them.
 
-**The room turns it into a link list.** Keep each tool tied to a question: where do I start, how do I do this step, which standard applies.
+**The session turns into a list of links.** Keep each tool tied to a question: where do I start, how do I do this step, which standard applies.

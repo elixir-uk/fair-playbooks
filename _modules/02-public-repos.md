@@ -9,7 +9,7 @@ credit: "Built from FAIR Pointers and the Galaxy Training Network tutorial FAIRi
 sources:
   - name: "Galaxy Training Network – FAIRification of an RNAseq dataset"
     url: "https://training.galaxyproject.org/training-material/topics/fair/tutorials/fair-rna/tutorial.html"
-    note: "One of the two sources this session is built from. It covers all 15 FAIR principles; this session covers seven of these."
+    note: "One of the two sources this session is built from. It covers all 15 FAIR principles; this session covers ten of these."
   - name: "EMBL-EBI ArrayExpress – E-MTAB-8316"
     url: "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8316"
     note: "The worked example: bulk RNA-seq from Alivernini et al. (2020), Nature Medicine"
@@ -44,7 +44,7 @@ session:
   - title: "What a repository can and can't do"
     minutes: "0–10"
     principles: ["F", "A", "I", "R"]
-    script: "Welcome. Today we'll look at a real, published dataset and see how FAIR works in practice: actual files, accession numbers and metadata. FAIR stands for Findable, Accessible, Interoperable and Reusable. The principles were published in 2016 as a framework for making research outputs useful to people and to machines. One thing to keep in mind throughout this session: depositing your data does a lot of this for you. A repository gives you a permanent web address and makes your data downloadable. Depending on the repository, it can't write good descriptions of your data for you, and it can't make you use the right metadata terms, but the repository we'll look at has a curation team enabling both of these. We'll focus on seven of the fifteen principles in the interest of time, but the Galaxy training this session is built from covers all fifteen, and the link is in your handout."
+    script: "Welcome. Today we'll look at a real, published dataset and see how FAIR works in practice: actual files, accession numbers and metadata. FAIR stands for Findable, Accessible, Interoperable and Reusable. The principles were published in 2016 as a framework for making research outputs useful to people and to machines. One thing to keep in mind throughout this session: depositing your data does a lot of this for you. A repository gives you a permanent web address and makes your data downloadable. Depending on the repository, it can't write good descriptions of your data for you, and it can't make you use the right metadata terms, but the repository we'll look at has a curation team enabling both of these. We'll cover ten of the fifteen principles in the interest of time, but the Galaxy training this session is built from covers all fifteen, and the link is in your handout."
     tip: "If the group hasn't met FAIR before, spend two extra minutes on the letters and ask what they think each means before you explain. If they are experienced RDM practitioners, move quickly and give the time to the exercises. This module assumes people have done What is FAIR? or know the principles already."
     slides:
       - headline: "Deposit it, and you're partly done"
@@ -81,7 +81,7 @@ session:
           credit: "FAIR-in-action Playbook"
   - title: "Find it: what the repository gave you"
     minutes: "15–25"
-    principles: ["F1", "F4", "A1"]
+    principles: ["F1", "F4", "A1", "A1.1"]
     script: "When a dataset goes into ArrayExpress, it gets a unique accession number like E-MTAB-8316. No other dataset anywhere has that number, and it won't change or break when a server is updated. That's what lets people cite data the way they cite a paper. Everything in the record is also indexed by the repository, which means you can find it by typing keywords into the search box and find new datasets that you didn't know existed. And once you've found the dataset, you can download it straight away over the web, with no login, no paywall and no special software. The repository provides all this functionality to the researcher. Let's try it."
     tip: "If people can't find the accession, point them to the Data Availability section at the end of the paper and say it's the last of three. Use it as a talking point: accessions are often hard to find in papers. For fast finishers: how many assays are in this entry, and what file types are listed?"
     slides:
@@ -150,6 +150,7 @@ session:
           prompt: "That part is the researcher's job, with help from the curators"
   - title: "Licence and provenance"
     minutes: "35–40"
+    principles: ["R1.1", "R1.2"]
     script: "Two things are easy to overlook. First, the licence. It tells people how they can share, copy, adapt or build on the data, including commercially. CC0 waives all rights and is the most open. CC BY requires attribution. When you deposit, your data takes the licence the repository applies. FAIR also allows controlled or closed access to data for ethical reasons, and some repositories support this: generally the metadata is always public so that it can be located, but access to the data is restricted. Secondly, provenance: the full history of the data, from the lab to the analysis. Which protocols were used to prepare and analyse samples? Which reference genome did you align to? Which software version did you run? Without that, nobody can reproduce or properly evaluate the results."
     tip: "Use your own institution's licensing advice here if you've set it up. Make sure people understand that FAIR does not mean open."
     slides:
@@ -214,9 +215,9 @@ session:
       - headline: "What you covered today"
         cards:
           - title: "The repository did this for you"
-            principles: ["F1", "F4", "A1", "I1"]
+            principles: ["F1", "F4", "A1", "A1.1", "I1", "R1.1"]
           - title: "You supply this"
-            principles: ["F2", "R1", "R1.3"]
+            principles: ["F2", "R1", "R1.2", "R1.3"]
           - title: "Nobody checks this for you"
             text: "Whether someone else can understand and use the data itself"
         prompt: "The principles got the dataset found and opened. “Could you reuse this?” is where you found out whether it was usable."
@@ -305,6 +306,6 @@ Before the session, check that [ArrayExpress](https://www.ebi.ac.uk/biostudies/a
 | **R1.2** provenance | Detailed origin and processing information | Protocol and processing metadata |
 | **R1.3** community standards | Meets domain standards | [MAGE-TAB](https://www.fged.org/projects/mage-tab/), checked by the curation team |
 
-The session covers seven principles: F1, F2, F4, A1, I1, R1 and R1.3.
+The session covers ten principles: F1, F2, F4, A1, A1.1, I1, R1, R1.1, R1.2 and R1.3.
 
 </details>

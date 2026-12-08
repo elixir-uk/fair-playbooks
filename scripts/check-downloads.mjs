@@ -74,7 +74,7 @@ for (const id of modules) {
     } else {
       const body = xmlText(file, 'word/document.xml');
       const footer = xmlText(file, 'word/footer*.xml');
-      if (!footer.includes('CC BY 4.0')) failures.push(`${id} – ${kind}: the footer has no licence`);
+      if (!footer.includes(normalise('CC BY 4.0'))) failures.push(`${id} – ${kind}: the footer has no licence`);
       if (kind === 'docx') {
         for (const t of steps) {
           if (!body.includes(normalise(t))) failures.push(`${id} – guide: no section for the step "${t}"`);

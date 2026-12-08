@@ -166,7 +166,7 @@ session:
           - text: "For a discussion of all FAIR principles, look at the Galaxy training course used to build this workshop."
         prompt: "Starter resource: Galaxy RNAseq FAIR Tutorial | go-fair.org/fair-principles | ebi.ac.uk/biostudies/arrayexpress"
   - title: "Building a FAIR metadata spreadsheet"
-    minutes: "60–68"
+    minutes: "60–70"
     optional: true
     cut: "This is an add on. If there is time and desire to do so, engage the audience in building a spreadsheet to capture all RNAseq metadata during the course of the investigation."
     script: "\"This is the most practical part of the session. Everything we've talked about so far – the rich metadata, the controlled vocabulary, the batch information – all of that has to come from somewhere. It comes from a spreadsheet you fill in as you run your experiment.\" \"In ArrayExpress, that spreadsheet becomes the SDRF and the IDF.\" \"Let's walk through what might be in your spreadsheet. These have been compiled by a number of bioinformaticians who routinely analyse RNAseq data."

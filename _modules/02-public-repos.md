@@ -198,7 +198,7 @@ session:
             - "Name one thing you'll record from now on"
           then: "Tell your neighbour, then a few people share with the room"
   - title: "Build your metadata spreadsheet"
-    minutes: "45–53"
+    minutes: "45–55"
     optional: true
     cut: "Add-on. Run it if you have time and the room wants it."
     script: "Everything we've talked about, the rich metadata, the controlled terms, the batch information, has to come from somewhere. It comes from a spreadsheet you fill in while you run your experiment. In ArrayExpress, that spreadsheet becomes the SDRF and IDF files, which you generate through the Annotare submission tool. Bioinformaticians who analyse RNA-seq regularly ask for these."

@@ -48,7 +48,7 @@ session:
         alt: "Illustration of the FAIR principles as a building on a path, with Findable, Accessible, Interoperable and Reusable in four circles around it"
         credit: "The Turing Way project illustration by Scriberia. Used under a CC-BY 4.0 licence. DOI: [10.5281/zenodo.3332807](https://doi.org/10.5281/zenodo.3332807)"
   - title: "The four groups"
-    minutes: "5–11"
+    minutes: "5–10"
     script: "One line per letter. Findable: the data and its metadata are deposited and described so that people and machines can locate them. Accessible: once found, the data can be retrieved using clear protocols. Interoperable: it uses shared vocabularies and formats, so it can be combined with other data. Reusable: it is well described, clearly licensed and meets community standards."
     tip: "Keep this to the four groups. If people want the 15 principles, point them to [GO FAIR](https://www.go-fair.org/fair-principles/)."
     slide:
@@ -63,7 +63,7 @@ session:
         - title: "Reusable"
           text: "Data is well described, licensed clearly and meets community standards."
   - title: "Three misconceptions"
-    minutes: "11–17"
+    minutes: "10–15"
     script: "Three things people often believe about FAIR. Ask for hands on each, then go through them."
     slides:
       - headline: "Which of these have you heard?"
@@ -80,7 +80,7 @@ session:
           - "Not just for big repositories: it applies to your spreadsheet too"
           - "Not just a checklist: principles you apply with judgement and tools"
   - title: "Where to go next"
-    minutes: "17–20"
+    minutes: "15–20"
     checkpoint: true
     script: "Don't try to cover everything here. These are the places to go for more."
     slide:

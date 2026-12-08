@@ -1,17 +1,1 @@
-[
-  {
-    "file": "_modules/01-how-to-do-fair.md",
-    "rule": "duration",
-    "reason": "Timings are provisional, see the module's timing note. Set `duration` or the step times once they are confirmed."
-  },
-  {
-    "file": "_modules/02-public-repos.md",
-    "rule": "duration",
-    "reason": "Timings are provisional, see \"Timings to confirm\" in the module. Set `duration` or the step times once they are confirmed."
-  },
-  {
-    "file": "_modules/02-public-repos-original.md",
-    "rule": "duration",
-    "reason": "The original version of Module 2, kept while the A/B decision is open (issue #1). Fix the timings when that is decided."
-  }
-]
+[]

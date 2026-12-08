@@ -122,9 +122,12 @@ Dir['_modules/*.md'].each do |f|
   end
 
   # Step times are ranges with an en dash, "25–35", that follow on from each
-  # other from 0, and end at the module's duration (see about/write-a-module.md)
+  # other from 0, in blocks of 5 minutes (nobody can promise a 3-minute step),
+  # and end at the module's duration. Optional steps at the end are extras
+  # beyond the duration. (See about/write-a-module.md.)
   steps = fm['session'] || []
   clock = 0
+  core_end = nil
   steps.each_with_index do |st, i|
     label = "step #{i + 1} (#{st['title']})"
     fail!(f, "step #{i + 1} has no title") if st['title'].to_s.strip.empty?
@@ -136,10 +139,15 @@ Dir['_modules/*.md'].each do |f|
     end
     fail!(f, "#{label}: ends (#{to}) before it starts (#{from})") unless to > from
     fail!(f, "#{label}: starts at #{from}, but the step before ends at #{clock}") if clock && from != clock
+    fail!(f, "#{label}: lasts #{to - from} min; use blocks of 5 minutes") unless (to - from) % 5 == 0
     clock = to
+    core_end = to unless st['optional']
   end
-  if steps.any? && clock && fm['duration'] && clock != fm['duration']
-    problem(f, 'duration', "steps end at #{clock} min but `duration` says #{fm['duration']}")
+  # The duration is where the last step ends, not counting optional extras at the end
+  if clock && core_end && fm['duration']
+    trailing_optional = steps.reverse.take_while { |st| st['optional'] }.any?
+    ends = trailing_optional ? core_end : clock
+    problem(f, 'duration', "steps end at #{ends} min but `duration` says #{fm['duration']}") unless ends == fm['duration']
   end
 
   each_slide(steps) do |sl, where|

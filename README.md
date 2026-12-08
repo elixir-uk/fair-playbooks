@@ -112,8 +112,7 @@ Every pull request runs [`.github/workflows/check.yml`](.github/workflows/check.
 | [`scripts/check-pages.rb`](scripts/check-pages.rb) | The built pages match the data they come from: every visit and news item in `_data` appears on the events page, the home page names every confirmed visit, module materials come before the intro text |
 | [`scripts/check-links.rb`](scripts/check-links.rb) | Every link and file path inside the site leads somewhere, and none skips the `/fair-playbooks/` base path |
 | [`scripts/check-slides.mjs`](scripts/check-slides.mjs) | In a headless browser, every slide of every module fits (nothing past the footer line or the right edge), every image loads and no page has a script error |
-| [`scripts/check-downloads.mjs`](scripts/check-downloads.mjs) | Every module's PowerPoint, facilitator guide and handout download; the PowerPoint has every slide headline, the guide has every step and real Word headings, and both Word files carry the licence in the footer |
-
+| [`scripts/check-downloads.mjs`](scripts/check-downloads.mjs) | Every module's PowerPoint, facilitator guide and handout download; the PowerPoint has every slide headline and every slide image with its alt text, the guide has every step and real Word headings, and both Word files carry the licence in the footer |
 | [`scripts/check-a11y.mjs`](scripts/check-a11y.mjs) | Runs axe on every page against WCAG 2.2 AA. Reports only, for now: it lists problems but doesn't fail |
 
 Links to other websites are tried once a week by [`.github/workflows/links.yml`](.github/workflows/links.yml) (Actions → Link report). It never fails: it's a list to look through.

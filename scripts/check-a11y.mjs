@@ -29,7 +29,9 @@ const pages = readdirSync('_site', { recursive: true })
 if (!pages.length) { console.error('No pages in _site – did the build run?'); process.exit(1); }
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+// axe needs a page made from a browser context, not straight from the browser
+const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+const page = await context.newPage();
 const found = new Map(); // rule → { impact, help, url, pages: Set }
 
 for (const path of pages) {

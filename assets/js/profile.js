@@ -199,8 +199,7 @@
       vars.forEach(function (v) { root.style.removeProperty(v); });
     }
     var logo = document.getElementById('header-logo-img');
-    // The header shows a logo only when an institution has set its own
-    if (logo) { if (b.logo) logo.src = b.logo; else logo.removeAttribute('src'); logo.hidden = !b.logo; }
+    if (logo) logo.src = b.logo || (BASE + 'assets/branding/elixir-uk-logo-negative.svg');
   }
 
   function refresh() { renderIndicator(); hydrateHelp(); hydrateSlots(); applyBrand(); }

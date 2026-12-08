@@ -8,11 +8,9 @@ layout: default
 {%- endcomment -%}
 
 <h1>{{ page.title }}</h1>
+<p class="muted">For: {{ page.audience }}</p>
 <div class="info-block">
-  <strong>Scenario</strong> {{ page.scenario }}
-</div>
-<div class="info-block">
-  <strong>Who it's for</strong> {{ page.audience }}
+  <strong>Scenario:</strong> {{ page.scenario }}
 </div>
 <article class="journey-body">
   {{ content }}

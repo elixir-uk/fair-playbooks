@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, so the next step can see what changed
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -38,8 +40,28 @@ jobs:
       - name: Check the links inside the site
         run: ruby scripts/check-links.rb /fair-playbooks
 
-      # Opens the slides and module pages in a headless browser (see the scripts)
-      - name: Check the slides, downloads and accessibility
+      # The browser checks take minutes, so they only run when the pull request
+      # changes something they test: module or game content, page templates,
+      # data, styles, scripts or images. A run started by hand checks everything.
+      - name: See whether the slides and downloads need checking
+        id: changes
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "browser=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          changed=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD)
+          echo "Changed files:"; echo "$changed"
+          if echo "$changed" | grep -qE '^(_modules/|_activities/|_layouts/|_includes/|_data/|_plugins/|_config\.yml|assets/(js|css|modules|images)/|scripts/check-(slides|downloads)\.mjs)'; then
+            echo "browser=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "browser=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing the slides or downloads depend on has changed; skipping them."
+          fi
+
+      # Opens the slides and module pages in a headless browser (see the scripts).
+      # The full accessibility pass runs weekly instead (links.yml).
+      - name: Check the slides and downloads
+        if: steps.changes.outputs.browser == 'true'
         run: |
           mkdir -p /tmp/serve && ln -s "$PWD/_site" /tmp/serve/fair-playbooks
           (cd /tmp/serve && python3 -m http.server 4000 >/dev/null 2>&1 &)
@@ -50,7 +72,6 @@ jobs:
           npx playwright install --with-deps chromium
           node scripts/check-slides.mjs http://localhost:4000/fair-playbooks
           node scripts/check-downloads.mjs http://localhost:4000/fair-playbooks
-          node scripts/check-a11y.mjs http://localhost:4000/fair-playbooks
 
       - uses: actions/upload-artifact@v4
         if: always()

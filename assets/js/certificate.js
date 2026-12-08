@@ -7,6 +7,8 @@
    ═══════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
+  /* The playbook's name, set once in _config.yml and put in every page's <meta name="application-name">. */
+  var SITE_NAME = (document.querySelector('meta[name="application-name"]') || {}).content || '';
   var BASE = window.__BASE__ || '/';
   var sessions = JSON.parse(document.getElementById('session-data').textContent);
   var form = document.getElementById('cert-form');
@@ -55,14 +57,14 @@
               '<p class="cert-name">' + (name ? esc(name) : '<span class="cert-blank"></span>') + '</p>' +
               '<p class="cert-line">took part in</p>' +
               '<p class="cert-module">' + esc(form.covered.value.trim() || s.cert || s.title) + '</p>' +
-              '<p class="cert-source">FAIR-in-action Playbook – ' + esc(s.kind) + '</p>' +
+              '<p class="cert-source">' + esc(SITE_NAME) + ' – ' + esc(s.kind) + '</p>' +
               '<p class="cert-line">' + [place ? 'at ' + esc(place) : '', when ? 'on ' + esc(when) : ''].filter(Boolean).join(' ') + '</p>' +
             '</div>' +
           '</div>' +
           '<div class="cert-foot">' +
             '<span class="cert-sign">' + (fac ? esc(fac) : '<span class="cert-blank short"></span>') + '<small>Facilitator</small></span>' +
             '<span class="cert-partners">' +
-              '<span class="cert-credit">FAIR-in-action Playbook<br />ELIXIR-UK RDM Club – commissioned by BioFAIR</span>' +
+              '<span class="cert-credit">' + esc(SITE_NAME) + '<br />ELIXIR-UK RDM Club – commissioned by BioFAIR</span>' +
               '<img src="' + BASE + 'assets/branding/elixir-uk-logo.svg" alt="ELIXIR-UK" class="cert-logo" />' +
               '<img src="' + BASE + 'assets/branding/BioFAIR-logo.png" alt="BioFAIR" class="cert-logo" />' +
             '</span>' +

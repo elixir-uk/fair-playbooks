@@ -1,4 +1,4 @@
-# FAIR-in-action Playbook — Jekyll (ELIXIR Toolkit Theme lineage)
+# FAIR-in-action Bridge Playbook — Jekyll (ELIXIR Toolkit Theme lineage)
 #
 # Builds with stock Jekyll 4 locally (`bundle exec jekyll serve`).
 # On GitHub Pages, deploy via GitHub Actions (the workflow runs this same

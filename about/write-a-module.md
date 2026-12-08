@@ -52,7 +52,7 @@ playbook: [fairification]
 
 | Field | What it does |
 |---|---|
-| `title`, `number` | The module's name and number. The number sets the order and appears as "Module 03". |
+| `title`, `number` | The module's name and number. The number sets the order and sets the order modules are listed in. It isn't shown on the site, so a new module can go between two others: give it a number in between, such as 2.5. |
 | `summary` | Shown in the module list and in the session builder's suggestions. |
 | `certificate` | What the certificate of attendance says people took part in, e.g. "Making existing research data FAIR". Write it as a topic, not the module's title. If you leave it out, the certificate uses the title. |
 | `slide_title`, `slide_subtitle` | The title slide. If you leave them out, the title slide uses `title`. |
@@ -127,7 +127,7 @@ session:
 | Field | What it does |
 |---|---|
 | `title` | The step's name on the module page and in the plan. |
-| `minutes` | Where the step sits in the session, as a range with an en dash: `"25–35"`. The page works out the length (10 min). Steps should follow on from each other. |
+| `minutes` | Where the step sits in the session, as a range with an en dash: `"25–35"`. The page works out the length (10 min). Steps follow on from each other and the last one ends at `duration`. Round lengths to 5 minutes where you can: nobody can promise a 3-minute step. Optional steps at the end can run past it. |
 | `checkpoint` | `true` means never drop this step: it's where the session's main point happens. It gets a flag on the level map and "Never cut." in the plan. |
 | `optional` | `true` means the whole step can be skipped or set as take-home. It's a dashed block on the level map. |
 | `cut` | A note on how to shorten this step if you're short of time, shown in the plan's "If you need to cut" column. The step still runs. |

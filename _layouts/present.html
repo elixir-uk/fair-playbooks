@@ -18,7 +18,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Module {{ num }}: {{ mod.title }} – present mode</title>
+  <title>{{ mod.title }} – present mode</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
@@ -59,7 +59,7 @@
 
     .s-wrap { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0.6em 1.6em 0 1.6em; }
     .s-grid { display: grid; grid-template-columns: 1fr; gap: 1.2em; align-items: center; }
-    .s-grid.two { grid-template-columns: 0.8fr 1.3fr; gap: 1em; }
+    .s-grid.two { grid-template-columns: 1fr 1fr; gap: 1em; }
     .s-grid.two .s-head { font-size: 1.7em; }
     .s-head { font-family: var(--display); font-weight: 900; font-size: 2.1em; line-height: 1.04; letter-spacing: -0.025em; color: var(--ink); margin: 0 0 0.45em; max-width: 13em; text-transform: none; }
     .s-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45em; }
@@ -113,13 +113,18 @@
     .task-then { margin: 0; padding: 0.35em 0.8em 0.55em; font-size: 0.62em; font-weight: 700; color: var(--ink); border-top: 2px dashed var(--light); }
     .task-then b { font-family: var(--pixel); font-size: 0.55em; font-weight: 400; color: var(--muted); margin-right: 0.6em; text-transform: uppercase; }
     /* Cards: 2–4 side by side, optionally numbered (Richard's card layouts) */
-    .s-intro { margin: -0.1em 0 0.7em; font-size: 0.7em; color: var(--muted); max-width: 46em; }
+    .s-intro { margin: -0.1em 0 0.7em; font-size: 0.8em; font-weight: 700; line-height: 1.3; color: var(--ink); max-width: 46em; }
     .s-cards { display: grid; gap: 0.5em; grid-template-columns: repeat(var(--cols, 3), 1fr); margin: 0.2em 0 0.4em; }
     .s-cards.n1 { --cols: 1; } .s-cards.n2 { --cols: 2; } .s-cards.n3 { --cols: 3; } .s-cards.n4 { --cols: 4; }
     .s-cards.n5, .s-cards.n6 { --cols: 3; }
     .s-card { border: 3px solid var(--ink); box-shadow: 0.15em 0.15em 0 var(--light); background: #fff; padding: 0.55em 0.65em 0.6em; }
     .s-card-num { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; background: var(--accent); color: var(--on-accent); font-family: var(--pixel); font-size: 0.42em; margin-bottom: 0.6em; }
     .s-card-title { margin: 0 0 0.3em; font-weight: 900; font-size: 0.8em; line-height: 1.15; color: var(--ink); }
+    .s-card-icon { display: block; width: 1.5em; height: 1.5em; margin-bottom: 0.35em; }
+    .s-card-table { font-size: 0.42em !important; margin: 0.3em 0 0; }
+    .s-card-table th, .s-card-table td { padding: 0.3em 0.4em; }
+    .s-fig-icon { display: grid; place-items: center; }
+    .s-fig-icon .pixel-icon { width: min(100%, 7em); height: auto; aspect-ratio: 1; }
     .s-card-text { margin: 0; font-size: 0.62em; line-height: 1.4; }
     .s-card-items { margin: 0; padding-left: 1em; list-style: square; font-size: 0.6em; line-height: 1.35; display: grid; gap: 0.3em; }
     .s-wrap.has-table .task { margin-top: 0.4em; }
@@ -149,6 +154,7 @@
     .reveal .progress { color: var(--accent); height:5px; }
     .reveal .controls { color: var(--accent); }
     .reveal .slide-number { background: var(--ink); font-family: var(--pixel); font-size: 10px; padding: 6px 8px; }
+    .reveal .slide-number a { display: inline-block; min-width: 24px; min-height: 24px; line-height: 24px; text-align: center; }
 
     .bar { position:fixed; top:0; left:0; right:0; z-index:40; background:var(--ink); color:#fff; font:12px/1.5 var(--mono); padding:0.35rem 1rem; text-align:center; }
     /* The bar shows on the title slide, then gets out of the way while presenting.
@@ -170,7 +176,7 @@
 </head>
 <body>
   <div class="bar">
-    <a href="{{ mod.url | relative_url }}" class="bar-back">&larr; Module {{ num }}</a>
+    <a href="{{ mod.url | relative_url }}" class="bar-back">&larr; Back to the module</a>
     <span class="bar-keys" aria-label="Keyboard shortcuts">
       <span><kbd>&rarr;</kbd> next</span>
       <span><kbd>S</kbd> script</span>
@@ -248,9 +254,9 @@
   {% include module-data.html mod=mod html=mod.content %}
   <script>window.__BASE__ = "{{ base }}"; if (window.__BASE__.slice(-1) !== '/') window.__BASE__ += '/';</script>
   <script>window.__SITE_PROFILE__ = {{ site.data.profile | jsonify }};</script>
-  <script src="{{ '/assets/js/profile.js' | relative_url }}"></script>
-  <script src="{{ '/assets/js/pixel-icons.js' | relative_url }}"></script>
-  <script src="{{ '/assets/js/decks.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/profile.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ '/assets/js/pixel-icons.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ '/assets/js/decks.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script>
     // Apply the institution profile to the deck before Reveal paints it.
     (function () {

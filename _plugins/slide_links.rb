@@ -7,7 +7,10 @@
 # PowerPoint and Word downloads.
 module FairPlaybook
   module SlideLinks
-    LINK = /\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/
+    # The address may contain one pair of brackets, as DOIs often do:
+    # https://doi.org/10.1016/S0140-6736(15)01316-1
+    # assets/js/decks.js uses the same pattern; keep the two in step.
+    LINK = /\[([^\]\n]+)\]\((https?:\/\/(?:[^()\s]|\([^()\s]*\))+)\)/
 
     def slide_links(input)
       return input unless input.is_a?(String) && input.include?("](")

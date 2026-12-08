@@ -16,7 +16,7 @@ description: "Short, hands-on games that get people talking about their data bef
   {% assign acts = site.activities | sort: 'title' %}
   {% for a in acts %}
   <a class="card act-tile" href="{{ a.url | relative_url }}">
-    <span class="pb-badge" data-pb="communicate-advocate">Game</span>
+    <div class="module-number"><span class="pixel-icon" data-pixel-icon="dice" title="Game"></span></div>
     <strong>{{ a.title }}</strong>
     <p class="muted">{{ a.summary }}</p>
     <dl class="act-tile-meta">

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "_modules/02-public-repos-original.md",
+    "rule": "house-style",
+    "reason": "Version A of Module 2, kept exactly as its lead submitted it for the A/B comparison (issue #1). Edit it only if A is kept."
+  }
+]

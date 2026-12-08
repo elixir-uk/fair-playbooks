@@ -12,7 +12,7 @@
           <span class="fac-label">On the slide</span>
           <p class="fac-slide-head">{{ s_head }}</p>
           {% if sl.intro %}<p class="fac-slide-then">{{ sl.intro | slide_links }}</p>{% endif %}
-          {% if sl.cards %}<ul class="fac-points">{% for c in sl.cards %}<li>{% if c.title %}<strong>{{ c.title }}</strong>{% if c.text or c.items %}: {% endif %}{% endif %}{{ c.text | slide_links }}{% if c.items %}{{ c.items | join: '; ' | slide_links }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+          {% if sl.cards %}<ul class="fac-points">{% for c in sl.cards %}<li>{% if c.title %}<strong>{{ c.title }}</strong>{% if c.text or c.items %}: {% endif %}{% endif %}{{ c.text | slide_links }}{% if c.items %}{{ c.items | join: '; ' | slide_links }}{% endif %}{% if c.table %} (table){% endif %}</li>{% endfor %}</ul>{% endif %}
           {% if s_lines and s_lines.size > 0 %}<ul class="fac-points">{% for pt in s_lines %}<li>{{ pt | slide_links }}</li>{% endfor %}</ul>{% endif %}
           {% if s_poll %}
             <p class="fac-slide-prompt">Hands-up poll: {{ s_poll.question }}</p>

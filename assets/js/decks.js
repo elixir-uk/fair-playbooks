@@ -6,8 +6,9 @@
    carries the current branding, logo and local contacts. No build step, no
    stale files.
 
-     <button data-download="pptx">  → editable slides (PowerPoint / Google Slides)
-     <button data-download="docx">  → editable facilitator guide (Word / Google Docs)
+     <button data-download="pptx">     → editable slides (PowerPoint / Google Slides)
+     <button data-download="docx">     → editable facilitator guide (Word / Google Docs)
+     <button data-download="handout"> → participant handout (Word / Google Docs)
 
    Libraries (assets/vendor/) load on the first click.
    ═══════════════════════════════════════════════════════════════════════ */
@@ -71,7 +72,8 @@
 
   // Parse an HTML fragment and fill institution slots, using the same logic as the page.
   function parse(html, p) {
-    html = String(html || '').replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
+    // Same pattern as _plugins/slide_links.rb: the address may contain one pair of brackets (DOIs)
+    html = String(html || '').replace(/\[([^\]\n]+)\]\((https?:\/\/(?:[^()\s]|\([^()\s]*\))+)\)/g, '<a href="$2">$1</a>');
     var doc = new DOMParser().parseFromString('<div id="root">' + html + '</div>', 'text/html');
     if (window.FairProfile && window.FairProfile.fillSlots) window.FairProfile.fillSlots(doc, p);
     return doc.getElementById('root');
@@ -87,6 +89,7 @@
         if (n.nodeType !== 1) return;
         var href = n.tagName === 'A' ? (n.getAttribute('href') || '') : '';
         if (/^https?:/.test(href)) out.push({ text: n.textContent, options: Object.assign({}, opts, { hyperlink: { url: href, tooltip: href } }) });
+        else if (n.tagName === 'STRONG' || n.tagName === 'B') { var keep = opts; opts = Object.assign({}, opts, { bold: true }); walk(n); opts = keep; }
         else walk(n);
       });
     })(parse(html, p));
@@ -110,11 +113,6 @@
   function minutesOf(m) {
     var n = String(m || '').match(/\d+/g);
     return n && n.length >= 2 ? (+n[1] - +n[0]) : (n ? +n[0] : null);
-  }
-  function totalMinutes(session) {
-    var last = session[session.length - 1];
-    var n = last && String(last.minutes || '').match(/\d+/g);
-    return n ? n[n.length - 1] : '';
   }
 
   // What the ROOM sees for a step: its `slide:` block, falling back to
@@ -147,6 +145,7 @@
       table: sl.table || null,
       answers: sl.answers || null,
       poll: !!sl.poll,
+      icon: sl.icon || null,
       image: sl.image || (first ? st.image : null) || null
     };
   }
@@ -175,6 +174,12 @@
       img.src = src;
     });
   }
+  // A pixel icon (pixel-icons.js) as a PNG, with the CSS colours resolved to their fallbacks
+  function iconPng(name) {
+    if (!name || !window.PixelIcons) return Promise.resolve(null);
+    var svg = window.PixelIcons.svg(name).replace(/var\(--[\w-]+, (#[0-9a-fA-F]+)\)/g, '$1').replace('<svg ', '<svg width="256" height="256" ');
+    return svg ? toPng('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), 256) : Promise.resolve(null);
+  }
   function fileName(d, p, suffix) {
     var who = p && (p.shortName || p.name);
     return (who ? who.replace(/[^\w-]+/g, '-') + '-' : '') + d.id + suffix;
@@ -189,22 +194,17 @@
     pptx.title = asText(d.title);
     pptx.company = org;
     var FONT = 'Lato';
-    var footerText = org + ' – Module ' + pad2(d.number) + ' – ' + asText(d.title);
+    var footerText = org + ' – ' + asText(d.title);
     function footer(s, color) {
       s.addText(footerText, { x: 0.5, y: 7.0, w: 12.3, h: 0.3, fontFace: FONT, fontSize: 10, color: color || DEFAULT.muted });
     }
 
     var logoSrc = b.logo || (base() + 'assets/branding/elixir-uk-logo-negative.svg');
-    // Decorative corner circles removed: slides stay plain.
-    function dots() {}
-    function smallDots() {}
-
     return toPng(logoSrc, 600).then(function (logo) {
       // Title slide
       var s = pptx.addSlide();
       s.background = { color: b.primary };
-      dots(s, true); smallDots(s);
-      if (logo) s.addImage({ data: logo.data, x: 0.7, y: 0.7, h: 0.8, w: 0.8 * logo.w / logo.h });
+      if (logo) s.addImage({ data: logo.data, x: 0.7, y: 0.7, h: 0.8, w: 0.8 * logo.w / logo.h, altText: org + ' logo' });
       s.addText(asText(d.slideTitle || d.title), { x: 0.7, y: 2.4, w: 9.4, h: 2.4, fontFace: FONT, fontSize: 44, bold: true, color: 'FFFFFF', valign: 'top' });
       if (d.slideSubtitle) s.addText(asText(d.slideSubtitle), { x: 0.7, y: 4.75, w: 9, h: 0.7, fontFace: FONT, fontSize: 20, color: 'DDE3E7', valign: 'top' });
       if (d.benefit) {
@@ -217,18 +217,24 @@
       footer(s, 'AEBCC6');
 
       // One slide per step (images load first so the order holds)
-      var flat = [];
-      session.forEach(function (st) { slidesOf(st).forEach(function (sl, k) { flat.push({ st: st, sl: sl, first: k === 0 }); }); });
-      return Promise.all(flat.map(function (f) {
-        var im = f.sl.image;
-        return im ? toPng(assetUrl(im.src)) : Promise.resolve(null);
-      })).then(function (images) { return { flat: flat, images: images }; });
+      var slides = [];
+      session.forEach(function (st) { slidesOf(st).forEach(function (sl, k) { slides.push({ st: st, sl: sl, first: k === 0 }); }); });
+      // Icons used on cards, rasterised once each
+      var names = {};
+      slides.forEach(function (f) { (f.sl.cards || []).forEach(function (c) { if (c.icon) names[c.icon] = 1; }); });
+      var icons = {};
+      return Promise.all(Object.keys(names).map(function (n) { return iconPng(n).then(function (png) { icons[n] = png; }); })).then(function () {
+        return Promise.all(slides.map(function (f) {
+          if (f.sl.icon) return iconPng(f.sl.icon);
+          var im = f.sl.image;
+          return im ? toPng(assetUrl(im.src)) : Promise.resolve(null);
+        }));
+      }).then(function (images) { return { slides: slides, images: images, icons: icons }; });
     }).then(function (res) {
-      res.flat.forEach(function (f, i) {
+      res.slides.forEach(function (f, i) {
         var st = f.st, sl = f.sl, img = res.images[i];
         var s = pptx.addSlide();
         s.background = { color: 'FFFFFF' };
-        dots(s, false); if (!img && !sl.table && !sl.cards) smallDots(s);
         var textW = img ? 5.0 : 9.4;
         if (sl.label) {
           s.addText(sl.label, { x: 0.7, y: 0.35, w: 6, h: 0.4, fontFace: FONT, fontSize: 12, bold: true, charSpacing: 2,
@@ -238,7 +244,7 @@
           // Headline, then the table or the cards, then the task steps underneath
           s.addText(asText(sl.headline, p), { x: 0.7, y: 0.8, w: 11.9, h: 0.8, fontFace: FONT, fontSize: 30, bold: true, color: b.primary, valign: 'top' });
           var top = 1.7;
-          if (sl.intro) { s.addText(linkRuns(sl.intro, p, {}), { x: 0.7, y: 1.55, w: 11.9, h: 0.5, fontFace: FONT, fontSize: 14, color: DEFAULT.muted, valign: 'top' }); top = 2.1; }
+          if (sl.intro) { s.addText(linkRuns(sl.intro, p, {}), { x: 0.7, y: 1.55, w: 11.9, h: 0.5, fontFace: FONT, fontSize: 16, bold: true, color: DEFAULT.ink, valign: 'top' }); top = 2.1; }
           var ty;
           if (sl.table) {
             var rows = [sl.table.head.map(function (h) { return { text: String(h), options: { bold: true, color: 'FFFFFF', fill: { color: b.primary } } }; })]
@@ -256,8 +262,17 @@
               if (c.title) runsC.push({ text: asText(c.title, p), options: { bold: true, fontSize: 16, color: b.primary, breakLine: true } });
               if (c.text) runsC = runsC.concat(lineRuns(c.text, p, { fontSize: 12 }));
               (c.items || []).forEach(function (it) { runsC = runsC.concat(lineRuns(it, p, { fontSize: 12, bullet: { indent: 12 } })); });
-              s.addText(runsC, { x: cx, y: cy, w: cw, h: ch, fontFace: FONT, color: DEFAULT.ink, valign: 'top', margin: 8,
-                fill: { color: 'F4F7F9' }, line: { color: b.primary, width: 1.5 }, paraSpaceAfter: 4 });
+              var ic = c.icon && res.icons[c.icon], pad = ic ? 0.6 : 0;
+              s.addShape(pptx.ShapeType.rect, { x: cx, y: cy, w: cw, h: ch, fill: { color: 'F4F7F9' }, line: { color: b.primary, width: 1.5 } });
+              if (ic) s.addImage({ data: ic.data, x: cx + 0.12, y: cy + 0.12, w: 0.45, h: 0.45, altText: c.icon + ' icon' }); // pptxgenjs can't mark a picture decorative; an empty text would read as the file name
+              if (c.table) {
+                if (runsC.length) s.addText(runsC, { x: cx, y: cy + pad, w: cw, h: 0.45, fontFace: FONT, color: DEFAULT.ink, valign: 'top', margin: 8 });
+                var trows = [c.table.head.map(function (h) { return { text: String(h), options: { bold: true, color: 'FFFFFF', fill: { color: b.primary } } }; })]
+                  .concat(c.table.rows.map(function (rw) { return rw.map(function (x) { return { text: String(x == null ? '' : x) }; }); }));
+                s.addTable(trows, { x: cx + 0.12, y: cy + pad + 0.5, w: cw - 0.24, fontFace: FONT, fontSize: 10, color: DEFAULT.ink, border: { type: 'solid', pt: 1, color: b.primary } });
+              } else {
+                s.addText(runsC, { x: cx, y: cy + pad, w: cw, h: ch - pad, fontFace: FONT, color: DEFAULT.ink, valign: 'top', margin: 8, paraSpaceAfter: 4 });
+              }
             });
             ty = top + areaH + 0.25;
           }
@@ -267,9 +282,11 @@
         } else {
           // Every other slide: the headline, then the bullet lines under it
           s.addText(asText(sl.headline, p), { x: 0.7, y: 0.9, w: textW, h: 1.6, fontFace: FONT, fontSize: 36, bold: true, color: b.primary, valign: 'bottom', fit: 'shrink' });
+          var ly = 2.7;
+          if (sl.intro) { s.addText(linkRuns(sl.intro, p, {}), { x: 0.7, y: 2.6, w: textW, h: 0.6, fontFace: FONT, fontSize: 20, bold: true, color: DEFAULT.ink, valign: 'top' }); ly = 3.25; }
           if (sl.lines.length) s.addText(flat(sl.lines.map(function (pt) {
             return lineRuns(pt, p, /^\d+\.\s/.test(asText(pt, p)) ? {} : { bullet: { indent: 22 } });
-          })), { x: 0.7, y: 2.7, w: textW, h: sl.prompt ? 3.0 : 3.9, fontFace: FONT, fontSize: sl.lines.length > 4 ? 18 : 24,
+          })), { x: 0.7, y: ly, w: textW, h: (sl.prompt ? 5.7 : 6.6) - ly, fontFace: FONT, fontSize: sl.lines.length > 4 ? 18 : 24,
             color: DEFAULT.ink, valign: 'top', paraSpaceAfter: 10 });
         }
         if (sl.prompt && !sl.table && !sl.cards) {
@@ -277,12 +294,13 @@
             fill: { color: b.primary }, line: { type: 'none' }, color: 'FFFFFF', fontFace: FONT, fontSize: 18, bold: true, valign: 'middle', margin: 12 });
         }
         if (img) {
-          var boxX = 5.9, boxY = 0.5, boxW = 7.0, boxH = 6.3 - (sl.image.credit ? 0.45 : 0);
+          var credit = sl.image && !sl.icon ? sl.image.credit : null;
+          var boxX = 5.9, boxY = sl.icon ? 1.5 : 0.5, boxW = 7.0, boxH = sl.icon ? 4 : 6.3 - (credit ? 0.45 : 0);
           var r = Math.min(boxW / img.w, boxH / img.h);
           var w = img.w * r, h = img.h * r;
-          s.addImage({ data: img.data, x: boxX + (boxW - w) / 2, y: boxY, w: w, h: h });
-          if (sl.image.credit) {
-            s.addText(linkRuns(sl.image.credit, p, {}), { x: boxX, y: boxY + h + 0.05, w: boxW, h: 0.45, fontFace: FONT, fontSize: 9, color: DEFAULT.muted, valign: 'top' });
+          s.addImage({ data: img.data, x: boxX + (boxW - w) / 2, y: boxY, w: w, h: h, altText: sl.icon ? sl.icon + ' icon' : (sl.image.alt || 'Image') });
+          if (credit) {
+            s.addText(linkRuns(credit, p, {}), { x: boxX, y: boxY + h + 0.05, w: boxW, h: 0.45, fontFace: FONT, fontSize: 9, color: DEFAULT.muted, valign: 'top' });
           }
         }
         footer(s);
@@ -293,7 +311,6 @@
         if (sl.answers) {
           var a = pptx.addSlide();
           a.background = { color: 'FFFFFF' };
-          dots(a, false);
           a.addText(asText(sl.answers.headline || 'Answers', p), { x: 0.7, y: 0.5, w: 11.9, h: 0.9, fontFace: FONT, fontSize: 32, bold: true, color: b.primary, valign: 'top' });
           a.addText(flat((sl.answers.lines || []).map(function (t) { return lineRuns(t, p, { bullet: { indent: 18 } }); })),
             { x: 0.7, y: 1.5, w: 11.9, h: 4.6, fontFace: FONT, fontSize: 16, color: DEFAULT.ink, valign: 'top', paraSpaceAfter: 6 });
@@ -320,11 +337,11 @@
         { text: 'creativecommons.org/licenses/by/4.0', options: { hyperlink: { url: 'https://creativecommons.org/licenses/by/4.0/' } } }
       ], { x: 0.5, y: 4.95, w: 8.2, h: 1.1, fontFace: FONT, fontSize: 13, color: DEFAULT.ink, valign: 'top' });
       s.addText('Built by the ELIXIR-UK RDM Club – commissioned by BioFAIR', { x: 0.5, y: 6.1, w: 8.2, h: 0.4, fontFace: FONT, fontSize: 12, color: DEFAULT.muted });
-      var lx = 9.2;
-      partners.forEach(function (lg) {
+      var lx = 9.2, partnerNames = ['ELIXIR-UK logo', 'BioFAIR logo'];
+      partners.forEach(function (lg, k) {
         if (!lg) return;
         var h = 0.85, w = h * lg.w / lg.h;
-        s.addImage({ data: lg.data, x: lx, y: 5.15, h: h, w: w });
+        s.addImage({ data: lg.data, x: lx, y: 5.15, h: h, w: w, altText: partnerNames[k] });
         lx += w + 0.35;
       });
       footer(s);
@@ -343,8 +360,7 @@
     function heading(text, level) {
       return new D.Paragraph({
         heading: level,
-        spacing: { before: 280, after: 120 },
-        children: [new D.TextRun({ text: text, bold: true, color: b.primary })]
+        children: [new D.TextRun({ text: text })]
       });
     }
     function para(runs, opts) {
@@ -438,13 +454,13 @@
     return toPng(logoSrc, 600).then(function (logo) {
       if (logo) {
         var bytes = Uint8Array.from(atob(logo.data.split(',')[1]), function (c) { return c.charCodeAt(0); });
-        children.push(new D.Paragraph({ children: [new D.ImageRun({ data: bytes, transformation: { width: Math.round(48 * logo.w / logo.h), height: 48 } })] }));
+        children.push(new D.Paragraph({ children: [new D.ImageRun({ data: bytes, transformation: { width: Math.round(48 * logo.w / logo.h), height: 48 }, altText: { name: 'logo', title: org + ' logo', description: org + ' logo' } })] }));
       }
       if (handout) {
         // Participant handout: the exercises with their links, then every link in slide order.
         // Answer slides and facilitator notes stay out.
-        children.push(para([new D.TextRun({ text: 'MODULE ' + pad2(d.number) + ' PARTICIPANT HANDOUT', bold: true, color: b.accentText })]));
-        children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title), bold: true, color: b.primary })] }));
+        children.push(para([new D.TextRun({ text: 'PARTICIPANT HANDOUT', bold: true, color: b.accentText })]));
+        children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title) })] }));
         if (d.benefit) children.push(labelled("What's in it for you:", asText(d.benefit)));
         children.push(para([new D.TextRun({ text: 'Keep this open during the session: the links below are the ones on the slides. From ' + org + '.', color: DEFAULT.muted })]));
         var seen = {}, links = [];
@@ -486,8 +502,8 @@
           });
         }
       } else {
-      children.push(para([new D.TextRun({ text: 'FACILITATOR GUIDE – MODULE ' + pad2(d.number), bold: true, color: b.accentText })]));
-      children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title), bold: true, color: b.primary })] }));
+      children.push(para([new D.TextRun({ text: 'FACILITATOR GUIDE', bold: true, color: b.accentText })]));
+      children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title) })] }));
       children.push(para([new D.TextRun({ text: asText(d.summary) })]));
       if (d.benefit) children.push(labelled("What's in it for participants:", asText(d.benefit)));
       if (d.hook) children.push(labelled("Why they'll care:", asText(d.hook)));
@@ -527,6 +543,7 @@
               children.push(para(runs(parse(t, p)), { bullet: { level: 0 } }));
             });
             if (sl.table) children.push(labelled('Table:', sl.table.head.join(' | ') + ' (' + sl.table.rows.length + ' rows)'));
+            (sl.cards || []).forEach(function (c) { if (c.table) children.push(labelled('Table' + (c.title ? ' (' + asText(c.title, p) + ')' : '') + ':', c.table.head.join(' | ') + ' (' + c.table.rows.length + ' rows)')); });
             sl.lines.forEach(function (pt) { children.push(para(runs(parse(pt, p)), { bullet: { level: 0 } })); });
             if (sl.prompt) children.push(labelled('Prompt for the room:', runs(parse(sl.prompt, p))));
             if (sl.answers) children.push(labelled((sl.answers.headline || 'Answers') + ':', (sl.answers.lines || []).join(' – ')));
@@ -555,18 +572,34 @@
       children.push(para([new D.TextRun({ text: 'Built by the ELIXIR-UK RDM Club – commissioned by BioFAIR', color: DEFAULT.muted })]));
       return Promise.all([toPng(base() + 'assets/branding/elixir-uk-logo.svg', 600), toPng(base() + 'assets/branding/BioFAIR-logo.png', 600)]);
     }).then(function (partners) {
-      var imgs = partners.filter(Boolean).map(function (lg) {
+      var partnerNames = ['ELIXIR-UK logo', 'BioFAIR logo'];
+      var imgs = partners.map(function (lg, k) {
+        if (!lg) return null;
         var bytes = Uint8Array.from(atob(lg.data.split(',')[1]), function (c) { return c.charCodeAt(0); });
-        return new D.ImageRun({ data: bytes, transformation: { width: Math.round(56 * lg.w / lg.h), height: 56 } });
-      });
+        return new D.ImageRun({ data: bytes, transformation: { width: Math.round(56 * lg.w / lg.h), height: 56 },
+          altText: { name: partnerNames[k], title: partnerNames[k], description: partnerNames[k] } });
+      }).filter(Boolean);
       var spaced = [];
       imgs.forEach(function (im, i) { if (i) spaced.push(new D.TextRun({ text: '    ' })); spaced.push(im); });
       if (spaced.length) children.push(new D.Paragraph({ children: spaced }));
+      // Real Word headings (Title, Heading 1, Heading 2), styled once here, so the navigation pane and contents work
+      var hstyle = function (size, before) { return { run: { font: 'Lato', size: size, bold: true, color: b.primary }, paragraph: { spacing: { before: before, after: 120 } } }; };
+      // Footer on every page: the module's credit, the playbook and licence, and the page number
+      var foot = (d.credit ? asText(d.credit) + ' – ' : '') + 'FAIR-in-action Playbook, ELIXIR-UK RDM Club – CC BY 4.0 – page ';
       var doc = new D.Document({
         creator: org,
         title: asText(d.title) + (handout ? ' – participant handout' : ' – facilitator guide'),
-        styles: { default: { document: { run: { font: 'Lato', size: 22 } } } },
-        sections: [{ children: children }]
+        styles: { default: {
+          document: { run: { font: 'Lato', size: 22 } },
+          title: hstyle(40, 0), heading1: hstyle(30, 280), heading2: hstyle(24, 240)
+        } },
+        sections: [{
+          footers: { default: new D.Footer({ children: [new D.Paragraph({ children: [
+            new D.TextRun({ text: foot, size: 16, color: DEFAULT.muted }),
+            new D.TextRun({ children: [D.PageNumber.CURRENT], size: 16, color: DEFAULT.muted })
+          ] })] }) },
+          children: children
+        }]
       });
       return D.Packer.toBlob(doc);
     }).then(function (blob) {
@@ -600,11 +633,13 @@
     var original = label.textContent;
     label.textContent = 'Building…';
     loadScript(base() + LIBS[kind])
+      .catch(function (err) { err.connection = true; throw err; })
       .then(function () { return BUILDERS[kind](d, profile()); })
       .then(function () { label.textContent = original; })
       .catch(function (err) {
         console.error(err);
-        label.textContent = 'Download failed – check your connection';
+        // A library that won't load is usually the connection; anything else is a fault in the build
+        label.textContent = err.connection ? 'Download failed – check your connection' : 'Download failed – please report this on GitHub';
         setTimeout(function () { label.textContent = original; }, 4000);
       })
       .then(function () { btn.removeAttribute('aria-busy'); });

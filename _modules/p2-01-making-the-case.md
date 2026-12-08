@@ -13,12 +13,9 @@ dataType: [n-a]
 intent: [motivate, signpost]
 ---
 
-> **Placeholder module.** This module will be drafted in Contentathon #3.
-> The frontmatter and summary are real (used by the recommender) but the body is a stub.
-
 One cultural barrier named in the proposal is that "RDM is often perceived as an administrative requirement". It matters most when RDM professionals talk to leadership. This module covers the language and framings that help in that conversation.
 
-When drafted, this module will cover:
+Topics to cover:
 
 - The few framings that work with leadership (citation rates, funder mandates, institutional reputation, reproducibility crisis, risk)
 - The framings that backfire (virtue, "doing the right thing", technical compliance, FAIR principles as a checklist)

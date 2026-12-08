@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- comment -%}
-  Journey page – ports src/pages/journeys/[...slug].astro.
+  Journey page.
   Resolves each path step's module by slug, computes total minutes, renders
   the ordered path. Body markdown is the journey intro.
 {%- endcomment -%}
@@ -47,7 +47,7 @@ layout: default
       <li class="world-node">
         <a href="{{ mod.url | relative_url }}">
           <span class="world-level">Step {{ forloop.index }}</span>
-          <span class="world-circle">{%- if mod.isSideRoom -%}<span class="pixel-icon" data-pixel-icon="sideroom"></span>{%- else -%}{{ mod.number | prepend: '0' | slice: -2, 2 }}{%- endif -%}</span>
+          <span class="world-circle">{%- if mod.isSideRoom -%}<span class="pixel-icon" data-pixel-icon="sideroom"></span>{%- else -%}<span class="pixel-icon" data-pixel-icon="slides"></span>{%- endif -%}</span>
           <strong class="world-name">{{ mod.title }}</strong>
           {%- assign st = site.data.statuses[mod.status] -%}{% if st %}<span class="status-chip">{{ st.label }}</span>{% endif %}
           <span class="world-time">{{ mod.duration }} min</span>

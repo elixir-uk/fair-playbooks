@@ -1,8 +1,7 @@
 # ─────────────────────────────────────────────────────────────────────────
 # GitHub Pages deploy for the Jekyll site. Runs on every push to main.
 # Settings → Pages → Build and deployment → Source must be "GitHub Actions".
-# Builds with the committed Gemfile/Gemfile.lock (Jekyll 4). The previous
-# Astro site is preserved on the `astro-site-archive` branch.
+# Builds with the committed Gemfile/Gemfile.lock (Jekyll 4).
 # ─────────────────────────────────────────────────────────────────────────
 name: Deploy Jekyll site to GitHub Pages
 
@@ -32,21 +31,6 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true   # runs `bundle install` and caches gems
-
-      # OPTIONAL – regenerate the editable .pptx/.docx decks from each module's
-      # `session:` source before building, so downloads ship in the assets.
-      # These are the framework-agnostic build scripts from ../scripts (unchanged
-      # by this migration). Uncomment once the deck outputs are wired to
-      # assets/modules/<id>/ inside this Jekyll site (see MIGRATION-NOTES.md).
-      # - name: Generate editable decks
-      #   run: |
-      #     sudo apt-get update -qq
-      #     sudo apt-get install -y -qq pandoc librsvg2-bin python3-venv
-      #     python3 -m venv .venv
-      #     .venv/bin/pip install --quiet python-pptx pyyaml
-      #     node scripts/make-reference-templates.mjs
-      #     node scripts/session-to-decks.mjs
-      #     .venv/bin/python scripts/session_to_pptx.py
 
       - name: Build with Jekyll
         # baseurl "/fair-playbooks" makes the GitHub *project* page work at

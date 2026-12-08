@@ -1,0 +1,9 @@
+[
+  {
+    "module": "02-public-repos-original",
+    "headline": "The FAIR Principles",
+    "problem": "bottom",
+    "reason": "Version A of Module 2, kept exactly as its lead submitted it for the A/B comparison (issue #1). Fix it only if A is kept.",
+    "issue": "https://github.com/elixir-uk/fair-playbooks/issues/1"
+  }
+]

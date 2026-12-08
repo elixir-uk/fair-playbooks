@@ -14,7 +14,7 @@ extra_js:
 [
 {%- assign mods = site.modules | where_exp: "m", "m.in_builder != false and m.status != 'outline' and m.status != 'in-progress' and m.status != 'talking-points'" | sort: 'number' -%}
 {%- for m in mods -%}
-{ "id": {{ m.slug | jsonify }}, "title": {{ m.title | jsonify }}, "cert": {{ m.certificate | default: m.title | jsonify }}, "kind": "Module {{ m.number | prepend: '0' | slice: -2, 2 }}" }{% unless forloop.last %},{% endunless %}
+{ "id": {{ m.slug | jsonify }}, "title": {{ m.title | jsonify }}, "cert": {{ m.certificate | default: m.title | jsonify }}, "kind": "Module" }{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
 ]
 </script>

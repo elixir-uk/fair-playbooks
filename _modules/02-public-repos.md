@@ -4,9 +4,9 @@ number: 2
 variant: "B – playbook"   # version A (as submitted) is 02-public-repos-original
 summary: "For many life-science data types (sequencing, proteomics, structures), depositing in a community repository takes care of much of FAIR. Using a real RNA-seq dataset in ArrayExpress, participants see what the repository does for them and what they still have to provide themselves: rich metadata, shared vocabulary, a licence and provenance."
 certificate: "Making research data FAIR through a public repository"   # what the certificate of attendance says was covered
-duration: 45  # provisional – see "Timings to confirm" below
+duration: 45
 prerequisites: ["00-what-is-fair"]
-timing_note: "Timings are provisional while the module lead confirms them. The steps follow the section times in the source guide."
+timing_note: "The steps follow the section times in the source guide."
 sources:
   - name: "Galaxy Training Network – FAIRification of an RNAseq dataset"
     url: "https://training.galaxyproject.org/training-material/topics/fair/tutorials/fair-rna/tutorial.html"
@@ -79,6 +79,7 @@ session:
         image:
           src: "/assets/modules/02/img/components.svg"
           alt: "The three components of an RNA-seq submission: metadata, raw FASTQ files and a count matrix"
+          credit: "FAIR-in-action Playbook"
   - title: "Find it: what the repository gave you"
     minutes: "15–25"
     principles: ["F1", "F4", "A1", "A1.1"]
@@ -197,7 +198,7 @@ session:
             - "Name one thing you'll record from now on"
           then: "Tell your neighbour, then a few people share with the room"
   - title: "Build your metadata spreadsheet"
-    minutes: "45–53"
+    minutes: "45–55"
     optional: true
     cut: "Add-on. Run it if you have time and the room wants it."
     script: "Everything we've talked about, the rich metadata, the controlled terms, the batch information, has to come from somewhere. It comes from a spreadsheet you fill in while you run your experiment. In ArrayExpress, that spreadsheet becomes the SDRF and IDF files, which you generate through the Annotare submission tool. Bioinformaticians who analyse RNA-seq regularly ask for these."

@@ -10,10 +10,10 @@ layout: default
 {%- endcomment -%}
 
 {%- assign id = page.slug -%}
-<!-- TITLE: the module number and title, nothing else -->
+<!-- TITLE: the module icon and title, nothing else -->
 <div class="mod-title">
   <div class="mod-hero-number">
-    {%- if page.status == 'talking-points' -%}<span class="pixel-icon" data-pixel-icon="speech"></span>{%- elsif page.isSideRoom -%}<span class="pixel-icon" data-pixel-icon="sideroom"></span>{%- else -%}{{ page.number | prepend: '0' | slice: -2, 2 }}{%- endif -%}
+    {%- if page.status == 'talking-points' -%}<span class="pixel-icon" data-pixel-icon="speech"></span>{%- elsif page.isSideRoom -%}<span class="pixel-icon" data-pixel-icon="sideroom"></span>{%- else -%}<span class="pixel-icon" data-pixel-icon="slides"></span>{%- endif -%}
   </div>
   <div class="mod-title-content">
     {%- assign st = site.data.statuses[page.status] -%}
@@ -183,7 +183,7 @@ layout: default
 {% endif %}
 
 {% include module-data.html mod=page html=content %}
-<script src="{{ '/assets/js/decks.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/decks.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% else %}
 {%- assign st = site.data.statuses[page.status] -%}
 <div class="info-block">

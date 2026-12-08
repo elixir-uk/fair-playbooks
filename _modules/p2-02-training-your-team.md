@@ -13,9 +13,7 @@ dataType: [n-a]
 intent: [motivate, how-to]
 ---
 
-> **Placeholder module.** This module will be drafted in Contentathon #3.
-
-When drafted, this module will cover:
+Topics to cover:
 
 - Onboarding: what every new lab member should learn about RDM in their first week
 - Lab meeting prompts that start FAIR conversations without scheduling extra meetings

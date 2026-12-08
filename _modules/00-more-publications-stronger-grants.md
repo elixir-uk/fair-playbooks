@@ -1,6 +1,7 @@
 ---
-title: "More Publications, Stronger Grants: Making Your Data Work Harder"
+title: "More publications, stronger grants: making your data work harder"
 number: 0.1
+credit: "Built from the BIOMEDASA FAIR talk by Dr Zeliha Gozde Sahin, Dr Eva Caamaño Gutiérrez and Dr Saskia Lawson-Tovey (CBF, University of Liverpool)"
 variant: "Long – full session"   # the short version is 00-what-is-fair
 summary: "A FAIRy Tale. A more in-depth introduction to FAIR for researchers, clinicians and wet-lab scientists: the four elements of reusable research, what each FAIR letter asks of you, with good and bad practice, and one change you can make from today to increase the impact of your project."
 benefit: "Leave with one change you can make from today to increase the impact of your project."
@@ -20,24 +21,24 @@ scenario: [starting-project, training-team]
 dataType: [n-a]
 intent: [motivate, hands-on-exercise, signpost]
 session:
-  - title: "Exercise: Two futures for your Research"
+  - title: "Exercise: two futures for your research"
     minutes: 6
     slides:
-      - headline: "Exercise: Two futures for your Research"
+      - headline: "Exercise: two futures for your research"
         task:
           who: "on your own"
           minutes: 1
           steps:
             - "Step 1: Imagine the ideal outcome – in one minute think about your current or recent research project. Imagine everything works perfectly. What is the best possible outcome for your project?"
           then: "Write it in a sentence."
-      - headline: "Exercise: Two futures for your Research"
+      - headline: "Exercise: two futures for your research"
         task:
           who: "on your own"
           minutes: 1
           steps:
             - "Step 2: Now imagine the opposite. The hypothesis does not hold. The signal disappears with more data. No journal accepts paper. The project ends. What is the best possible outcome for your work in this scenario?"
           then: "In one minute again write it in a sentence."
-      - headline: "Exercise: Two futures for your Research"
+      - headline: "Exercise: two futures for your research"
         intro: "If you are struggling with this step – think:"
         lines:
           - "Could the data still be useful?"
@@ -140,7 +141,7 @@ session:
           - "✔️ Assign your meta(data) globally unique and persistent identifiers (DOI)"
           - "✔️ Link to methods (e.g. protocols, workflows, pipelines, etc.) that are also linked with DOIs"
           - "❌ Bad practice: Leave data cleaning for the end"
-      - headline: "FAIR – Findable – Rich metadata that describes the data"
+      - headline: "FAIR – Findable – rich metadata that describes the data"
         intro: "VOTING TIME – Which of these metadata would be most useful to reanalyse a dataset?"
         cards:
           - title: "Option 1"
@@ -148,7 +149,7 @@ session:
           - title: "Option 2"
             items: ["Sample ID: Sample_1 (ambiguous)", "Age: Not recorded", "Sex: 1 (undefined code)", "Diagnosis: “PD” (unclear abbreviation)", "Collection date: Absent", "Tissue: Not documented", "Processing method: Not documented", "Sequencing platform: Missing"]
         notes: "Findable starts with clear, consistent sample IDs. For example, IDs like PD001, PD002, PD003 are systematic and unique, so you can always tell which sample is which. In contrast, names like Sample_1, Sample_2, Sample_3 are ambiguous – if someone else looks at the data, they won’t know what those samples represent. Alongside IDs, we also need rich metadata that fully describes each sample. This means recording details like age, sex, diagnosis, and collection date. Together, consistent IDs and rich metadata make the data easy to find, identify, and reuse."
-      - headline: "FAIR – Explicit links between data and metadata"
+      - headline: "FAIR – explicit links between data and metadata"
         image:
           src: "/assets/images/biomedasa/data-metadata-link.png"
           alt: "A data table of gene counts and a metadata table of age, sex, diagnosis and collection date, linked by the same sample IDs"
@@ -220,7 +221,7 @@ session:
           - title: "Clear and accessible usage licence"
           - title: "Meet domain-relevant community standards"
           - title: "Associated with detailed data provenance"
-      - headline: "FAIR – Reusable – Methods"
+      - headline: "FAIR – Reusable – methods"
         intro: "VOTING TIME – Which of these Methods paragraphs allows better Reusable research?"
         cards:
           - title: "Option 1"
@@ -237,18 +238,18 @@ session:
           - "Reusable = data that remains valuable beyond the original project"
           - "✔️ Good practice: Consent forms explicitly include data sharing for future research (secondary use, anonymised)."
           - "❌ Bad practice: Consent only for the original study → years later, data may not legally be reused, even if scientifically valuable, unless special approvals through ethics boards which may take months/years to apply for."
-  - title: "FAIR – Why It Matters"
+  - title: "FAIR – why it matters"
     minutes: 10
     script: "FAIR matters for clinicians and wet-lab scientists because it protects the value of both patient contributions and the work that goes into generating data. Without FAIR practices, data can easily be lost, locked away, or misunderstood, which means all that effort is wasted. FAIR also helps save time and reduce errors, not only in your own projects but for others who might work with the data later. And importantly, FAIR connects directly to data legacy. When data is made FAIR, it doesn’t just serve its original purpose – it remains useful long after the project ends. That means your data can still be found, cited, and built upon years down the line, creating a lasting scientific record that others can trust and reuse."
     slides:
-      - headline: "FAIR – Why It Matters"
+      - headline: "FAIR – why it matters"
         cards:
           - title: "Increases trust of research"
           - title: "Ensures research remains useful post project"
           - title: "Creating potential for reuse and interdisciplinary based research"
           - title: "Protects value and generates and everlasting resource beyond the original scope"
         prompt: "MAXIMISES IMPACT"
-      - headline: "Case study: COVID-19 Genomic Data Sharing"
+      - headline: "Case study: COVID-19 genomic data sharing"
         lines:
           - "Identified genetic drivers of severe COVID-19"
           - "Directly informed therapeutic targets and clinical trials"
@@ -257,7 +258,7 @@ session:
           src: "/assets/images/biomedasa/covid-genomicc-paper.png"
           alt: "Article header: Genetic mechanisms of critical illness in COVID-19, Nature 2021"
           credit: "Pairo-Castineira et al., Nature 2021"
-      - headline: "Case study: COVID-19 Genomic Data Sharing"
+      - headline: "Case study: COVID-19 genomic data sharing"
         intro: "GenOMICC critically ill COVID-19 patients (new but rapidly standardised). Controls reused from existing datasets including the UK Biobank and the 100,000 genomes projects"
         cards:
           - title: "F"
@@ -285,7 +286,7 @@ session:
           src: "/assets/images/biomedasa/pkpd-fair-sources.jpg"
           alt: "Infographic: FAIR sources for PK/PD modelling, showing anatomical, physiological, biochemical, drug-specific and clinical data feeding a PBPK model and then a PK/PD model"
           credit: "Source to confirm"
-      - headline: "FAIR – Why does it matter to YOU?"
+      - headline: "FAIR – why does it matter to YOU?"
         intro: "FAIR makes your data work harder for you"
         lines:
           - "Increases publishability and credibility"
@@ -296,11 +297,11 @@ session:
           - "Badges your research as quality – A FAIR-ready dataset is an AI ready dataset"
         notes: "You are probably thinking ”I do not have time and all I am assessed on are publications and securing competitive funding”. However: better structured data → faster analysis, fewer reviewer challenges. Reproducibility → fewer major revisions. Data availability → eligibility for higher-tier journals. Funders increasingly assess data reuse potential, data management maturity and interoperability. FAIR enables meta-analysis, external validation, integration with platforms such as HDR-UK Gateway. No more re-cleaning data, lost variables/unclear definitions and risk of knowledge loss with staff leaving."
       - headline: "FAIR is not extra work – it is the work that saves you time, strengthens your papers, and improves your chances of funding."
-  - title: "Turning FAIR into Action"
+  - title: "Turning FAIR into action"
     minutes: 5
     checkpoint: true
     slides:
-      - headline: "Turning FAIR into Action"
+      - headline: "Turning FAIR into action"
         intro: "📂 Plan"
         lines:
           - "How are you collecting your metadata? Do you have dictionaries? What is the information that will be needed to analyse the data? (e.g. batches? QCs?, etc.)"

@@ -370,8 +370,7 @@
     function heading(text, level) {
       return new D.Paragraph({
         heading: level,
-        spacing: { before: 280, after: 120 },
-        children: [new D.TextRun({ text: text, bold: true, color: b.primary })]
+        children: [new D.TextRun({ text: text })]
       });
     }
     function para(runs, opts) {
@@ -471,7 +470,7 @@
         // Participant handout: the exercises with their links, then every link in slide order.
         // Answer slides and facilitator notes stay out.
         children.push(para([new D.TextRun({ text: 'PARTICIPANT HANDOUT', bold: true, color: b.accentText })]));
-        children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title), bold: true, color: b.primary })] }));
+        children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title) })] }));
         if (d.benefit) children.push(labelled("What's in it for you:", asText(d.benefit)));
         children.push(para([new D.TextRun({ text: 'Keep this open during the session: the links below are the ones on the slides. From ' + org + '.', color: DEFAULT.muted })]));
         var seen = {}, links = [];
@@ -514,7 +513,7 @@
         }
       } else {
       children.push(para([new D.TextRun({ text: 'FACILITATOR GUIDE', bold: true, color: b.accentText })]));
-      children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title), bold: true, color: b.primary })] }));
+      children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title) })] }));
       children.push(para([new D.TextRun({ text: asText(d.summary) })]));
       if (d.benefit) children.push(labelled("What's in it for participants:", asText(d.benefit)));
       if (d.hook) children.push(labelled("Why they'll care:", asText(d.hook)));
@@ -590,11 +589,24 @@
       var spaced = [];
       imgs.forEach(function (im, i) { if (i) spaced.push(new D.TextRun({ text: '    ' })); spaced.push(im); });
       if (spaced.length) children.push(new D.Paragraph({ children: spaced }));
+      // Real Word headings (Title, Heading 1, Heading 2), styled once here, so the navigation pane and contents work
+      var hstyle = function (size, before) { return { run: { font: 'Lato', size: size, bold: true, color: b.primary }, paragraph: { spacing: { before: before, after: 120 } } }; };
+      // Footer on every page: the module's credit, the playbook and licence, and the page number
+      var foot = (d.credit ? asText(d.credit) + ' – ' : '') + 'FAIR-in-action Playbook, ELIXIR-UK RDM Club – CC BY 4.0 – page ';
       var doc = new D.Document({
         creator: org,
         title: asText(d.title) + (handout ? ' – participant handout' : ' – facilitator guide'),
-        styles: { default: { document: { run: { font: 'Lato', size: 22 } } } },
-        sections: [{ children: children }]
+        styles: { default: {
+          document: { run: { font: 'Lato', size: 22 } },
+          title: hstyle(40, 0), heading1: hstyle(30, 280), heading2: hstyle(24, 240)
+        } },
+        sections: [{
+          footers: { default: new D.Footer({ children: [new D.Paragraph({ children: [
+            new D.TextRun({ text: foot, size: 16, color: DEFAULT.muted }),
+            new D.TextRun({ children: [D.PageNumber.CURRENT], size: 16, color: DEFAULT.muted })
+          ] })] }) },
+          children: children
+        }]
       });
       return D.Packer.toBlob(doc);
     }).then(function (blob) {

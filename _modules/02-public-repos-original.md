@@ -80,14 +80,14 @@ session:
     script: "\"RNA sequencing is one of the most widely used assays in life sciences – so it's a great example to work through. The key output is a count matrix you could open as a spreadsheet in Excel, with genes as rows and samples as columns, where each number tells you how many RNA molecules from that gene were detected in that sample.\" \"There are three things that need to go into ArrayExpress for a bulk RNAseq dataset submission: first, the metadata – what samples you collected and sequenced, under what conditions, with what reagents and so on; second, the raw FASTQ files – the raw sequence reads as they came off the sequencer; and third, the count matrix – the output from processing the raw FASTQ files.\" \"Today we're using a dataset from Alivernini and colleagues, published in Nature Medicine in 2020, studying macrophages in the synovial tissue of rheumatoid arthritis patients. The data and its metadata are in ArrayExpress with the accession E-MTAB-8316. The biology of this dataset isn't important to us today. We will be looking at how ArrayExpress supports 7 of the FAIR principles\""
     tip: "If attendees work with other data types: mention the equivalent repositories – Human Cell Atlas for scRNA-seq, PRIDE for proteomics, MetaboLights for metabolomics. The principles and structure are identical."
     slides:
-      - headline: "Why RNAseq? Why This Dataset?"
+      - headline: "Why RNAseq? Why this dataset?"
         cards:
           - title: "What is RNAseq?"
             items:
               - "A high-throughput sequencing technique that profiles the transcriptome – converting RNA molecules into sequencing libraries and quantifying gene expression genome-wide."
               - "Produces: large raw sequencing files (FASTQ) which are processed to give count matrices representing transcript/gene abundance across samples."
               - "Used for: differential gene expression analysis (for example, which genes are turned on or off, in a disease state) and gene pathway activity."
-          - title: "Our Workshop Dataset"
+          - title: "Our workshop dataset"
             items:
               - "Alivernini et al. (2020), Nature Medicine"
               - "Topic: Synovial tissue macrophages in rheumatoid arthritis patients."
@@ -100,9 +100,9 @@ session:
     slides:
       - headline: "Finding the Dataset – F1 & F4"
         cards:
-          - title: "F1 – Globally Unique & Persistent Identifier"
+          - title: "F1 – globally unique & persistent identifier"
             text: "When data is submitted to ArrayExpress it receives a permanent accession number (e.g. E-MTAB-8316). This serves as the appendix of a permanent web address (https://www.ebi.ac.uk/biostudies/ArrayExpress/studies/E-MTAB-8316) that will never change – anyone can cite it, link to it, or find it years later."
-          - title: "F4 – Indexed in a Searchable Resource"
+          - title: "F4 – indexed in a searchable resource"
             text: "Because all text, titles and metadata are fully indexed in ArrayExpress (i.e. made searchable through a textbox search), a researcher can locate a dataset by typing keywords – or the exact accession – into the search bar."
         lines:
           - "Also satisfied: A1 & A1.1 – Open Access Protocol. Once you find the dataset via its identifier, you can immediately click to view or download using standard HTTPS. No login, no special software, no cost – satisfying both A1 (standardised protocol) and A1.1 (open and free download software)."
@@ -114,18 +114,18 @@ session:
             - "Task A: Open the Alivernini et al. paper (https://doi.org/10.1038/s41591-020-0939-8) and find the accession number for the bulk RNAseq dataset. Note there are 3 accession numbers given for 3 different assays. You need the one for bulk RNAseq: E-MTAB-8316"
             - "Task B: Go to the ArrayExpress data deposition, https://www.ebi.ac.uk/biostudies/arrayexpress/studies/ and type E-MTAB-8316 into the search bar."
         notes: "What do you see? What information is available before you download anything? Expected solution: Accession number E-MTAB-8316 (found in the Data Availability statement in the paper). ArrayExpress shows: title, organism, experiment type, submission date, number of samples, licence, and links to download. All of this is available without logging in – demonstrating A1.1. Facilitator tip: If attendees struggle to find the accession in the paper: point them to the Data Availability section at the end, and explain we need the final one of the three. This illustrates a real-world challenge – accession numbers are not always prominently placed. Extension question for fast finishers: 'How many assays are in this entry? What file types are listed?'"
-  - title: "Metadata & Community Standards"
+  - title: "Metadata & community standards"
     minutes: "25–40"
     principles: ["F2", "R1", "R1.3", "I1"]
     script: "\"Now let's look at the metadata. This is where most of the real FAIR work happens – and most of the real FAIR failures.\" \"ArrayExpress uses a standard called MAGE-TAB. There are two files: the IDF – Investigation Description Format – which covers study-level information like the title, the authors, the experimental design, protocols used. And the SDRF – Sample and Data Relationship Format – which is a spreadsheet listing every sample with its characteristics, and linking each sample to its raw data files. MAGE-TAB was originally defined for another platform called microarray, but is used also for RNAseq data in an adapted form called MINSEQE\" \"F2 says metadata should be rich. That means not just a title and a date, but: what organism, what tissue, what disease state, what treatment, what timepoints, what confounders did you record. This is also what makes the data findable – if someone searches ArrayExpress for 'synovial macrophage rheumatoid arthritis', they find this dataset because those terms are in the metadata.\" \"R1.3 is about community standards. Using MAGE-TAB isn't just good practice – it means your metadata in in a format that can be parsed by automated tools, ingested by downstream databases, and compared against other datasets from around the world. When everyone uses the same format, the whole field benefits.\" \"And I1:, ontologies and vocabularies can be scary. THey are effectively dictionaries of terms you can use to describe your data, where these terms are universally decided and used by a community. So, if you are using a Disease Ontology you can use one of its terms such as 'rheumatic disease' in the disease description field of your metadata. Because other people use this same ontology and ontology terms, you will be able to merge you dataset with theirs, without needing to query individual synonyms. This is an example of interoperability.\""
     slides:
-      - headline: "Metadata & Community Standards – F2, R1, I1"
+      - headline: "Metadata & community standards – F2, R1, I1"
         cards:
-          - title: "F2 | Rich Metadata"
+          - title: "F2 | Rich metadata"
             text: "Metadata includes information including who created the data, what it contains and how it was generated. Metadata are indexed in ArrayExpress, sometimes as keywords, so that humans and machines can find it."
-          - title: "R1 / R1.3 | Community Standards (MAGE-TAB / MINSEQE)"
+          - title: "R1 / R1.3 | Community standards (MAGE-TAB / MINSEQE)"
             text: "ArrayExpress uses a community standard called MAGE-TAB for study-level (IDF) and sample-level metadata (SDRF). These can be downloaded from the ArrayExpress record as spreadsheets."
-          - title: "I1 | Shared, Formal Vocabulary"
+          - title: "I1 | Shared, formal vocabulary"
             text: "Terms used to describe things such as tissue, disease, organism, cell type belong to community-supported, dictionaries or ontologies (e.g. EFO, OBI, UBERON). These commonly-used terms enable cross-dataset interoperability (merging) and machine-readable queries beyond free text."
       - headline: "Exercise (8 min)"
         intro: "Look at the metadata"
@@ -142,11 +142,11 @@ session:
     principles: ["R1.1", "R1.2"]
     script: "\"R1.1 is easy to overlook. It is used commonly to state how people can share, copy, adapt, or build upon your work, even for commercial purposes. CC0 waives all rights – it's the most open option. CC-BY requires attribution, and can also be adapted to control use. FAIR does allow controlled and closed access for ethical concerns. Some public repositories will support this. In these cases, the metadata are public, but the data is closed.\" \"R1.2 is about provenance – the full chain of custody of your data. Not only laboaratory processes but analysis to. Which reference genome did you align to? Which version of software did you run?\""
     slides:
-      - headline: "Licensing, Provenance & Reuse – R1.1 & R1.2"
+      - headline: "Licensing, provenance & reuse – R1.1 & R1.2"
         cards:
-          - title: "R1.1 – Clear Data Usage Licence"
+          - title: "R1.1 – clear data usage licence"
             text: "Data must be released with an explicit licence (e.g. CC0, CC-BY). This lets a researcher know how they can use the data, commonly around how they acknowledge its use. Your data submission will inherit the licence applied by the public repository."
-          - title: "R1.2 – Detailed Provenance"
+          - title: "R1.2 – detailed provenance"
             text: "Provenance records how data was generated: protocols used, software versions, reference genomes, processing steps. Without it, others cannot reproduce or critically evaluate your results."
         lines:
           - "Repository handles: F1, F3, F4, A1, A2 – assigning identifiers, indexing metadata, enabling download, preserving metadata even if the data is removed."
@@ -164,17 +164,17 @@ session:
           - text: "FAIRification should start at experimental design, not at submission – retrofitting is painful and often incomplete."
           - text: "For a discussion of all FAIR principles, look at the Galaxy training course used to build this workshop."
         prompt: "Starter resource: Galaxy RNAseq FAIR Tutorial | go-fair.org/fair-principles | ebi.ac.uk/biostudies/arrayexpress"
-  - title: "Building a FAIR Metadata Spreadsheet"
+  - title: "Building a FAIR metadata spreadsheet"
     minutes: "60–68"
     optional: true
     cut: "This is an add on. If there is time and desire to do so, engage the audience in building a spreadsheet to capture all RNAseq metadata during the course of the investigation."
     script: "\"This is the most practical part of the session. Everything we've talked about so far – the rich metadata, the controlled vocabulary, the batch information – all of that has to come from somewhere. It comes from a spreadsheet you fill in as you run your experiment.\" \"In ArrayExpress, that spreadsheet becomes the SDRF and the IDF.\" \"Let's walk through what might be in your spreadsheet. These have been compiled by a number of bioinformaticians who routinely analyse RNAseq data."
     tip: "This is an add on. If there is time and desire to do so, engage the audience in building a spreadsheet to capture all RNAseq metadata during the course of the investigation. This should start with the SDRF file and encourage people to consider anything they think is missing. The key insight participants should arrive at: most of the metadata cannot be retrospectively retrieved. Batch information, in particular, is often lost if not recorded at the bench."
     slides:
-      - headline: "Building a FAIR Metadata Spreadsheet"
+      - headline: "Building a FAIR metadata spreadsheet"
         intro: "Good FAIR practice starts at data collection – not at publication."
         cards:
-          - title: "★ Strongly Recommended Additions by Bioinformaticians"
+          - title: "★ Strongly recommended additions by bioinformaticians"
             items:
               - "Batch information: sample sequencing run, extraction date, operator"
               - "Biological replicates vs technical replicates"

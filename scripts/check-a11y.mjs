@@ -38,8 +38,10 @@ for (const path of pages) {
   await page.goto(BASE + path, { waitUntil: 'load' });
   const result = await new AxeBuilder({ page }).withTags(RULES).analyze();
   for (const v of result.violations) {
-    if (!found.has(v.id)) found.set(v.id, { impact: v.impact, help: v.help, url: v.helpUrl, pages: new Map() });
+    if (!found.has(v.id)) found.set(v.id, { impact: v.impact, help: v.help, url: v.helpUrl, pages: new Map(), elements: new Set() });
     found.get(v.id).pages.set(path, v.nodes.length);
+    // Which elements: the CSS selector axe gives for each, so they can be found in the templates
+    v.nodes.forEach((n) => found.get(v.id).elements.add(n.target.join(' ')));
   }
 }
 await browser.close();
@@ -54,7 +56,8 @@ if (!found.size) {
     const where = [...r.pages.entries()].map(([p, n]) => `${p} (${n})`);
     console.log(`  WARN [${r.impact}] ${id}: ${r.help}`);
     console.log(`       ${r.url}`);
-    console.log(`       on ${where.length} page(s): ${where.slice(0, 6).join(', ')}${where.length > 6 ? ', …' : ''}\n`);
+    console.log(`       on ${where.length} page(s): ${where.slice(0, 6).join(', ')}${where.length > 6 ? ', …' : ''}`);
+    console.log(`       elements: ${[...r.elements].slice(0, 5).join('  |  ')}\n`);
   }
 }
 // Report only, for now: never fails the pull request

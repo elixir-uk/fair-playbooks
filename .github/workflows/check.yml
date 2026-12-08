@@ -21,6 +21,10 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
 
+      # Reads the module, game and journey files directly; no build needed (see the script)
+      - name: Check the content
+        run: ruby scripts/check-content.rb
+
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "/fair-playbooks"
         env:

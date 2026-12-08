@@ -1,0 +1,25 @@
+# Names that keep their capital letter inside a title or headline.
+# One per line. Add a word here only if it is a name (a principle, a tool,
+# a place, a person, an organisation), never to let title case through.
+
+# The FAIR principles
+Findable
+Accessible
+Interoperable
+Reusable
+
+# Tools, resources and file types
+Cookbook
+GitHub
+REDCap
+RNAseq
+RNA-seq
+LEGO® Metadata for Reproducibility
+
+# Plurals of acronyms
+PhDs
+PIs
+
+# Named ideas the modules use as terms
+Tidy Data
+Minimum Viable FAIR

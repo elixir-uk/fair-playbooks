@@ -108,13 +108,14 @@ Every pull request runs [`.github/workflows/check.yml`](.github/workflows/check.
 
 | Script | What it checks |
 |---|---|
+| [`scripts/check-content.rb`](scripts/check-content.rb) | The source files: required fields, known status and choice values, step times as ranges that follow on and end at the duration, icons that exist, every slide image with alt text and a credit, every image file listed in its folder's `CREDITS.md`, no em dashes, middle dots or hyphens as dashes, and titles in sentence case (names that keep their capitals are listed in [`scripts/style-names.txt`](scripts/style-names.txt)) |
 | [`scripts/check-pages.rb`](scripts/check-pages.rb) | The built pages match the data they come from: every visit and news item in `_data` appears on the events page, the home page names every confirmed visit, module materials come before the intro text |
 | [`scripts/check-slides.mjs`](scripts/check-slides.mjs) | In a headless browser, every slide of every module fits (nothing past the footer line or the right edge), every image loads and no page has a script error |
 | [`scripts/check-downloads.mjs`](scripts/check-downloads.mjs) | Every module's PowerPoint, facilitator guide and handout download; the PowerPoint has every slide headline, the guide has every step and real Word headings, and both Word files carry the licence in the footer |
 
 Results are under the pull request's **Details** link, or in the **Actions** tab. Problems are listed as `FAIL` lines naming the module and slide or step.
 
-The checks compare the site with its own sources, never with a fixed list, so they keep working as content changes. When a slide can't be fixed yet, add it to [`scripts/slide-exceptions.json`](scripts/slide-exceptions.json) with a reason. It then shows as a warning, and the check tells you when the exception is no longer needed.
+The checks compare the site with its own sources, never with a fixed list, so they keep working as content changes. When a slide or a module can't be fixed yet, add it to [`scripts/slide-exceptions.json`](scripts/slide-exceptions.json) or [`scripts/content-exceptions.json`](scripts/content-exceptions.json) with a reason. It then shows as a warning, and the check tells you when the exception is no longer needed.
 
 ---
 

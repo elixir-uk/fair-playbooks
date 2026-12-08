@@ -1,5 +1,5 @@
 ---
-title: "Spot the Mess"
+title: "Spot the mess"
 summary: "Hand people a real messy spreadsheet and ask them to find everything wrong with it. Data Carpentry's classic exercise shows what 'not FAIR' looks like in practice, gets a few laughs and needs no theory."
 barrier: "\"It's dry admin, not 'real' research\""
 audience_label: "Students, PhDs, researchers – any size"

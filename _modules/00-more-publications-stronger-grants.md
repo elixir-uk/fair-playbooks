@@ -22,7 +22,7 @@ dataType: [n-a]
 intent: [motivate, hands-on-exercise, signpost]
 session:
   - title: "Exercise: two futures for your research"
-    minutes: 6
+    minutes: "0–6"
     slides:
       - headline: "Exercise: two futures for your research"
         task:
@@ -46,7 +46,7 @@ session:
           - "Could the dataset become a reference or benchmark?"
           - "Could others avoid repeating the same experiment?"
   - title: "Data is the core opportunity"
-    minutes: 2
+    minutes: "6–8"
     slides:
       - headline: "”Data is the core opportunity and value”"
         intro: "John-Arne Røttingen (Wellcome Trust CEO – 26th Feb 26)"
@@ -55,7 +55,7 @@ session:
           - "A more in-depth introduction to FAIR"
           - "Do an exercise to help you action what changes you can implement from today to increase the impact of your project."
   - title: "The four elements of reusable research"
-    minutes: 8
+    minutes: "8–16"
     slides:
       - headline: "What are FAIR principles?"
         cards:
@@ -121,7 +121,7 @@ session:
             - ["BMI", "Body mass index", "numeric", "Kg/m2", "15-50"]
             - ["Smoking", "Smoking behaviour", "categorical", "-", "Yes; No; Ex= ex-smoker"]
   - title: "FAIR – Findable"
-    minutes: 8
+    minutes: "16–24"
     principles: ["F1", "F2", "F3", "F4"]
     script: "Findable means metadata and data should be easy to find for both humans and computers. Findability isn’t just IT’s job – it starts with clinicians and wet-lab scientists at the point of data generation."
     slides:
@@ -163,7 +163,7 @@ session:
             items: ["[healthdatagateway.org](https://healthdatagateway.org/)", "National health data discovery portal (UK)", "Provides metadata catalogue of datasets from multiple organisations", "Makes datasets discoverable for research while respecting governance and access controls"]
         notes: "To make our data more findable, we need to follow FAIR principles. FAIRsharing helps by cataloguing community standards, databases, and policies, so we know how to describe our data consistently. Once our data are well described, portals like HDR UK Innovation Gateway provide the infrastructure to make them discoverable nationally and internationally, while also managing appropriate access controls. Together, these resources ensure our data don’t just sit on a server but can actually be found and reused by others."
   - title: "FAIR – Accessible"
-    minutes: 8
+    minutes: "24–32"
     principles: ["A1", "A1.1", "A1.2", "A2"]
     script: "Accessible means that data is stored in secure institutional systems rather than on personal drives or USB sticks. If data is kept on a USB stick and someone leaves, it becomes effectively inaccessible to the rest of the team. Accessibility also means that sensitive data is protected through controlled access, so only the right people can use it. And finally, everything must be governed by proper ethical approvals and oversight. So, accessibility isn’t about making data open to everyone – it’s about making sure it is safely stored and responsibly available to the people who need it."
     slides:
@@ -194,7 +194,7 @@ session:
           - "❌ Bad practice: Methods only outlined if research is published and very succinctly"
           - "⚠️ Research integrity"
   - title: "FAIR – Interoperable"
-    minutes: 5
+    minutes: "32–37"
     principles: ["I1", "I2", "I3"]
     script: "Interoperable means that data integrates smoothly across systems and studies. In practice, this means we use standard vocabularies – like ontologies, or reagent catalog IDs – so that everyone is speaking the same language. It also means storing data in standard formats, like CSV, instead of customised Excel files with colours that only make sense in one lab. Finally, interoperability requires that our metadata and data are structured in a way that systems can ‘talk’ to each other."
     tip: "Mention that OMOP refers to the standard database while SNOMED is the standard vocabulary (nomenclature within it)."
@@ -209,7 +209,7 @@ session:
         alt: "Examples of Ensembl stable IDs for genes, transcripts and proteins"
         credit: "Ensembl stable IDs"
   - title: "FAIR – Reusable"
-    minutes: 8
+    minutes: "37–45"
     principles: ["R1", "R1.1", "R1.2", "R1.3"]
     script: "Reusable means making sure that data continues to have value even after the original project is finished. For that to happen, both the data and the metadata need to be well described so that experiments can be replicated and combined with other studies. We also need detailed protocols, including any deviations, so others know exactly what was done. Reusability depends on consent that allows secondary use, otherwise the data may be locked away. And importantly, the documentation should be written so that someone outside the lab can understand it. In short, reusable data is data that remains useful far beyond its first purpose."
     slides:
@@ -239,7 +239,7 @@ session:
           - "✔️ Good practice: Consent forms explicitly include data sharing for future research (secondary use, anonymised)."
           - "❌ Bad practice: Consent only for the original study → years later, data may not legally be reused, even if scientifically valuable, unless special approvals through ethics boards which may take months/years to apply for."
   - title: "FAIR – why it matters"
-    minutes: 10
+    minutes: "45–55"
     script: "FAIR matters for clinicians and wet-lab scientists because it protects the value of both patient contributions and the work that goes into generating data. Without FAIR practices, data can easily be lost, locked away, or misunderstood, which means all that effort is wasted. FAIR also helps save time and reduce errors, not only in your own projects but for others who might work with the data later. And importantly, FAIR connects directly to data legacy. When data is made FAIR, it doesn’t just serve its original purpose – it remains useful long after the project ends. That means your data can still be found, cited, and built upon years down the line, creating a lasting scientific record that others can trust and reuse."
     slides:
       - headline: "FAIR – why it matters"
@@ -298,7 +298,7 @@ session:
         notes: "You are probably thinking ”I do not have time and all I am assessed on are publications and securing competitive funding”. However: better structured data → faster analysis, fewer reviewer challenges. Reproducibility → fewer major revisions. Data availability → eligibility for higher-tier journals. Funders increasingly assess data reuse potential, data management maturity and interoperability. FAIR enables meta-analysis, external validation, integration with platforms such as HDR-UK Gateway. No more re-cleaning data, lost variables/unclear definitions and risk of knowledge loss with staff leaving."
       - headline: "FAIR is not extra work – it is the work that saves you time, strengthens your papers, and improves your chances of funding."
   - title: "Turning FAIR into action"
-    minutes: 5
+    minutes: "55–60"
     checkpoint: true
     slides:
       - headline: "Turning FAIR into action"

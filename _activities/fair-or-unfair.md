@@ -1,6 +1,6 @@
 ---
-title: "FAIR or Unfair?"
-summary: "Show a data-sharing scenario, the whole room votes FAIR or Unfair, then you reveal the answer and why. It makes an abstract idea concrete in about 90 seconds a card, and the 'obvious' answers often start the best arguments."
+title: "FAIR or unfair?"
+summary: "Show a data-sharing scenario, the whole room votes FAIR or unfair, then you reveal the answer and why. It makes an abstract idea concrete in about 90 seconds a card, and the 'obvious' answers often start the best arguments."
 barrier: "\"FAIR is abstract\" – I can't picture what it means"
 audience_label: "Students, researchers, mixed groups – works well in a lecture hall"
 group_size: "Whole room (any size)"
@@ -52,7 +52,7 @@ Add two or three scenarios from your own discipline or institution, such as a re
 
 <div class="print-sheet">
 <div class="sheet-kicker">Scenario cards – project or print &amp; hold up</div>
-<h3>FAIR or Unfair?</h3>
+<h3>FAIR or unfair?</h3>
 <style>
   .vote-deck { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; }
   .vote-card { border:1.5px solid var(--border-strong); border-radius:10px; padding:0.8rem 0.9rem; }
@@ -88,7 +88,7 @@ Add two or three scenarios from your own discipline or institution, such as a re
 
 <div class="print-sheet stand-sign">
 <div class="sheet-kicker">Stand sign – print A4 or A3</div>
-<h3>FAIR or Unfair?</h3>
+<h3>FAIR or unfair?</h3>
 <p class="sign-sub">Is this a good way to share research data? You decide.</p>
 <ol>
 <li>Read the card.</li>

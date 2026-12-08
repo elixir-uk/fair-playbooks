@@ -45,7 +45,7 @@ session:
     minutes: "0–10"
     principles: ["F", "A", "I", "R"]
     script: "Welcome. Today we'll look at a real, published dataset and see how FAIR works in practice: actual files, accession numbers and metadata. FAIR stands for Findable, Accessible, Interoperable and Reusable. The principles were published in 2016 as a framework for making research outputs useful to people and to machines. One thing to keep in mind throughout this session: depositing your data does a lot of this for you. A repository gives you a permanent web address and makes your data downloadable. Depending on the repository, it can't write good descriptions of your data for you, and it can't make you use the right metadata terms, but the repository we'll look at has a curation team enabling both of these. We'll cover ten of the fifteen principles in the interest of time, but the Galaxy training this session is built from covers all fifteen, and the link is in your handout."
-    tip: "If the group hasn't met FAIR before, spend two extra minutes on the letters and ask what they think each means before you explain. If they are experienced RDM practitioners, move quickly and give the time to the exercises. This module assumes people have done What is FAIR? or know the principles already."
+    tip: "If the group hasn't met FAIR before, spend two extra minutes on the letters and ask what they think each means before you explain. If they are experienced RDM practitioners, move quickly and give the time to the exercises. This module assumes people have done What is FAIR data, and why do I need it? or know the principles already."
     slides:
       - headline: "Deposit it, and you're partly done"
         cards:
@@ -241,11 +241,11 @@ session:
 
 ## The situation
 
-Run this module with researchers whose data type has a well-established public repository: sequencing, proteomics, metabolomics, structures. Researchers often think of deposition as an admin step at the end of a project, and often do not understand how much of FAIR the repository already handles for them.
+This module is for researchers whose data type has a well-established public repository: sequencing, proteomics, metabolomics, structures. Researchers often think of deposition as an admin step at the end of a project, and often do not understand how much of FAIR the repository already handles for them.
 
 The session follows one published RNA-seq dataset in [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) from the paper to the metadata files. It uses RNA-seq as the example; you don't need to teach an RNA-seq workflow, and the same structure applies to other data types with a community repository. We use RNA-seq because it is a popular data type shared across life science research domains.
 
-This module assumes people know what FAIR is. If they don't, run [What is FAIR?](../00-what-is-fair/) first. For data with no community repository, use [When there is no community standard or repository](../03-no-standards/) instead.
+This module assumes people know what FAIR is. If they don't, run [What is FAIR data, and why do I need it?](../00-what-is-fair/) first. For data with no community repository, use [When there is no community standard or repository](../03-no-standards/) instead.
 
 ## The decision
 

@@ -140,7 +140,7 @@ session:
 
 ## The situation
 
-Run this module with researchers who already have data that isn't as FAIR as it should be, and feel it is too late to do anything about it. They usually fit one of three cases:
+This module is for researchers who already have data that isn't as FAIR as it should be, and feel it is too late to do anything about it. They usually fit one of three cases:
 
 | Use case | What they say | Realistic goal |
 |---|---|---|
@@ -150,7 +150,7 @@ Run this module with researchers who already have data that isn't as FAIR as it 
 
 Typical rooms: postdocs wrapping up, PhD students near submission, PIs with legacy data, data stewards inheriting other people's datasets. Mixed rooms are fine; see [What goes wrong](#what-goes-wrong).
 
-This module does not explain what FAIR is. If your audience needs that first, run [What is FAIR?](../00-what-is-fair/) before it.
+This module does not explain what FAIR is. If your audience needs that first, run [What is FAIR data, and why do I need it?](../00-what-is-fair/) before it.
 
 ## The decision
 
@@ -229,11 +229,11 @@ Fill these in before you run the session. If you have set up your [institution p
 | **F3** metadata names the data | Connect your metadata to your data so people can find both. | Required. Link metadata and data to each other. | <span class="repo-slot" data-profile-repo>[ your repository team ]</span> |
 | **F4** searchable | Let people search for your data. | Required. If the data must sit somewhere unsearchable, add a metadata-only record in a searchable repository that points to it. | <span class="repo-slot" data-profile-repo>[ your repository team ]</span> |
 | **A1.1** open protocol | Make sure people can see, and potentially reuse, your data. | If a proprietary format is unavoidable, share it anyway and make the metadata, or a sample, open. | <span class="repo-slot" data-profile-help="it">[ IT or research computing ]</span> |
-| **A1.2** access control | If your data needs to be restricted, protect it. | Protect the data where law or ethics require it. If you can't, don't share it. | <span class="repo-slot" data-profile-help="ethics">[ ethics or legal office ]</span> |
+| **A1.2** login where needed | If your data needs to be restricted, protect it. | Protect the data where law or ethics require it. If you can't, don't share it. | <span class="repo-slot" data-profile-help="ethics">[ ethics or legal office ]</span> |
 | **A2** metadata outlives data | Make sure people know what you shared, even if they can't access it now. | Keep at least a minimal open description of what the dataset contained. | <span class="repo-slot" data-profile-repo>[ your repository team ]</span> |
 | **I1** formal language | Not yet defined by the module leads. | Not yet defined by the module leads. | <span class="repo-slot" data-profile-team>[ research data support ]</span> |
 | **I2** FAIR vocabularies | Make your data easier to understand, compare and combine with other datasets. | Define the terms you used, so others can map them to standard terms later. Batch-map with [Zooma](https://www.ebi.ac.uk/spot/zooma/) if time allows. | <span class="repo-slot" data-profile-team>[ research data support ]</span> |
-| **I3** qualified references | Make sure people can find the related material they need to understand or use your data. | If you share several items, or they relate to existing resources, link them. | <span class="repo-slot" data-profile-team>[ research data support ]</span> |
+| **I3** links to other data | Make sure people can find the related material they need to understand or use your data. | If you share several items, or they relate to existing resources, link them. | <span class="repo-slot" data-profile-team>[ research data support ]</span> |
 | **R1.1** licence | Tell people when and how they may reuse your data. | Required. Choose one and name it. | <span class="repo-slot" data-profile-help="licensing">[ library scholarly communications ]</span> |
 | **R1.2** provenance | Make your data understandable, including by your future self: how you made it and what it means. | At the very least, record technique, sample type and how it was processed. If even that is unrecoverable, consider not sharing. | <span class="repo-slot" data-profile-team>[ research data support ]</span> |
 | **R1.3** community standards | Make your data easier to understand and compatible with other datasets. | Define your terms. A full standard is rarely realistic late in a project; fill only the basic fields. | <span class="repo-slot" data-profile-team>[ research data support ]</span> |

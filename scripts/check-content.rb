@@ -101,7 +101,7 @@ def problem(file, rule, message)
 end
 
 # Phrases that mark a note to ourselves rather than content for readers
-TODO_NOTES = /\b(to be confirmed|to confirm|provisional|TBC|TBD|placeholder|will be drafted|when drafted|TODO)\b/i
+TODO_NOTES = /\b(to be confirmed|to confirm|provisional|TBC|TBD|placeholder|will be drafted|when drafted|not yet defined|TODO)\b/i
 
 # ── Rules from the site's own files ──────────────────────────────────────
 
@@ -195,6 +195,17 @@ Dir['_modules/*.md'].each do |f|
     codes.each do |code|
       fail!(f, "step #{i + 1}: no FAIR principle `#{code}` in _data/fair_principles.yml") unless known_principles.include?(code)
     end
+  end
+end
+
+# FAIR tables in a module's text ("| **F1** persistent identifier |") use the
+# same short label as _data/fair_principles.yml, so the site says one thing
+principle_labels = YAML.safe_load(File.read('_data/fair_principles.yml')).transform_values { |v| v['label'] }
+Dir['_modules/*.md'].each do |f|
+  _, body = read_content(f)
+  body.scan(/^\| \*\*([A-Z][0-9.]*)\*\* ([^|]+?) \|/).each do |code, label|
+    want = principle_labels[code]
+    fail!(f, "FAIR table: #{code} is labelled \"#{label}\"; _data/fair_principles.yml says \"#{want}\"") if want && label != want
   end
 end
 

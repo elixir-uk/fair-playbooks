@@ -8,7 +8,9 @@
 #                      every file in assets/images is listed in its folder's
 #                      CREDITS.md
 #   3. House style   – no em dashes, middle dots or hyphens used as dashes, and
-#                      titles and headlines in sentence case
+#                      titles and headlines in sentence case. Warnings only:
+#                      a reviewer can fix style, and a contributor shouldn't
+#                      see a failed check over a capital letter
 #
 # The rules come from the site's own files (choices, statuses, icons, credits)
 # or are written out below, so anyone can see why something failed.
@@ -52,12 +54,12 @@ def strings(node, path = [])
   end
 end
 
-# Typography rules, applied to any text
+# Typography rules, applied to any text. Warnings, not failures (see the top).
 def style(file, where, text)
-  fail!(file, "#{where}: em dash (—); use a spaced en dash ( – )") if text.include?('—')
-  fail!(file, "#{where}: middle dot (·); use a line break or a dash") if text.include?('·')
+  $warnings << "#{file}: #{where}: em dash (—); use a spaced en dash ( – )" if text.include?('—')
+  $warnings << "#{file}: #{where}: middle dot (·); use a line break or a dash" if text.include?('·')
   # A hyphen with a space on both sides is being used as a dash
-  fail!(file, "#{where}: hyphen used as a dash ( - ); use a spaced en dash ( – )") if text =~ /\S - \S/
+  $warnings << "#{file}: #{where}: hyphen used as a dash ( - ); use a spaced en dash ( – )" if text =~ /\S - \S/
   # Notes to ourselves belong in GitHub issues, not on the site. A warning,
   # not a failure: the words can also appear for good reasons.
   if (note = text[TODO_NOTES])
@@ -288,7 +290,7 @@ files.each do |f|
   titles.each do |where, t|
     next unless t.is_a?(String)
     bad = capitalised_words(t, names)
-    fail!(f, "#{where} \"#{t}\" is in title case (#{bad.join(', ')}). Use sentence case, or add a name to scripts/style-names.txt") if bad.any?
+    $warnings << "#{f}: #{where} \"#{t}\" is in title case (#{bad.join(', ')}). Use sentence case, or add a name to scripts/style-names.txt" if bad.any?
   end
 end
 

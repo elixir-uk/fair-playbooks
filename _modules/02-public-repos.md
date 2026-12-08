@@ -221,7 +221,7 @@ session:
             principles: ["F2", "I1", "R1", "R1.1", "R1.2", "R1.3"]
           - title: "Nobody checks this for you"
             text: "Whether someone else can understand and use the data itself"
-        prompt: "The principles got the dataset found and opened. \"Could you reuse this?\" is where you found out whether it was usable."
+        prompt: "The principles got the dataset found and opened. “Could you reuse this?” is where you found out whether it was usable."
       - headline: "Key takeaways"
         numbered: true
         cards:

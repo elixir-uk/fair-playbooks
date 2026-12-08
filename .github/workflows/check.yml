@@ -34,6 +34,10 @@ jobs:
       - name: Check the built pages
         run: ruby scripts/check-pages.rb
 
+      # Every link and file path inside the site leads somewhere (see the script)
+      - name: Check the links inside the site
+        run: ruby scripts/check-links.rb /fair-playbooks
+
       # Opens the slides and module pages in a headless browser (see the scripts)
       - name: Check the slides and the downloads
         run: |

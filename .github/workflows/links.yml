@@ -1,0 +1,50 @@
+# Weekly report on links to other websites.
+#
+# Builds the site and tries every link that leads off it. It never fails:
+# other sites go down, move or block robots for reasons outside our control,
+# so this is a list to look through, not a gate. Read it in the Actions tab:
+# open the latest "Link report" run and see its summary.
+#
+# Links inside the site are checked on every pull request instead
+# (scripts/check-links.rb in check.yml).
+name: Link report
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays, early morning (UTC)
+  workflow_dispatch:       # or run it by hand: Actions → Link report → Run workflow
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build with Jekyll
+        run: bundle exec jekyll build --baseurl "/fair-playbooks"
+        env:
+          JEKYLL_ENV: production
+
+      - name: Try every link to another website
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # Only http and https links; the site's own pages are left to check-links.rb.
+          # Relative links are resolved against the live site address and then
+          # excluded, so only other websites are tried.
+          args: >-
+            --no-progress
+            --scheme https --scheme http
+            --base https://sitjart.github.io/fair-playbooks/
+            --exclude '^https?://(sitjart|elixir-uk)\.github\.io'
+            --max-retries 2
+            '_site/**/*.html'
+          fail: false
+          jobSummary: true

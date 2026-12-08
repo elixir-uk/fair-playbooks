@@ -165,6 +165,37 @@ Dir['_modules/*.md'].each do |f|
   end
 end
 
+# ── 1b. Cross-references ─────────────────────────────────────────────────
+# Journeys and prerequisites name modules by file name. If a module is renamed
+# or removed, they must change too, or a journey quietly loses a step.
+
+module_names = Dir['_modules/*.md'].map { |m| File.basename(m, '.md') }
+Dir['_modules/*.md'].each do |f|
+  fm, = read_content(f)
+  Array(fm['prerequisites']).each do |pre|
+    fail!(f, "prerequisite `#{pre}` is not a module in _modules/") unless module_names.include?(pre)
+  end
+end
+Dir['_journeys/*.md'].each do |f|
+  fm, = read_content(f)
+  steps = Array(fm['journey_path'])
+  fail!(f, 'has no modules in `journey_path`') if steps.empty?
+  steps.each do |st|
+    fail!(f, "`module: #{st['module']}` is not a module in _modules/") unless module_names.include?(st['module'])
+  end
+end
+
+# Games use the same choices as modules for the session builder
+Dir['_activities/*.md'].each do |f|
+  fm, = read_content(f)
+  choices.each do |field, options|
+    known = options.map { |o| o['value'] }
+    Array(fm[field]).each do |v|
+      fail!(f, "`#{field}: #{v}` is not in _data/choices.yml") unless known.include?(v) || v == 'n-a'
+    end
+  end
+end
+
 # ── 2. Images ────────────────────────────────────────────────────────────
 
 Dir['_modules/*.md'].each do |f|

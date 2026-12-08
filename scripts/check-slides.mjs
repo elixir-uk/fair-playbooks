@@ -4,6 +4,7 @@
 // through each slide and reports:
 //   - content that runs past the footer line or the right edge of the slide
 //   - images that don't load
+//   - links too faint to read on the box behind them (contrast under 4.5:1)
 //   - script errors on the page
 //
 // Run it against a server that serves the built site (_site):
@@ -60,6 +61,7 @@ for (const id of modules) {
     report(id, slide.headline, 'bottom', slide.pastBottom, `${where}: runs ${slide.pastBottom}px past the footer line`);
     report(id, slide.headline, 'right', slide.pastRight, `${where}: runs ${slide.pastRight}px past the right edge`);
     for (const src of slide.brokenImages) failures.push(`${where}: image does not load – ${src}`);
+    for (const l of slide.faintLinks) failures.push(`${where}: link too faint to read – ${l}`);
   }
   for (const e of scriptErrors) failures.push(`${id}: script error – ${e}`);
   console.log(`  checked ${id} (${total} slides)`);
@@ -84,6 +86,25 @@ console.log('\nAll slides fit.');
 
 // Runs inside the page: show slide i and measure how far its content reaches
 async function measureSlide(i) {
+  // Colour helpers (inside, because this function runs in the page)
+  const colourOf = (el, prop) => getComputedStyle(el)[prop].match(/[\d.]+/g).map(Number);
+  // The first solid background behind an element, walking outwards
+  const backgroundOf = (el) => {
+    for (let e = el; e; e = e.parentElement) {
+      const c = colourOf(e, 'backgroundColor');
+      if (c.length < 4 || c[3] > 0.5) return c.slice(0, 3);
+    }
+    return [255, 255, 255];
+  };
+  const luminance = ([r, g, b]) => {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const contrast = (a, b) => {
+    const [hi, lo] = [luminance(a.slice(0, 3)), luminance(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+
   Reveal.slide(i);
   // Let the browser lay the slide out before measuring (two frames)
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -112,7 +133,17 @@ async function measureSlide(i) {
     pastRight = Math.max(pastRight, r.right - box.right);
   }
 
+  // Links must stand out from the box they sit on: WCAG asks for 4.5:1 for text.
+  // (axe often can't judge this on our rounded, layered boxes, so we measure it here.)
+  const faintLinks = [];
+  for (const a of slide.querySelectorAll('a')) {
+    if (a.closest('aside.notes') || !a.getClientRects().length) continue;
+    const ratio = contrast(colourOf(a, 'color'), backgroundOf(a));
+    if (ratio < 4.5) faintLinks.push(`"${a.textContent.trim().slice(0, 40)}" (${ratio.toFixed(1)}:1)`);
+  }
+
   return {
+    faintLinks,
     headline: ((slide.querySelector('h1, h2') || {}).textContent || '').trim().slice(0, 70),
     pastBottom: Math.round(pastBottom),
     pastRight: Math.round(pastRight),

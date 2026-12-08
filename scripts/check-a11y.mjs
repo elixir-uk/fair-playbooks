@@ -50,10 +50,7 @@ for (const path of pages) {
       where = `${path}#/${i} (slide ${i + 1})`;
     }
     const result = await new AxeBuilder({ page }).withTags(RULES).analyze();
-    // axe can't always decide colour contrast (over rounded boxes, gradients, images)
-    // and files it as "needs review" rather than a problem; report those too
-    const unsure = result.incomplete.filter((v) => v.id === 'color-contrast').map((v) => ({ ...v, id: 'color-contrast (needs a look)' }));
-    for (const v of [...result.violations, ...unsure]) {
+    for (const v of result.violations) {
       if (!found.has(v.id)) found.set(v.id, { impact: v.impact, help: v.help, url: v.helpUrl, pages: new Map(), elements: new Set() });
       found.get(v.id).pages.set(where, v.nodes.length);
       // Which elements: the CSS selector axe gives for each, so they can be found in the templates

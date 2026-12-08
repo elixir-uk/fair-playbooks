@@ -119,5 +119,5 @@ function decode(s) {
 
 // Compare text without caring about spacing, which the files are free to change
 function normalise(s) {
-  return String(s).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, '');
+  return String(s).replace(/\[([^\]]+)\]\((?:[^()\s]|\([^()\s]*\))+\)/g, '$1').replace(/\s+/g, '');
 }

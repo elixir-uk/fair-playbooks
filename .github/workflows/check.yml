@@ -39,17 +39,18 @@ jobs:
         run: ruby scripts/check-links.rb /fair-playbooks
 
       # Opens the slides and module pages in a headless browser (see the scripts)
-      - name: Check the slides and the downloads
+      - name: Check the slides, downloads and accessibility
         run: |
           mkdir -p /tmp/serve && ln -s "$PWD/_site" /tmp/serve/fair-playbooks
           (cd /tmp/serve && python3 -m http.server 4000 >/dev/null 2>&1 &)
           # Wait until the server answers, rather than hoping it has started
           for i in $(seq 1 30); do curl -sf http://localhost:4000/fair-playbooks/ >/dev/null && break; sleep 1; done
           curl -sf http://localhost:4000/fair-playbooks/ >/dev/null || { echo "Local server did not start"; exit 1; }
-          npm install --no-save --no-audit --no-fund playwright@1.49.1
+          npm install --no-save --no-audit --no-fund playwright@1.49.1 @axe-core/playwright@4.10.2
           npx playwright install --with-deps chromium
           node scripts/check-slides.mjs http://localhost:4000/fair-playbooks
           node scripts/check-downloads.mjs http://localhost:4000/fair-playbooks
+          node scripts/check-a11y.mjs http://localhost:4000/fair-playbooks
 
       - uses: actions/upload-artifact@v4
         if: always()

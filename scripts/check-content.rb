@@ -70,7 +70,7 @@ end
 # sentence or part), acronyms (all capitals), words with a digit, and names
 # from scripts/style-names.txt (a name can be several words).
 def capitalised_words(title, names)
-  text = title.gsub(/\[([^\]]*)\]\([^)]*\)/, '\1')
+  text = title.gsub(/\[([^\]]*)\]\((?:[^()\s]|\([^()\s]*\))*\)/, '\1')
   names.select { |n| n.include?(' ') }.each { |phrase| text = text.gsub(phrase, '') }
   found = []
   start = true
@@ -207,6 +207,14 @@ Dir['_modules/*.md'].each do |f|
     fail!(f, "#{where}: image has no `alt` text") if img['alt'].to_s.strip.empty?
     fail!(f, "#{where}: image has no `credit`") if img['credit'].to_s.strip.empty?
   end
+end
+
+# Big images make slides and pages slow, above all on a phone or a venue's
+# wifi. A warning, so someone can choose to keep a large one on purpose.
+MAX_IMAGE_KB = 400
+Dir['assets/**/*.{jpg,jpeg,png,gif,webp,svg}'].reject { |f| f.include?('/vendor/') }.each do |img|
+  kb = File.size(img) / 1024
+  $warnings << "#{img}: #{kb} KB; compress or resize it below #{MAX_IMAGE_KB} KB" if kb > MAX_IMAGE_KB
 end
 
 Dir['assets/images/*/'].each do |dir|

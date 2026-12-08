@@ -1,7 +1,7 @@
 # The Turing Way illustrations
 
 Illustrations by Scriberia for The Turing Way community, reused unchanged under
-the CC-BY 4.0 licence. Always show the citation below with the image.
+the CC-BY 4.0 licence (recompressed so they load faster). Always show the citation below with the image.
 
 Source: https://doi.org/10.5281/zenodo.3332807 – https://book.the-turing-way.org
 

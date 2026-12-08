@@ -71,7 +71,8 @@
 
   // Parse an HTML fragment and fill institution slots, using the same logic as the page.
   function parse(html, p) {
-    html = String(html || '').replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
+    // Same pattern as _plugins/slide_links.rb: the address may contain one pair of brackets (DOIs)
+    html = String(html || '').replace(/\[([^\]\n]+)\]\((https?:\/\/(?:[^()\s]|\([^()\s]*\))+)\)/g, '<a href="$2">$1</a>');
     var doc = new DOMParser().parseFromString('<div id="root">' + html + '</div>', 'text/html');
     if (window.FairProfile && window.FairProfile.fillSlots) window.FairProfile.fillSlots(doc, p);
     return doc.getElementById('root');

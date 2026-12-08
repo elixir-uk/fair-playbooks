@@ -59,7 +59,7 @@
 
     .s-wrap { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0.6em 1.6em 0 1.6em; }
     .s-grid { display: grid; grid-template-columns: 1fr; gap: 1.2em; align-items: center; }
-    .s-grid.two { grid-template-columns: 0.8fr 1.3fr; gap: 1em; }
+    .s-grid.two { grid-template-columns: 1fr 1fr; gap: 1em; }
     .s-grid.two .s-head { font-size: 1.7em; }
     .s-head { font-family: var(--display); font-weight: 900; font-size: 2.1em; line-height: 1.04; letter-spacing: -0.025em; color: var(--ink); margin: 0 0 0.45em; max-width: 13em; text-transform: none; }
     .s-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45em; }
@@ -154,6 +154,7 @@
     .reveal .progress { color: var(--accent); height:5px; }
     .reveal .controls { color: var(--accent); }
     .reveal .slide-number { background: var(--ink); font-family: var(--pixel); font-size: 10px; padding: 6px 8px; }
+    .reveal .slide-number a { display: inline-block; min-width: 24px; min-height: 24px; line-height: 24px; text-align: center; }
 
     .bar { position:fixed; top:0; left:0; right:0; z-index:40; background:var(--ink); color:#fff; font:12px/1.5 var(--mono); padding:0.35rem 1rem; text-align:center; }
     /* The bar shows on the title slide, then gets out of the way while presenting.

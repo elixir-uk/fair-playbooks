@@ -115,6 +115,15 @@
     return n && n.length >= 2 ? (+n[1] - +n[0]) : (n ? +n[0] : null);
   }
 
+  // Labels for the FAIR principle codes, from _data/fair_principles.yml (set when a download starts)
+  var PRINCIPLES = {};
+  // A card can list principle codes; they show as "F1 persistent identifier", after any items
+  function withPrinciples(c) {
+    if (!c.principles) return c;
+    var named = c.principles.map(function (code) { return '<strong>' + code + '</strong> ' + ((PRINCIPLES[code] || {}).label || ''); });
+    return Object.assign({}, c, { items: (c.items || []).concat(named) });
+  }
+
   // What the ROOM sees for a step: its `slide:` block, falling back to
   // title / points / exercise for modules that don't have one yet.
   function slideOf(st, blk, first) {
@@ -137,7 +146,7 @@
     return {
       headline: sl.headline || st.title,
       intro: sl.intro || '',
-      cards: sl.cards || null,
+      cards: sl.cards ? sl.cards.map(withPrinciples) : null,
       numbered: !!sl.numbered,
       lines: lines,
       prompt: prompt,
@@ -302,6 +311,13 @@
           if (credit) {
             s.addText(linkRuns(credit, p, {}), { x: boxX, y: boxY + h + 0.05, w: boxW, h: 0.45, fontFace: FONT, fontSize: 9, color: DEFAULT.muted, valign: 'top' });
           }
+        }
+        // The step's FAIR principles, in small type above the footer, as on the live slides
+        if (st.principles && st.principles.length) {
+          s.addText('FAIR: ' + st.principles.map(function (code) {
+            var label = (PRINCIPLES[code] || {}).label || code;
+            return code.length > 1 ? code + ' ' + label : label;
+          }).join(' – '), { x: 0.7, y: 6.65, w: 11.9, h: 0.3, fontFace: FONT, fontSize: 10, color: DEFAULT.muted });
         }
         footer(s);
         var notes = [];
@@ -626,6 +642,7 @@
     var kind = btn.getAttribute('data-download');
     var d = moduleData();
     if (!d || !BUILDERS[kind]) return;
+    PRINCIPLES = d.principles || {};
     e.preventDefault();
     if (btn.getAttribute('aria-busy') === 'true') return;
     btn.setAttribute('aria-busy', 'true');

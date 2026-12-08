@@ -185,6 +185,19 @@ Dir['_journeys/*.md'].each do |f|
   end
 end
 
+# Principle codes on steps must be ones _data/fair_principles.yml describes
+known_principles = YAML.safe_load(File.read('_data/fair_principles.yml')).keys
+Dir['_modules/*.md'].each do |f|
+  fm, = read_content(f)
+  (fm['session'] || []).each_with_index do |st, i|
+    codes = Array(st['principles'])
+    (st['slides'] || [st['slide']].compact).each { |sl| Array(sl['cards']).each { |c| codes += Array(c['principles']) } }
+    codes.each do |code|
+      fail!(f, "step #{i + 1}: no FAIR principle `#{code}` in _data/fair_principles.yml") unless known_principles.include?(code)
+    end
+  end
+end
+
 # Games use the same choices as modules for the session builder
 Dir['_activities/*.md'].each do |f|
   fm, = read_content(f)

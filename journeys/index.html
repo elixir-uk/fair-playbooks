@@ -17,7 +17,7 @@ permalink: /journeys/
     {%- endif -%}{%- endfor -%}
   {%- endfor -%}
   <a href="{{ journey.url | relative_url }}" class="card world-card">
-    <span class="eyebrow">Journey {{ forloop.index }}</span>
+    <div class="module-number"><span class="pixel-icon" data-pixel-icon="journey" title="Journey"></span></div>
     <strong class="card-title">{{ journey.title }}</strong>
     <span class="card-meta">{{ journey.scenario }}</span>
     <span class="module-meta">{{ journey.journey_path.size }} modules – {{ total }} min</span>

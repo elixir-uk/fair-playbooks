@@ -21,6 +21,10 @@
       <section data-background-color="#ffffff">
         <div class="dots"></div>
         <div class="s-hud">Step <b>{{ include.n }}/{{ include.total }}</b></div>
+        {%- if step.principles and step.principles.size > 0 %}
+        {%- comment %} The FAIR principles this step covers, in small type above the footer line. Labels and wording come from _data/fair_principles.yml {% endcomment %}
+        <p class="s-fair">FAIR: {% for code in step.principles %}{% assign pr = site.data.fair_principles[code] %}<span title="{{ code }}: {{ pr.wording | default: pr.label }}">{% if code.size > 1 %}<b>{{ code }}</b> {% endif %}{{ pr.label | default: code }}</span>{% unless forloop.last %} – {% endunless %}{% endfor %}</p>
+        {%- endif %}
         <div class="s-wrap{% if sl.table or sl.cards %} has-table{% endif %}">
           <div class="s-grid{% if s_img or sl.icon %} two{% endif %}">
             <div>
@@ -42,6 +46,7 @@
                   {%- if c.title %}<p class="s-card-title">{{ c.title }}</p>{% endif %}
                   {%- if c.text %}<p class="s-card-text">{{ c.text | slide_links }}</p>{% endif %}
                   {%- if c.items %}<ul class="s-card-items">{% for it in c.items %}<li>{{ it | slide_links }}</li>{% endfor %}</ul>{% endif %}
+                  {%- if c.principles %}<ul class="s-card-items">{% for code in c.principles %}{% assign pr = site.data.fair_principles[code] %}<li><b>{{ code }}</b> {{ pr.label }}</li>{% endfor %}</ul>{% endif %}
                   {%- if c.table %}
                   <table class="s-table s-card-table">
                     <thead><tr>{% for h in c.table.head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
@@ -102,6 +107,10 @@
       <section data-background-color="#ffffff">
         <div class="dots"></div>
         <div class="s-hud">Step <b>{{ include.n }}/{{ include.total }}</b></div>
+        {%- if step.principles and step.principles.size > 0 %}
+        {%- comment %} The FAIR principles this step covers, in small type above the footer line. Labels and wording come from _data/fair_principles.yml {% endcomment %}
+        <p class="s-fair">FAIR: {% for code in step.principles %}{% assign pr = site.data.fair_principles[code] %}<span title="{{ code }}: {{ pr.wording | default: pr.label }}">{% if code.size > 1 %}<b>{{ code }}</b> {% endif %}{{ pr.label | default: code }}</span>{% unless forloop.last %} – {% endunless %}{% endfor %}</p>
+        {%- endif %}
         <div class="s-wrap">
           <h2 class="s-head">{{ sl.answers.headline | default: 'Answers' }}</h2>
           <ul class="s-lines answers">{% for a in sl.answers.lines %}<li>{{ a | slide_links }}</li>{% endfor %}</ul>

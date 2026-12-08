@@ -129,10 +129,6 @@ session:
         lines:
           - "Findable = Data should be easy to find for both humans and computers"
         prompt: "Is making data \"findable\" just IT’s job?"
-        image:
-          src: "/assets/images/biomedasa/placeholder-stock.svg"
-          alt: "Placeholder: the original used a stock photo of a person pointing at the camera"
-          credit: "Image to come: the original slide used a stock photo"
       - headline: "FAIR – Findable"
         intro: "What key steps can you take?"
         lines:
@@ -285,7 +281,7 @@ session:
         image:
           src: "/assets/images/biomedasa/pkpd-fair-sources.jpg"
           alt: "Infographic: FAIR sources for PK/PD modelling, showing anatomical, physiological, biochemical, drug-specific and clinical data feeding a PBPK model and then a PK/PD model"
-          credit: "Source to confirm"
+          credit: "BIOMEDASA"
       - headline: "FAIR – why does it matter to YOU?"
         intro: "FAIR makes your data work harder for you"
         lines:

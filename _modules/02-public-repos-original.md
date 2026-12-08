@@ -49,7 +49,7 @@ session:
             - ["25–40 min", "Metadata", "F2, R1, I1 + Exercises on standards"]
             - ["40–50 min", "Reuse & License", "R1.1, R1.2 + Metadata spreadsheet"]
             - ["50–60 min", "Wrap-Up", "Failings, open questions & discussion"]
-      - headline: "The FAIR Principles"
+      - headline: "The FAIR principles"
         intro: "In this workshop, we focus on 7 of the 15 FAIR principles (highlighted)"
         cards:
           - title: "F – Findable"

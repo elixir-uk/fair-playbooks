@@ -1,0 +1,9 @@
+[
+  {
+    "module": "02-public-repos-original",
+    "headline": "The FAIR principles",
+    "problem": "bottom",
+    "reason": "The Accessible card runs a few pixels into the footer line. This is the original version of Module 2, kept while the A/B decision is open; fix the text when that is decided.",
+    "issue": "https://github.com/elixir-uk/fair-playbooks/issues/1"
+  }
+]

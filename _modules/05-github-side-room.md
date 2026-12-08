@@ -2,7 +2,7 @@
 title: "FAIRification of GitHub repositories"
 number: 5
 status: outline   # see _data/statuses.yml
-summary: "How to make code and analytical pipelines shared on GitHub FAIR as well as open. Covers the minimum-viable checklist (licence, README, citation, archived release) and the aspirational best-practice layer (containers, workflow standards, machine-readable metadata)."
+summary: "How to make code and analytical pipelines shared on GitHub FAIR as well as open. Covers the minimum-viable checklist (licence, README, an archived release with a DOI) and the aspirational best-practice layer (containers, workflow standards, machine-readable metadata)."
 duration: 60
 prerequisites: []
 tags: [github, code, reproducibility, side-room]
@@ -55,7 +55,6 @@ Items marked Essential are the minimum-viable baseline. Items marked Aspirationa
 
 - **Essential:** add a `LICENSE` file. Without one, others have no legal permission to reuse the code
 - **Essential:** installation instructions that work from a clean environment
-- Aspirational: explicit dependency pinning (e.g. `renv` for R, `pyproject.toml` for Python)
 - Aspirational: state what happens if the project becomes inactive
 
 ### Interoperable
@@ -71,7 +70,7 @@ Items marked Essential are the minimum-viable baseline. Items marked Aspirationa
 
 - **Essential:** explain the scientific/analytical purpose
 - **Essential:** include test data with a clearly delineated data folder
-- **Essential:** pin dependencies
+- **Essential:** pin dependencies (e.g. `renv` for R, `pyproject.toml` for Python)
 - **Essential:** document expected runtime, memory requirements, OS assumptions
 - Aspirational: automated tests via GitHub Actions
 - Aspirational: changelog, contribution guidance, provenance metadata

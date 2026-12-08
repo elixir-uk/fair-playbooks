@@ -91,13 +91,13 @@ session:
     minutes: "30–35"
     checkpoint: true
     principles: ["F1", "A1.1", "I2", "R1.1"]
-    script: "When you can't do full FAIR, aim for four things. Get a persistent identifier from a repository. Use an open format, within legal and ethical limits. Use standard terms, or at least define your own terms clearly. Give enough metadata to show where the data came from, plus a licence. That won't make the dataset fully FAIR, but it will make it FAIR enough. Then turn it round. If you were the one reusing this dataset, what would you need?"
+    script: "When you can't do full FAIR, aim for four things. Get a persistent identifier from a repository. Make it downloadable from its record, or say clearly how to request it if it must be restricted. Use standard terms, or at least define your own terms clearly. Give enough metadata to show where the data came from, plus a licence. That won't make the dataset fully FAIR, but it will make it FAIR enough. Then turn it round. If you were the one reusing this dataset, what would you need?"
     tip: "Let the room build the minimum from a reuser's point of view before you confirm the four actions. People accept it more readily when they get there themselves."
     slide:
       headline: "FAIR enough"
       lines:
         - "<strong>Findable:</strong> a persistent ID"
-        - "<strong>Accessible:</strong> an open format"
+        - "<strong>Accessible:</strong> downloadable from its record, or a clear way to request it"
         - "<strong>Interoperable:</strong> your terms, defined"
         - "<strong>Reusable:</strong> a README and a licence"
       prompt: "If you were reusing this dataset, what would you need?"
@@ -231,7 +231,7 @@ Fill these in before you run the session. If you have set up your [institution p
 | **A1.1** open protocol | Make sure people can see, and potentially reuse, your data. | If a proprietary format is unavoidable, share it anyway and make the metadata, or a sample, open. | <span class="repo-slot" data-profile-help="it">[ IT or research computing ]</span> |
 | **A1.2** login where needed | If your data needs to be restricted, protect it. | Protect the data where law or ethics require it. If you can't, don't share it. | <span class="repo-slot" data-profile-help="ethics">[ ethics or legal office ]</span> |
 | **A2** metadata outlives data | Make sure people know what you shared, even if they can't access it now. | Keep at least a minimal open description of what the dataset contained. | <span class="repo-slot" data-profile-repo>[ your repository team ]</span> |
-| **I1** formal language | Not yet defined by the module leads. | Not yet defined by the module leads. | <span class="repo-slot" data-profile-team>[ research data support ]</span> |
+| **I1** formal language | Use formats and structures that other people, and their software, can read, not only your own lab's tools. | Save in an open, documented format (CSV rather than a formatted spreadsheet), and describe each column in a data dictionary. | <span class="repo-slot" data-profile-team>[ research data support ]</span> |
 | **I2** FAIR vocabularies | Make your data easier to understand, compare and combine with other datasets. | Define the terms you used, so others can map them to standard terms later. Batch-map with [Zooma](https://www.ebi.ac.uk/spot/zooma/) if time allows. | <span class="repo-slot" data-profile-team>[ research data support ]</span> |
 | **I3** links to other data | Make sure people can find the related material they need to understand or use your data. | If you share several items, or they relate to existing resources, link them. | <span class="repo-slot" data-profile-team>[ research data support ]</span> |
 | **R1.1** licence | Tell people when and how they may reuse your data. | Required. Choose one and name it. | <span class="repo-slot" data-profile-help="licensing">[ library scholarly communications ]</span> |

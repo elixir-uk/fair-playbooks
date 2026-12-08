@@ -122,9 +122,10 @@ Dir['_modules/*.md'].each do |f|
   end
 
   # Step times are ranges with an en dash, "25–35", that follow on from each
-  # other from 0, in blocks of 5 minutes (nobody can promise a 3-minute step),
-  # and end at the module's duration. Optional steps at the end are extras
-  # beyond the duration. (See about/write-a-module.md.)
+  # other from 0 and end at the module's duration. Optional steps at the end
+  # are extras beyond the duration. (See about/write-a-module.md.)
+  # Rounding to 5 minutes is editorial advice, not a rule, so an odd length is
+  # a warning for the author to consider, never a failure.
   steps = fm['session'] || []
   clock = 0
   core_end = nil
@@ -139,7 +140,7 @@ Dir['_modules/*.md'].each do |f|
     end
     fail!(f, "#{label}: ends (#{to}) before it starts (#{from})") unless to > from
     fail!(f, "#{label}: starts at #{from}, but the step before ends at #{clock}") if clock && from != clock
-    fail!(f, "#{label}: lasts #{to - from} min; use blocks of 5 minutes") unless (to - from) % 5 == 0
+    $warnings << "#{f}: #{label} lasts #{to - from} min; consider rounding to 5" unless (to - from) % 5 == 0
     clock = to
     core_end = to unless st['optional']
   end

@@ -127,7 +127,7 @@ session:
 | Field | What it does |
 |---|---|
 | `title` | The step's name on the module page and in the plan. |
-| `minutes` | Where the step sits in the session, as a range with an en dash: `"25–35"`. The page works out the length (10 min). Steps follow on from each other, in blocks of 5 minutes, and the last one ends at `duration`. Optional steps at the end can run past it. |
+| `minutes` | Where the step sits in the session, as a range with an en dash: `"25–35"`. The page works out the length (10 min). Steps follow on from each other and the last one ends at `duration`. Round lengths to 5 minutes where you can: nobody can promise a 3-minute step. Optional steps at the end can run past it. |
 | `checkpoint` | `true` means never drop this step: it's where the session's main point happens. It gets a flag on the level map and "Never cut." in the plan. |
 | `optional` | `true` means the whole step can be skipped or set as take-home. It's a dashed block on the level map. |
 | `cut` | A note on how to shorten this step if you're short of time, shown in the plan's "If you need to cut" column. The step still runs. |

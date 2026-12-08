@@ -3,7 +3,7 @@ layout: about
 title: Write a module
 heading: How to write a module
 intro: "Everything a module needs lives in one text file. This page lists what you can put in it and what each part turns into: the module page, the live slides, the PowerPoint and the facilitator guide."
-description: The module format for the FAIR-in-action Playbook – every field, every kind of slide, and the house style.
+description: The module format for the playbook – every field, every kind of slide, and the house style.
 permalink: /about/write-a-module/
 toc: true
 ---

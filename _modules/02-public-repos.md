@@ -78,7 +78,7 @@ session:
         image:
           src: "/assets/modules/02/img/components.svg"
           alt: "The three components of an RNA-seq submission: metadata, raw FASTQ files and a count matrix"
-          credit: "FAIR-in-action Playbook"
+          credit: "FAIR-in-action Bridge Playbook"
   - title: "Find it: what the repository gave you"
     minutes: "15–25"
     principles: ["F1", "F4", "A1", "A1.1"]

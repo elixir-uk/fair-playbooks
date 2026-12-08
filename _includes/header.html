@@ -9,7 +9,7 @@
   <div class="header-inner">
     <a href="{{ '/' | relative_url }}" class="header-home"{% if u == '/' %} aria-current="page"{% endif %}>
       <img src="{{ '/assets/branding/elixir-uk-logo-negative.svg' | relative_url }}" alt="ELIXIR-UK" class="header-logo" id="header-logo-img" />
-      <span class="header-title">FAIR-in-action<br />Playbook</span>
+      <span class="header-title">{{ site.title | replace: " Playbook", "<br />Playbook" }}</span>
     </a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" hidden>
       <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>

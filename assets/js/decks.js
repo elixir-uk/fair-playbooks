@@ -13,6 +13,8 @@
    Libraries (assets/vendor/) load on the first click.
    ═══════════════════════════════════════════════════════════════════════ */
 (function () {
+  /* The playbook's name, set once in _config.yml and put in every page's <meta name="application-name">. */
+  var SITE_NAME = (document.querySelector('meta[name="application-name"]') || {}).content || '';
   // Read the site's base path at click time: on GitHub Pages it is /fair-playbooks/,
   // and the page may only set window.__BASE__ after this script has loaded.
   function base() { var b = window.__BASE__ || '/'; return b.slice(-1) === '/' ? b : b + '/'; }
@@ -349,7 +351,7 @@
       }
       s.addText([
         { text: 'Licence: CC BY 4.0. ', options: { bold: true } },
-        { text: 'Reuse and adapt this deck, crediting "FAIR-in-action Playbook, ELIXIR-UK RDM Club". Reused images and materials keep their own licences, as credited above. ', options: {} },
+        { text: 'Reuse and adapt this deck, crediting "' + SITE_NAME + ', ELIXIR-UK RDM Club". Reused images and materials keep their own licences, as credited above. ', options: {} },
         { text: 'creativecommons.org/licenses/by/4.0', options: { hyperlink: { url: 'https://creativecommons.org/licenses/by/4.0/' } } }
       ], { x: 0.5, y: 4.95, w: 8.2, h: 1.1, fontFace: FONT, fontSize: 13, color: DEFAULT.ink, valign: 'top' });
       s.addText('Built by the ELIXIR-UK RDM Club – commissioned by BioFAIR', { x: 0.5, y: 6.1, w: 8.2, h: 0.4, fontFace: FONT, fontSize: 12, color: DEFAULT.muted });
@@ -361,7 +363,7 @@
         lx += w + 0.35;
       });
       footer(s);
-      pptx.subject = 'CC BY 4.0 – FAIR-in-action Playbook – ELIXIR-UK RDM Club – commissioned by BioFAIR';
+      pptx.subject = 'CC BY 4.0 – ' + SITE_NAME + ' – ELIXIR-UK RDM Club – commissioned by BioFAIR';
       return pptx.writeFile({ fileName: fileName(d, p, '.pptx'), compression: true });
     });
   }
@@ -584,7 +586,7 @@
       }
 
       children.push(heading('Licence', D.HeadingLevel.HEADING_1));
-      children.push(para([new D.TextRun({ text: 'CC BY 4.0. ', bold: true }), new D.TextRun({ text: 'Reuse and adapt this ' + (handout ? 'handout' : 'guide') + ', crediting "FAIR-in-action Playbook, ELIXIR-UK RDM Club". Reused images and materials keep their own licences, as credited above. https://creativecommons.org/licenses/by/4.0/' })]));
+      children.push(para([new D.TextRun({ text: 'CC BY 4.0. ', bold: true }), new D.TextRun({ text: 'Reuse and adapt this ' + (handout ? 'handout' : 'guide') + ', crediting "' + SITE_NAME + ', ELIXIR-UK RDM Club". Reused images and materials keep their own licences, as credited above. https://creativecommons.org/licenses/by/4.0/' })]));
       children.push(para([new D.TextRun({ text: 'Built by the ELIXIR-UK RDM Club – commissioned by BioFAIR', color: DEFAULT.muted })]));
       return Promise.all([toPng(base() + 'assets/branding/elixir-uk-logo.svg', 600), toPng(base() + 'assets/branding/BioFAIR-logo.png', 600)]);
     }).then(function (partners) {
@@ -601,7 +603,7 @@
       // Real Word headings (Title, Heading 1, Heading 2), styled once here, so the navigation pane and contents work
       var hstyle = function (size, before) { return { run: { font: 'Lato', size: size, bold: true, color: b.primary }, paragraph: { spacing: { before: before, after: 120 } } }; };
       // Footer on every page: the module's credit, the playbook and licence, and the page number
-      var foot = (d.credit ? asText(d.credit) + ' – ' : '') + 'FAIR-in-action Playbook, ELIXIR-UK RDM Club – CC BY 4.0 – page ';
+      var foot = (d.credit ? asText(d.credit) + ' – ' : '') + SITE_NAME + ', ELIXIR-UK RDM Club – CC BY 4.0 – page ';
       var doc = new D.Document({
         creator: org,
         title: asText(d.title) + (handout ? ' – participant handout' : ' – facilitator guide'),

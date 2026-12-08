@@ -10,6 +10,8 @@
    ═══════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
+  /* The playbook's name, set once in _config.yml and put in every page's <meta name="application-name">. */
+  var SITE_NAME = (document.querySelector('meta[name="application-name"]') || {}).content || '';
   var BASE = window.__BASE__ || '/';
   var DATA = JSON.parse(document.getElementById('promo-data').textContent);
   var FORMATS = { slide: [1920, 1080], square: [1080, 1080], a4: [1240, 1754] };
@@ -136,7 +138,7 @@
       o.push('<image href="' + esc(d.logo) + '" x="' + (lx + 8) + '" y="' + (m + 8) + '" width="' + (Math.round(lh * 2.4) - 16) + '" height="' + (lh - 16) + '" preserveAspectRatio="xMidYMid meet"/>');
     }
     var cr = Math.round(base * 0.021);
-    o.push('<text class="lt" x="' + (W - m) + '" y="' + (m + Math.round(lh * 0.45)) + '" font-size="' + cr + '" text-anchor="end" fill="' + T.light + '">ELIXIR-UK RDM Club – FAIR-in-action Playbook</text>');
+    o.push('<text class="lt" x="' + (W - m) + '" y="' + (m + Math.round(lh * 0.45)) + '" font-size="' + cr + '" text-anchor="end" fill="' + T.light + '">ELIXIR-UK RDM Club – ' + esc(SITE_NAME) + '</text>');
     o.push('<text class="lt" x="' + (W - m) + '" y="' + (m + Math.round(lh * 0.45) + Math.round(cr * 1.5)) + '" font-size="' + cr + '" text-anchor="end" fill="' + T.light + '" opacity=".75">commissioned by BioFAIR</text>');
 
     // Content is laid out top-down into columns; each column then scales
@@ -298,7 +300,7 @@
   function announcement() {
     var d = values();
     var when = [d.date, d.time].filter(Boolean).join(', ');
-    return [d.title, d.tagline, [when, d.place].filter(Boolean).join(' – '), d.book ? 'Sign up: ' + d.book : '', 'Part of the FAIR-in-action Playbook from the ELIXIR-UK RDM Club.'].filter(Boolean).join('\n');
+    return [d.title, d.tagline, [when, d.place].filter(Boolean).join(' – '), d.book ? 'Sign up: ' + d.book : '', 'Part of the ' + SITE_NAME + ' from the ELIXIR-UK RDM Club.'].filter(Boolean).join('\n');
   }
 
   select.addEventListener('change', function () { fillFromSession(); draw(); });

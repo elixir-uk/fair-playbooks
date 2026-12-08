@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════
    Pixel people: our own pixel-art portraits, built from parts.
    ───────────────────────────────────────────────────────────────────────
-   Original artwork for the FAIR-in-action Playbook, CC BY 4.0 like the
+   Original artwork for the FAIR-in-action Bridge Playbook, CC BY 4.0 like the
    rest of the kit. Works in the browser (window.PixelPeople) and in Node
    (module.exports), so the site, the promo kit and build scripts share it.
 

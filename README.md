@@ -1,4 +1,4 @@
-# FAIR-in-action Playbook
+# FAIR-in-action Bridge Playbook
 
 Ready-to-use FAIR activities for the people who support researchers: pick a session, adapt it to your institution, and run it. Made for the life sciences; the activities work in other fields once you swap in your own examples. Built by the **ELIXIR-UK RDM Club**, commissioned by **BioFAIR** as part of the Pathfinder project *The FAIR-in-action Bridge*.
 

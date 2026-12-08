@@ -1,4 +1,4 @@
-/* Institution profile set-up form – ported from src/pages/branding.astro.
+/* Institution profile set-up form.
    Reads/writes window.FairProfile (defined in profile.js). */
 document.addEventListener('DOMContentLoaded', function () {
   var form = document.getElementById('brand-form');

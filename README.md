@@ -97,8 +97,7 @@ assets/fonts/    Lato + Press Start 2P (OFL), used to draw downloadable posters
 assets/vendor/   pptxgenjs and docx (MIT), for the browser-made downloads
 about/           About, Contributors, Accessibility, Privacy, Licence and credits
 index.html, recommend.html, branding.html, promo.html, certificate.html, 404.html
-scripts/         the checks run on every pull request (see "Checks"), plus older offline
-                 generators from the Astro version that the site no longer uses
+scripts/         the checks run on every pull request (see "Checks")
 ```
 
 ---

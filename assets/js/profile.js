@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   Runtime institutional profile – lifted verbatim from the Astro BaseLayout.
+   Runtime institutional profile.
    Framework-agnostic. Reads/writes localStorage key `fair:profile`, exposes
    window.FairProfile, live-recolours via CSS variables, swaps the header logo,
    and hydrates institutional-help / repo / team slots on every page.

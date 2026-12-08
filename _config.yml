@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────────────────
 # FAIR-in-action Playbook – Jekyll site config
-# Migrated from Astro. Uses the ELIXIR Toolkit Theme (ETT) lineage.
+# Follows the ELIXIR Toolkit Theme (ETT) model.
 # ─────────────────────────────────────────────────────────────────────────
 
 title: "FAIR-in-action Playbook"
@@ -23,11 +23,10 @@ url: "https://elixir-uk.github.io"
 # ETT's own _config.yml declares a private plugin (elixir-toolkit-theme-plugins)
 # that is not published as a gem, so `remote_theme: ELIXIR-Belgium/...` fails to
 # build under stock Jekyll / GitHub Pages. We therefore vendor equivalent
-# layouts/includes locally (self-contained, always builds). See MIGRATION-NOTES.md
-# "Theme strategy" for how to formally adopt ETT internals if desired.
+# layouts/includes locally (self-contained, always builds).
 # remote_theme: ELIXIR-Belgium/elixir-toolkit-theme   # (disabled – see note above)
 
-# ── Collections (was Astro content collections) ──────────────────────────
+# ── Collections ──────────────────────────────────────────────
 collections:
   modules:
     output: true
@@ -68,7 +67,6 @@ plugins:
 exclude:
   - Gemfile
   - Gemfile.lock
-  - MIGRATION-NOTES.md
   - vendor
   - README.md
   - node_modules

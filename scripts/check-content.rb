@@ -234,6 +234,14 @@ end
 # ── 3. House style ───────────────────────────────────────────────────────
 
 files.each do |f|
+  # A file kept word for word as someone submitted it is not edited to house
+  # style; content-exceptions.json says which, and why
+  n = $exceptions.index { |e| e['file'] == f && e['rule'] == 'house-style' }
+  if n
+    $used << n
+    $warnings << "#{f}: house style not checked (known: #{$exceptions[n]['reason']})"
+    next
+  end
   fm, body = read_content(f)
   # Every piece of text in the front matter, with where it came from
   strings(fm).each do |key, text|

@@ -264,7 +264,7 @@
               (c.items || []).forEach(function (it) { runsC = runsC.concat(lineRuns(it, p, { fontSize: 12, bullet: { indent: 12 } })); });
               var ic = c.icon && res.icons[c.icon], pad = ic ? 0.6 : 0;
               s.addShape(pptx.ShapeType.rect, { x: cx, y: cy, w: cw, h: ch, fill: { color: 'F4F7F9' }, line: { color: b.primary, width: 1.5 } });
-              if (ic) s.addImage({ data: ic.data, x: cx + 0.12, y: cy + 0.12, w: 0.45, h: 0.45, altText: '' }); // decorative: the card title says it
+              if (ic) s.addImage({ data: ic.data, x: cx + 0.12, y: cy + 0.12, w: 0.45, h: 0.45, altText: c.icon + ' icon' }); // pptxgenjs can't mark a picture decorative; an empty text would read as the file name
               if (c.table) {
                 if (runsC.length) s.addText(runsC, { x: cx, y: cy + pad, w: cw, h: 0.45, fontFace: FONT, color: DEFAULT.ink, valign: 'top', margin: 8 });
                 var trows = [c.table.head.map(function (h) { return { text: String(h), options: { bold: true, color: 'FFFFFF', fill: { color: b.primary } } }; })]
@@ -298,7 +298,7 @@
           var boxX = 5.9, boxY = sl.icon ? 1.5 : 0.5, boxW = 7.0, boxH = sl.icon ? 4 : 6.3 - (credit ? 0.45 : 0);
           var r = Math.min(boxW / img.w, boxH / img.h);
           var w = img.w * r, h = img.h * r;
-          s.addImage({ data: img.data, x: boxX + (boxW - w) / 2, y: boxY, w: w, h: h, altText: sl.icon ? '' : (sl.image.alt || '') });
+          s.addImage({ data: img.data, x: boxX + (boxW - w) / 2, y: boxY, w: w, h: h, altText: sl.icon ? sl.icon + ' icon' : (sl.image.alt || 'Image') });
           if (credit) {
             s.addText(linkRuns(credit, p, {}), { x: boxX, y: boxY + h + 0.05, w: boxW, h: 0.45, fontFace: FONT, fontSize: 9, color: DEFAULT.muted, valign: 'top' });
           }

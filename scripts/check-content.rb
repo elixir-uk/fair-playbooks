@@ -58,6 +58,11 @@ def style(file, where, text)
   fail!(file, "#{where}: middle dot (·); use a line break or a dash") if text.include?('·')
   # A hyphen with a space on both sides is being used as a dash
   fail!(file, "#{where}: hyphen used as a dash ( - ); use a spaced en dash ( – )") if text =~ /\S - \S/
+  # Notes to ourselves belong in GitHub issues, not on the site. A warning,
+  # not a failure: the words can also appear for good reasons.
+  if (note = text[TODO_NOTES])
+    $warnings << "#{file}: #{where}: \"#{note}\" reads like a to-do note; move it to an issue"
+  end
 end
 
 # Words that start with a capital letter but shouldn't, in sentence case.
@@ -94,6 +99,9 @@ def problem(file, rule, message)
   $used << n
   $warnings << "#{file}: #{message} (known: #{$exceptions[n]['reason']})"
 end
+
+# Phrases that mark a note to ourselves rather than content for readers
+TODO_NOTES = /\b(to be confirmed|to confirm|provisional|TBC|TBD|placeholder|will be drafted|when drafted|TODO)\b/i
 
 # ── Rules from the site's own files ──────────────────────────────────────
 

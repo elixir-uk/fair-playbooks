@@ -690,7 +690,7 @@ mark { background: var(--soft); color: inherit; font-weight: 700; }
 .page-toc a[aria-current] { color: var(--ink); font-weight: 900; }
 .page-toc a[aria-current]::before { content: "▸ "; color: var(--accent-text); }
 /* About sub-pages: a row of buttons as tabs */
-.subnav { margin: 0.6rem 0 1.4rem; }
+.subnav { margin: 0.6rem 0 2.5rem; }
 .level-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: var(--fs-small); color: var(--muted); margin: 0.2rem 0 1.4rem; }
 .level-legend .pixel-icon { width: 1.1rem; height: 1.1rem; }
 .fac-check { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-pixel); font-size: var(--fs-pixel); color: var(--accent-text); text-transform: uppercase; }

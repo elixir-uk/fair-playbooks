@@ -581,7 +581,7 @@
             if (sl.image && sl.image.credit) children.push(labelled('Image:', runs(parse(sl.image.credit, p))));
             if (sl.imageTodo && !sl.image) children.push(labelled('Picture to add:', asText(sl.imageTodo, p)));
           });
-          if (st.principles && st.principles.length) children.push(labelled('FAIR principles:', st.principles.join(', ')));
+          if (st.principles && st.principles.length) children.push(labelled('FAIR principles:', st.principles.map(function (code) { return code + ' ' + ((PRINCIPLES[code] || {}).label || ''); }).join(', ')));
         });
       }
       if (after) children = children.concat(blocks(after));

@@ -149,7 +149,7 @@ layout: default
           {%- include fac-slide.html sl=step.slide step=step first=true %}
         {%- endif %}
         {% if step.principles and step.principles.size > 0 %}
-          <div class="fac-principles" title="FAIR principles this step addresses (facilitator reference)">{% for pr in step.principles %}<span class="fac-pill">{{ pr }}</span>{% endfor %}</div>
+          <p class="fac-principles">FAIR: {% for pr in step.principles %}<a href="{{ '/about/fair-principles/' | relative_url }}#{{ pr | replace: '.', '-' }}" title="{{ site.data.fair_principles[pr].wording }}"><b>{{ pr }}</b> {{ site.data.fair_principles[pr].label }}</a>{% unless forloop.last %} – {% endunless %}{% endfor %}</p>
         {% endif %}
       </div>
     </div>

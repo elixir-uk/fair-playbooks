@@ -265,7 +265,7 @@ footer a:hover { text-decoration-thickness: 3px; }
 /* ─── 4.2 Tag: a small flat block ─────────────────────────────────────── */
 /* A fact about the thing it sits on: its kind, version, status or time.
    No outline and no shadow, so it never looks clickable. */
-.badge, .status-chip, .fac-time, .fac-pill,
+.badge, .status-chip, .fac-time,
 .secondary-band, .diff-num, .callout > strong:first-child,
 .brand-form legend {
   display: inline-block; padding: 0.3rem 0.55rem; background: var(--ink); color: #fff;
@@ -273,7 +273,7 @@ footer a:hover { text-decoration-thickness: 3px; }
   line-height: 1.4; letter-spacing: 0.04em; text-transform: uppercase;
 }
 /* Pale tag: reference details (time, FAIR principle codes, a fair match) */
-.fac-time, .fac-pill, .secondary-band[data-tone="good"] { background: var(--tint); color: var(--ink); }
+.fac-time, .secondary-band[data-tone="good"] { background: var(--tint); color: var(--ink); }
 /* Dashed tag: not finished yet, or a weaker match */
 .status-chip, .secondary-band[data-tone="soft"] { background: none; color: var(--muted); outline: 2px dashed currentColor; outline-offset: -2px; }
 /* On a dark box, tags turn white and a button's outline and shadow go deep navy */
@@ -452,7 +452,9 @@ main:has(> .band) { padding-top: 0; padding-bottom: 0; }
 .fac-card { margin: 0; }
 .fac-step-top { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
 .fac-step-title { margin: 0; font-size: var(--fs-title); font-weight: 900; flex: 1; min-width: 12rem; }
-.fac-principles { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.8rem; }
+.fac-principles { margin: 0.8rem 0 0; font-size: var(--fs-small); color: var(--muted); }
+.principle-list dt { margin-top: 0.8rem; }
+.principle-list dd { margin: 0.2rem 0 0; color: var(--muted); }
 /* Strips inside a step: say (navy), tip (pale blue), on the slide (dashed) */
 .fac-script, .fac-slide { margin: 0.9rem 0 0; padding: 0.9rem 1.1rem; }
 .fac-script { background: var(--ink); color: #fff; }

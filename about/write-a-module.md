@@ -345,6 +345,7 @@ Games live in `_activities`. Their details are simpler: `title`, `summary`, `bar
 - Write plainly. Say what something is rather than what it isn't, and avoid "it's not X, it's Y".
 - Reuse before you write. Link to or reuse existing open material and credit it in `sources`. If you write something new, say so ("written for this playbook") and list it as a declared gap.
 - FAIR principle codes belong in `principles` and the FAIR mapping, not on slides. Use them on a slide only when the room is using them as a tool.
+- In a table of FAIR principles, write each one as `{% raw %}{% include principle.html id="F1" %}{% endraw %}`, not as typed text. It shows the code and its short label from `_data/fair_principles.yml`, so a label is only ever changed there.
 
 ## Check your work
 

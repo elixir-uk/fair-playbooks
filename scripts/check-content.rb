@@ -195,14 +195,18 @@ Dir['_modules/*.md'].each do |f|
   end
 end
 
-# FAIR tables in a module's text ("| **F1** persistent identifier |") use the
-# same short label as _data/fair_principles.yml, so the site says one thing
-principle_labels = YAML.safe_load(File.read('_data/fair_principles.yml')).transform_values { |v| v['label'] }
+# FAIR tables in a module's text take the code and label from
+# _data/fair_principles.yml through {% include principle.html id="F1" %}, so a
+# label is only ever written there. A row with the label typed by hand, or a
+# code the data file doesn't describe, fails.
+principle_codes = YAML.safe_load(File.read('_data/fair_principles.yml')).keys
 Dir['_modules/*.md'].each do |f|
   _, body = read_content(f)
-  body.scan(/^\| \*\*([A-Z][0-9.]*)\*\* ([^|]+?) \|/).each do |code, label|
-    want = principle_labels[code]
-    fail!(f, "FAIR table: #{code} is labelled \"#{label}\"; _data/fair_principles.yml says \"#{want}\"") if want && label != want
+  body.scan(/^\| \*\*([A-Z][0-9.]*)\*\* /).each do |(code)|
+    fail!(f, "FAIR table: #{code} has its label typed by hand; use {% include principle.html id=\"#{code}\" %} so it comes from _data/fair_principles.yml")
+  end
+  body.scan(/include principle\.html id="([^"]*)"/).each do |(code)|
+    fail!(f, "FAIR table: no principle #{code} in _data/fair_principles.yml") unless principle_codes.include?(code)
   end
 end
 

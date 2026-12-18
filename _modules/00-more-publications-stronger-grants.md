@@ -1,9 +1,7 @@
 ---
 title: "More publications, stronger grants: making your data work harder"
 number: 0.1
-credit: "Built from the BIOMEDASA FAIR talk by Dr Zeliha Gozde Sahin, Dr Eva Caamaño Gutiérrez and Dr Saskia Lawson-Tovey (CBF, University of Liverpool)"
-variant: "Long – full session"   # the short version is 00-what-is-fair
-summary: "A FAIRy Tale. A more in-depth introduction to FAIR for researchers, clinicians and wet-lab scientists: the four elements of reusable research, what each FAIR letter asks of you, with good and bad practice, and one change you can make from today to increase the impact of your project."
+summary: "A full introduction to FAIR for researchers, clinicians and wet-lab scientists. Participants go through the four elements of reusable research and what each FAIR letter asks of them, with good and bad practice, and leave with one change they can make to increase the impact of their project."
 benefit: "Leave with one change you can make from today to increase the impact of your project."
 certificate: "FAIR in depth: making your data work harder"
 duration: 60
@@ -14,7 +12,6 @@ sources:
   - name: "BIOMEDASA – More Publications, Stronger Grants: Making Your Data Work Harder (FAIR talk, v3.0, March 2026)"
     note: "By Dr Zeliha Gozde Sahin, Dr Eva Caamaño Gutiérrez and Dr Saskia Lawson-Tovey, Computational Biology Facility (CBF), University of Liverpool. Co-designers and advisors: Dr Anthony Evans, Dr Christina McDonald, Dr Susana Gonzalez Dominguez, Dr Maria Tsakiroglou, Dr Shakir Atoyebi."
 tags: [foundations, principles, biomedical, clinical]
-drawnFromExistingResources: true
 playbook: [fairification]
 audience: [researcher, phd-student, postdoc, pi]
 scenario: [starting-project, training-team]
@@ -295,7 +292,6 @@ session:
       - headline: "FAIR is not extra work – it is the work that saves you time, strengthens your papers, and improves your chances of funding."
   - title: "Turning FAIR into action"
     minutes: "55–60"
-    checkpoint: true
     slides:
       - headline: "Turning FAIR into action"
         intro: "📂 Plan"

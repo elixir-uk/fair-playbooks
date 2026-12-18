@@ -157,7 +157,8 @@
       answers: sl.answers || null,
       poll: !!sl.poll,
       icon: sl.icon || null,
-      image: sl.image || (first ? st.image : null) || null
+      image: sl.image || (first ? st.image : null) || null,
+      imageTodo: sl.image_todo || null   // a picture still to add: the slide gets a marked space for it
     };
   }
   // Every slide a step shows: `slides:` (several) or `slide:` (one)
@@ -246,7 +247,8 @@
         var st = f.st, sl = f.sl, img = res.images[i];
         var s = pptx.addSlide();
         s.background = { color: 'FFFFFF' };
-        var textW = img ? 5.0 : 9.4;
+        var todo = !img && sl.imageTodo ? asText(sl.imageTodo, p) : '';
+        var textW = img || todo ? 5.0 : 9.4;
         if (sl.label) {
           s.addText(sl.label, { x: 0.7, y: 0.35, w: 6, h: 0.4, fontFace: FONT, fontSize: 12, bold: true, charSpacing: 2,
             color: 'FFFFFF', fill: { color: b.primary }, margin: 6 });
@@ -303,6 +305,11 @@
         if (sl.prompt && !sl.table && !sl.cards) {
           s.addText(linkRuns(sl.prompt, p, { color: 'FFFFFF' }), { shape: pptx.ShapeType.roundRect, rectRadius: 0.35, x: 0.7, y: 5.95, w: textW, h: 0.7,
             fill: { color: b.primary }, line: { type: 'none' }, color: 'FFFFFF', fontFace: FONT, fontSize: 18, bold: true, valign: 'middle', margin: 12 });
+        }
+        if (todo) {
+          // A dashed box where the picture goes, saying what it should show; replace it in PowerPoint
+          s.addText([{ text: 'Picture to add', options: { bold: true, breakLine: true } }, { text: todo, options: {} }], { shape: pptx.ShapeType.rect, x: 6.2, y: 1.1, w: 6.4, h: 5.0,
+            fill: { color: 'F1F4F6' }, line: { color: b.primary, width: 1.5, dashType: 'dash' }, fontFace: FONT, fontSize: 16, color: DEFAULT.muted, align: 'center', valign: 'middle', margin: 18 });
         }
         if (img) {
           var credit = sl.image && !sl.icon ? sl.image.credit : null;
@@ -475,7 +482,8 @@
         children.push(new D.Paragraph({ children: [new D.ImageRun({ data: bytes, transformation: { width: Math.round(48 * logo.w / logo.h), height: 48 }, altText: { name: 'logo', title: org + ' logo', description: org + ' logo' } })] }));
       }
       if (handout) {
-        // Participant handout: the exercises with their links, then every link in slide order.
+        // Participant handout: the exercises with their links, then the slides' other links in slide order.
+        // A link already listed under its exercise is not listed again.
         // Answer slides and facilitator notes stay out.
         children.push(para([new D.TextRun({ text: 'PARTICIPANT HANDOUT', bold: true, color: b.accentText })]));
         children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun({ text: asText(d.title) })] }));
@@ -489,6 +497,8 @@
           });
         }
         function hasLink(html) { return !!parse(html, p).querySelector('a[href^="http"]'); }
+        var listed = {};
+        function markShown(html) { parse(html, p).querySelectorAll('a[href^="http"]').forEach(function (a) { listed[a.getAttribute('href')] = 1; }); }
         var any = false;
         session.forEach(function (st) {
           slidesOf(st).forEach(function (sl, k) {
@@ -504,16 +514,20 @@
             if (!any) { children.push(heading('Exercises and links', D.HeadingLevel.HEADING_1)); any = true; }
             children.push(heading(asText(sl.headline, p) + (blk.task && blk.task.minutes ? '  (' + blk.task.minutes + ' min)' : ''), D.HeadingLevel.HEADING_2));
             if (task) {
-              (blk.task.steps || []).forEach(function (t, i) { children.push(para([new D.TextRun({ text: (i + 1) + '. ' })].concat(runs(parse(t, p))), { indent: { left: 360 } })); });
-              if (blk.task.then) children.push(labelled('Then:', runs(parse(blk.task.then, p))));
+              (blk.task.steps || []).forEach(function (t, i) { markShown(t); children.push(para([new D.TextRun({ text: (i + 1) + '. ' })].concat(runs(parse(t, p))), { indent: { left: 360 } })); });
+              if (blk.task.then) { markShown(blk.task.then); children.push(labelled('Then:', runs(parse(blk.task.then, p)))); }
             } else {
+              linked.forEach(markShown);
+              if (linkedPrompt) markShown(linkedPrompt);
               linked.forEach(function (t) { children.push(para(runs(parse(t, p)), { bullet: { level: 0 } })); });
               if (linkedPrompt) children.push(para(runs(parse(linkedPrompt, p)), { bullet: { level: 0 } }));
             }
           });
         });
+        links = links.filter(function (l) { return !listed[l.url]; });
+        links.forEach(function (l) { listed[l.url] = 1; });
         if (links.length) {
-          children.push(heading('All the links from this session', D.HeadingLevel.HEADING_1));
+          children.push(heading(any ? 'Other links from the slides' : 'Links from the slides', D.HeadingLevel.HEADING_1));
           links.forEach(function (l) {
             children.push(para([new D.ExternalHyperlink({ link: l.url, children: [new D.TextRun({ text: l.text, style: 'Hyperlink' })] }),
               new D.TextRun({ text: l.url.replace(/^https?:\/\//, '').replace(/\/$/, '') === l.text.replace(/\/$/, '') ? '' : ' – ' + l.url, color: DEFAULT.muted })], { bullet: { level: 0 } }));
@@ -540,18 +554,17 @@
       if (session.length) {
         if (!slot) children.push(heading('The session plan', D.HeadingLevel.HEADING_1));
         var span = function (t) { var e = document.createElement('span'); e.textContent = t; return e; };
-        var rows = [{ header: true, cells: ['Step', 'Time', 'If you need to cut'].map(span) }];
+        var rows = [{ header: true, cells: ['Step', 'Time'].map(span) }];
         session.forEach(function (st, i) {
           var full = minutesOf(st.minutes);
-          var cells = [(i + 1) + '. ' + asText(st.title) + (st.optional ? ' (optional)' : ''), full ? full + ' min' : ''];
-          cells.push((st.checkpoint ? 'Never cut. ' : '') + (st.cut ? asText(st.cut, p) : ''));
+          var cells = [(i + 1) + '. ' + asText(st.title), full ? full + ' min' : ''];
           rows.push({ header: false, cells: cells.map(span) });
         });
         children.push(table(rows));
         children.push(heading('Running the session', D.HeadingLevel.HEADING_1));
         session.forEach(function (st, i) {
           var mins = minutesOf(st.minutes);
-          children.push(heading((i + 1) + '. ' + asText(st.title) + (mins ? '  (' + mins + ' min' + (st.optional ? ', optional' : '') + ')' : ''), D.HeadingLevel.HEADING_2));
+          children.push(heading((i + 1) + '. ' + asText(st.title) + (mins ? '  (' + mins + ' min)' : ''), D.HeadingLevel.HEADING_2));
           if (st.script) children.push(labelled('Say:', asText(st.script, p)));
           if (st.tip) children.push(labelled('Tip:', runs(parse(st.tip, p))));
           slidesOf(st).forEach(function (sl) {
@@ -566,6 +579,7 @@
             if (sl.prompt) children.push(labelled('Prompt for the room:', runs(parse(sl.prompt, p))));
             if (sl.answers) children.push(labelled((sl.answers.headline || 'Answers') + ':', (sl.answers.lines || []).join(' – ')));
             if (sl.image && sl.image.credit) children.push(labelled('Image:', runs(parse(sl.image.credit, p))));
+            if (sl.imageTodo && !sl.image) children.push(labelled('Picture to add:', asText(sl.imageTodo, p)));
           });
           if (st.principles && st.principles.length) children.push(labelled('FAIR principles:', st.principles.join(', ')));
         });
@@ -573,12 +587,14 @@
       if (after) children = children.concat(blocks(after));
       }
 
-      if (d.sources && d.sources.length && handout) {
+      // The handout lists a source only if it isn't already linked further up
+      var further = handout ? (d.sources || []).filter(function (src) { return !(src.url && listed[src.url]); }) : [];
+      if (handout && further.length) {
         children.push(heading('Sources and further reading', D.HeadingLevel.HEADING_1));
-        d.sources.forEach(function (src) {
+        further.forEach(function (src) {
           children.push(para(src.url ? [new D.ExternalHyperlink({ link: src.url, children: [new D.TextRun({ text: src.name, style: 'Hyperlink' })] })] : [new D.TextRun({ text: src.name })], { bullet: { level: 0 } }));
         });
-      } else if (d.sources && d.sources.length) {
+      } else if (!handout && d.sources && d.sources.length) {
         children.push(heading('Built from', D.HeadingLevel.HEADING_1));
         d.sources.forEach(function (src) {
           children.push(para([new D.TextRun({ text: src.name, bold: true }), new D.TextRun({ text: (src.note ? ' – ' + src.note : '') + (src.url ? ' (' + src.url + ')' : '') })], { bullet: { level: 0 } }));
@@ -602,8 +618,8 @@
       if (spaced.length) children.push(new D.Paragraph({ children: spaced }));
       // Real Word headings (Title, Heading 1, Heading 2), styled once here, so the navigation pane and contents work
       var hstyle = function (size, before) { return { run: { font: 'Lato', size: size, bold: true, color: b.primary }, paragraph: { spacing: { before: before, after: 120 } } }; };
-      // Footer on every page: the module's credit, the playbook and licence, and the page number
-      var foot = (d.credit ? asText(d.credit) + ' – ' : '') + SITE_NAME + ', ELIXIR-UK RDM Club – CC BY 4.0 – page ';
+      // Footer on every page: the playbook, the licence and the page number
+      var foot = SITE_NAME + ', ELIXIR-UK RDM Club – CC BY 4.0 – page ';
       var doc = new D.Document({
         creator: org,
         title: asText(d.title) + (handout ? ' – participant handout' : ' – facilitator guide'),

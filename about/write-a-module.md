@@ -17,6 +17,12 @@ toc: true
 </nav>
 <!--toc-end-->
 
+<div class="callout" markdown="0">
+  <strong>Prefer a form?</strong>
+  <p>The module builder lets you fill in the steps and slides through a form, see the slides as you type, and download the finished module file.</p>
+  <p><a class="btn btn-primary" href="{{ '/builder/' | relative_url }}">Open the module builder</a></p>
+</div>
+
 ## How it works
 
 Each module is one file in the `_modules` folder of the [GitHub repository](https://github.com/elixir-uk/fair-playbooks), for example `_modules/03-no-standards.md`. The file has two parts:
@@ -52,7 +58,7 @@ playbook: [fairification]
 
 | Field | What it does |
 |---|---|
-| `title`, `number` | The module's name and number. The number sets the order and sets the order modules are listed in. It isn't shown on the site, so a new module can go between two others: give it a number in between, such as 2.5. |
+| `title`, `number` | The module's name and number. The number is shown on its card and page, and sets the order modules are listed in. A new module takes the next free whole number. Two versions of one module share a number: give them 0 and 0.1, and they show as 0A and 0B. Say in the summary how they differ. |
 | `summary` | Shown in the module list and in the session builder's suggestions. |
 | `certificate` | What the certificate of attendance says people took part in, e.g. "Making existing research data FAIR". Write it as a topic, not the module's title. If you leave it out, the certificate uses the title. |
 | `slide_title`, `slide_subtitle` | The title slide. If you leave them out, the title slide uses `title`. |
@@ -65,7 +71,6 @@ playbook: [fairification]
 | `playbook` | `fairification` or `communicate-advocate`. |
 | `isSideRoom` | `true` for a side-room module: it gets a side-room icon instead of a number. |
 | `status` | Leave it out when the module has a full session people can run. `in-progress` (being written) or `outline` (notes only, not planned as a full session) adds a label on its card, page and journeys, and keeps it out of Build a session, the promo kit and certificates. The labels and explanations are in `_data/statuses.yml`. |
-| `variant` | Only when a module exists in two versions side by side, e.g. `"A – as submitted"` and `"B – playbook"`. Shown as a label on both. Add `in_builder: false` to the version that shouldn't be suggested in Build a session. |
 
 Values the session builder understands. Each one is a button in [Build a session](../../recommend/):
 
@@ -114,8 +119,6 @@ session:
   - title: "Read the metadata"
     minutes: "25–35"
     short: 6
-    checkpoint: true
-    cut: "Skip the hands-on part and talk through one row together."
     script: "What the facilitator says. Goes into the speaker notes and the guide."
     tip: "Advice for the facilitator. Also in the notes and the guide."
     principles: ["F2", "R1.3"]
@@ -127,19 +130,14 @@ session:
 | Field | What it does |
 |---|---|
 | `title` | The step's name on the module page and in the plan. |
-| `minutes` | Where the step sits in the session, as a range with an en dash: `"25–35"`. The page works out the length (10 min). Steps follow on from each other and the last one ends at `duration`. Round lengths to 5 minutes where you can: nobody can promise a 3-minute step. Optional steps at the end can run past it. |
-| `checkpoint` | `true` means never drop this step: it's where the session's main point happens. It gets a flag on the level map and "Never cut." in the plan. |
-| `optional` | `true` means the whole step can be skipped or set as take-home. It's a dashed block on the level map. |
-| `cut` | A note on how to shorten this step if you're short of time, shown in the plan's "If you need to cut" column. The step still runs. |
+| `minutes` | Where the step sits in the session, as a range with an en dash: `"25–35"`. The page works out the length (10 min). Steps follow on from each other and the last one ends at `duration`. Round lengths to 5 minutes where you can: nobody can promise a 3-minute step. |
 | `script`, `tip` | For the facilitator. They go into the speaker notes (press S in the live slides) and the Word guide. Use `…` to mark a pause while people work. |
 | `principles` | FAIR principles the step covers. For the facilitator only; they never appear on a slide. |
 | `slides` | What the room sees: a list of slides, described below. |
 
-`checkpoint`, `optional` and `cut` answer different questions. Checkpoint: can this step be dropped? Never. Optional: can this step be dropped? Yes. Cut: how do I make this step shorter? A step can be a checkpoint and still have a cut note, for example `checkpoint: true` with `cut: "If short of time, fix two columns instead of the whole table."`
+The module page keeps the plan short: each step and its time. A flag on the level map, and in the plan's last column, marks a step where the room does something. You don't set it: a step gets a flag when one of its slides has a hands-up poll ("Vote") or an activity ("Exercise"). This is how it looks, from [module 02](../../modules/02-public-repos/):
 
-This is how they look on the module page, from [module 02](../../modules/02-public-repos/): steps 4 and 6 are checkpoints (flags), step 7 is optional (dashed), and the last column holds the cut notes.
-
-![The level map and plan table of module 02: seven steps as blocks, flags over steps 4 and 6, step 7 dashed, and a table with each step's time and cut note](../../assets/images/guide/page-level-map.jpg)
+![The level map and plan table of module 02: seven steps as blocks, flags over the steps with a vote or an exercise, and a table with each step's time](../../assets/images/guide/page-level-map.jpg)
 
 ## Slides
 
@@ -183,6 +181,8 @@ A slide is built from blocks. Use the ones you need and leave the rest out. Each
 ```
 
 ![Slide with the headline "Know what you've got", three short lines, a dark prompt pill and a cartoon on the right](../../assets/images/guide/slide-lines.jpg)
+
+If the picture isn't ready, write `image_todo: "what the picture should show"` in place of `image`. The published slide leaves it out; the module builder and the PowerPoint show a marked space for it, and the content check reminds you it is still to add.
 
 `headline` is the slide title; without one, the step title is used. `intro` (not shown) adds a short grey line under it. `lines` are bullet points: keep to four or fewer, and short. `prompt` is a question or instruction for the room. An `image` sits on the right; put image files in `assets/images/`, and always give `alt` text and a `credit` for anything you didn't make.
 

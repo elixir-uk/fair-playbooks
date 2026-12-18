@@ -288,18 +288,18 @@ Before the session, check that [ArrayExpress](https://www.ebi.ac.uk/biostudies/a
 
 | Principle | Meaning | ArrayExpress's role |
 |---|---|---|
-| **F1** persistent identifier | Globally unique identifier that never changes, for data and metadata | Assigns the accession number (e.g. [E-MTAB-8316](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8316)) |
-| **F2** rich metadata | Descriptive metadata that makes discovery possible | Researcher writes it; the repository indexes it |
-| **F3** metadata names the data | Metadata explicitly names the data it describes | The SDRF links sample metadata to data files |
-| **F4** searchable | Metadata registered in a searchable resource | ArrayExpress search index |
-| **A1** retrievable | Data retrievable by a standard protocol | HTTPS download links |
-| **A1.1** open protocol | The protocol is open, free and universal | HTTPS, no login needed |
-| **A2** metadata outlives data | Metadata stays accessible even if the data is removed | Records of removed data are kept |
-| **I1** formal language | Shared, machine-readable vocabulary | Ontologies such as EFO, OBI and UBERON |
-| **R1** richly described | Many accurate, relevant attributes | Supplied by the researcher |
-| **R1.1** licence | Clear data usage licence | Licence adopted at submission |
-| **R1.2** provenance | Detailed origin and processing information | Protocol and processing metadata |
-| **R1.3** community standards | Meets domain standards | [MAGE-TAB](https://www.fged.org/projects/mage-tab/), checked by the curation team |
+| {% include principle.html id="F1" %} | Globally unique identifier that never changes, for data and metadata | Assigns the accession number (e.g. [E-MTAB-8316](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8316)) |
+| {% include principle.html id="F2" %} | Descriptive metadata that makes discovery possible | Researcher writes it; the repository indexes it |
+| {% include principle.html id="F3" %} | Metadata explicitly names the data it describes | The SDRF links sample metadata to data files |
+| {% include principle.html id="F4" %} | Metadata registered in a searchable resource | ArrayExpress search index |
+| {% include principle.html id="A1" %} | Data retrievable by a standard protocol | HTTPS download links |
+| {% include principle.html id="A1.1" %} | The protocol is open, free and universal | HTTPS, no login needed |
+| {% include principle.html id="A2" %} | Metadata stays accessible even if the data is removed | Records of removed data are kept |
+| {% include principle.html id="I1" %} | Shared, machine-readable vocabulary | Ontologies such as EFO, OBI and UBERON |
+| {% include principle.html id="R1" %} | Many accurate, relevant attributes | Supplied by the researcher |
+| {% include principle.html id="R1.1" %} | Clear data usage licence | Licence adopted at submission |
+| {% include principle.html id="R1.2" %} | Detailed origin and processing information | Protocol and processing metadata |
+| {% include principle.html id="R1.3" %} | Meets domain standards | [MAGE-TAB](https://www.fged.org/projects/mage-tab/), checked by the curation team |
 
 The session covers ten principles: F1, F2, F4, A1, A1.1, I1, R1, R1.1, R1.2 and R1.3.
 

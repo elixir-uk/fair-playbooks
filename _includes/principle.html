@@ -1,0 +1,7 @@
+{%- comment -%}
+  A FAIR principle in a module table: the code in bold and its short label,
+  both from _data/fair_principles.yml, so a label is only ever written there.
+  Use: | {% include principle.html id="F1" %} | ... |
+{%- endcomment -%}
+{%- assign p = site.data.fair_principles[include.id] -%}
+**{{ include.id }}** {{ p.label }}

@@ -10,7 +10,7 @@ permalink: /about/fair-principles/
   Every code on the site links here, to the anchor made by its code: A1.1 is #A1-1.
 {%- endcomment -%}
 {%- assign fp = site.data.fair_principles -%}
-<p>Modules list the principles each step covers, by code. Each code below has the short label the slides use, and the principle as published by the GO FAIR Foundation from <a href="https://doi.org/10.1038/sdata.2016.18">Wilkinson et al. (2016)</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The published wording is quoted as it stands, so it keeps its American spelling.</p>
+<p>Modules list the principles each step covers, by code. Each code below has the short label the slides use, and the principle as published by the GO FAIR Foundation from <a href="https://doi.org/10.1038/sdata.2016.18">Wilkinson et al. (2016)</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 {% assign letters = "F,A,I,R" | split: "," %}
 {%- for letter in letters %}
 <h2 id="{{ letter }}">{{ fp[letter].label }}</h2>

@@ -1,0 +1,24 @@
+---
+layout: about
+title: The FAIR principles
+heading: The FAIR principles
+description: The 15 FAIR principles, with the short label the playbook uses for each and the published wording.
+permalink: /about/fair-principles/
+---
+{%- comment -%}
+  Built from _data/fair_principles.yml, like the slides, tables and downloads.
+  Every code on the site links here, to the anchor made by its code: A1.1 is #A1-1.
+{%- endcomment -%}
+{%- assign fp = site.data.fair_principles -%}
+<p>Modules list the principles each step covers, by code. Each code below has the short label the slides use, and the principle as published by the GO FAIR Foundation from <a href="https://doi.org/10.1038/sdata.2016.18">Wilkinson et al. (2016)</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The published wording is quoted as it stands, so it keeps its American spelling.</p>
+{% assign letters = "F,A,I,R" | split: "," %}
+{%- for letter in letters %}
+<h2 id="{{ letter }}">{{ fp[letter].label }}</h2>
+<dl class="principle-list">
+{%- for item in fp %}{% assign code = item[0] %}{% assign first = code | slice: 0 %}
+{%- if code.size > 1 and first == letter %}
+  <dt id="{{ code | replace: '.', '-' }}"><b>{{ code }}</b> {{ item[1].label }}</dt>
+  <dd>{{ item[1].wording }}</dd>
+{%- endif %}{% endfor %}
+</dl>
+{%- endfor %}
